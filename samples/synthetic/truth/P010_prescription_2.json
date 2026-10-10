@@ -1,0 +1,39 @@
+{
+  "doc_type": "prescription",
+  "date": "2026-01-15",
+  "patient_name": "Fatima Malhotra",
+  "age": 30,
+  "sex": "Female",
+  "doctor": "Dr. Sameer Bhalla",
+  "clinic": "Arogya Family Clinic",
+  "opd_no": "OPD/2026/9873",
+  "vitals": {
+    "bp": "127/73",
+    "pulse": 71,
+    "temp": "98.4",
+    "spo2": 99,
+    "weight": 58
+  },
+  "complaint": "Fever with body ache for 2 days",
+  "diagnoses": [
+    {
+      "description": "Viral Fever",
+      "icd10": "R50.9"
+    }
+  ],
+  "medications": [
+    {
+      "name": "Tab. Dolo 650",
+      "brand": "Dolo 650",
+      "generic": "paracetamol",
+      "strength": "650 mg",
+      "dose": "1 tab",
+      "frequency": "1-1-1",
+      "timing": "after food",
+      "duration": "3 days"
+    }
+  ],
+  "follow_up": "2026-01-29",
+  "generic_printed": false,
+  "patient_ref": "P010"
+}

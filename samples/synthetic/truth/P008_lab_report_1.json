@@ -1,0 +1,37 @@
+{
+  "doc_type": "lab_report",
+  "date": "2025-10-07",
+  "patient_name": "Arvind Grewal",
+  "age": 39,
+  "sex": "Male",
+  "lab": "Lifeline Diagnostics & Pathology Lab",
+  "lab_id": "LB251011289",
+  "referred_by": "Dr. Navneet Kaur",
+  "results": [
+    {
+      "panel": "COMPLETE BLOOD COUNT",
+      "test": "Haemoglobin",
+      "value": "15.5",
+      "unit": "g/dL",
+      "ref_range": "12 - 16.5",
+      "flag": "N"
+    },
+    {
+      "panel": "COMPLETE BLOOD COUNT",
+      "test": "Total Leucocyte Count",
+      "value": "9587",
+      "unit": "cells/cumm",
+      "ref_range": "4000 - 11000",
+      "flag": "N"
+    },
+    {
+      "panel": "COMPLETE BLOOD COUNT",
+      "test": "Platelet Count",
+      "value": "3.69",
+      "unit": "lakhs/cumm",
+      "ref_range": "1.5 - 4.5",
+      "flag": "N"
+    }
+  ],
+  "patient_ref": "P008"
+}

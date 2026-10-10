@@ -1,0 +1,79 @@
+{
+  "doc_type": "discharge_summary",
+  "date": "2026-03-02",
+  "admission_date": "2026-02-26",
+  "discharge_date": "2026-03-02",
+  "patient_name": "Arvind Grewal",
+  "age": 40,
+  "sex": "Male",
+  "uhid": "CC909720",
+  "ipd_no": "IPD/2026/1154",
+  "consultant": "Dr. Sameer Bhalla",
+  "diagnoses": [
+    {
+      "description": "Community Acquired Pneumonia (Right Lower Lobe)",
+      "icd10": "J18.9"
+    },
+    {
+      "description": "Bronchial Asthma",
+      "icd10": "J45.909"
+    }
+  ],
+  "allergies": [
+    "Peanuts"
+  ],
+  "procedures": "Nil",
+  "medications": [
+    {
+      "name": "Tab. Taxim-O 200",
+      "brand": "Taxim-O 200",
+      "generic": "cefixime",
+      "strength": "200 mg",
+      "dose": "1 tab",
+      "frequency": "1-0-1",
+      "timing": "after food",
+      "duration": "5 days"
+    },
+    {
+      "name": "Tab. Azithral 500",
+      "brand": "Azithral 500",
+      "generic": "azithromycin",
+      "strength": "500 mg",
+      "dose": "1 tab",
+      "frequency": "1-0-0",
+      "timing": "1 hour before food",
+      "duration": "3 days"
+    },
+    {
+      "name": "Inh. Foracort 200",
+      "brand": "Foracort 200",
+      "generic": "formoterol + budesonide",
+      "strength": "6 mcg / 200 mcg",
+      "dose": "2 puffs",
+      "frequency": "1-0-1",
+      "timing": "2 puffs",
+      "duration": "continue"
+    },
+    {
+      "name": "Tab. Dolo 650",
+      "brand": "Dolo 650",
+      "generic": "paracetamol",
+      "strength": "650 mg",
+      "dose": "1 tab",
+      "frequency": "SOS",
+      "timing": "if fever",
+      "duration": "5 days"
+    },
+    {
+      "name": "Tab. Montair LC",
+      "brand": "Montair LC",
+      "generic": "montelukast + levocetirizine",
+      "strength": "10 mg / 5 mg",
+      "dose": "1 tab",
+      "frequency": "0-0-1",
+      "timing": "after dinner",
+      "duration": "30 days"
+    }
+  ],
+  "patient_ref": "P008"
+}

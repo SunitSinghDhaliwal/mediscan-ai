@@ -1,0 +1,23 @@
+{
+  "doc_type": "prescription",
+  "date": "2025-10-17",
+  "patient_name": "Fatima Malhotra",
+  "age": 30,
+  "sex": "Female",
+  "doctor": "Dr. Anil K. Sharma",
+  "clinic": "Arogya Family Clinic",
+  "opd_no": "OPD/2025/6444",
+  "vitals": {
+    "bp": "123/78",
+    "pulse": 80,
+    "temp": "100.2",
+    "spo2": 98,
+    "weight": 86
+  },
+  "complaint": "Routine follow-up, no fresh complaints",
+  "diagnoses": [],
+  "medications": [],
+  "follow_up": "2025-11-16",
+  "generic_printed": false,
+  "patient_ref": "P010"
+}

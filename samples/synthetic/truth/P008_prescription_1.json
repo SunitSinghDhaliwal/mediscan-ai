@@ -1,0 +1,49 @@
+{
+  "doc_type": "prescription",
+  "date": "2025-10-09",
+  "patient_name": "Arvind Grewal",
+  "age": 39,
+  "sex": "Male",
+  "doctor": "Dr. Anil K. Sharma",
+  "clinic": "Arogya Family Clinic",
+  "opd_no": "OPD/2025/5423",
+  "vitals": {
+    "bp": "114/70",
+    "pulse": 95,
+    "temp": "98.4",
+    "spo2": 98,
+    "weight": 62
+  },
+  "complaint": "Routine follow-up, no fresh complaints",
+  "diagnoses": [
+    {
+      "description": "Bronchial Asthma",
+      "icd10": "J45.909"
+    }
+  ],
+  "medications": [
+    {
+      "name": "Inh. Foracort 200",
+      "brand": "Foracort 200",
+      "generic": "formoterol + budesonide",
+      "strength": "6 mcg / 200 mcg",
+      "dose": "2 puffs",
+      "frequency": "1-0-1",
+      "timing": "2 puffs, rinse mouth",
+      "duration": "30 days"
+    },
+    {
+      "name": "Tab. Montair LC",
+      "brand": "Montair LC",
+      "generic": "montelukast + levocetirizine",
+      "strength": "10 mg / 5 mg",
+      "dose": "1 tab",
+      "frequency": "0-0-1",
+      "timing": "after dinner",
+      "duration": "30 days"
+    }
+  ],
+  "follow_up": "2025-11-08",
+  "generic_printed": false,
+  "patient_ref": "P008"
+}

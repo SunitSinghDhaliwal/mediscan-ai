@@ -1,0 +1,51 @@
+{
+  "doc_type": "intake",
+  "date": "2025-10-09",
+  "fields": {
+    "name": "Arvind Grewal",
+    "dob": "17/11/1985",
+    "gender": "Male",
+    "address": "975-B, Tripuri Town",
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "zip": "302001",
+    "email": "",
+    "phone": "+91 836752 34959",
+    "preferred_contact": "Phone",
+    "emergency_contact_name": "Gurleen Grewal",
+    "emergency_contact_phone": "",
+    "relationship_to_patient": "Sister",
+    "insurance_provider": "Niva Bupa",
+    "policy_number": "",
+    "group_number": "GRP-4183",
+    "policyholder_name": "Arvind Grewal",
+    "insurance_relationship": "Self",
+    "reason_for_visit": "Routine check-up and follow-up of bronchial asthma",
+    "duration": "6 months",
+    "treated_before": "Yes",
+    "conditions": [
+      "Asthma"
+    ],
+    "has_meds": "Yes",
+    "medications": "Foracort 200, Montair LC",
+    "has_allergies": "Yes",
+    "allergies": "Peanuts (swelling of lips)",
+    "has_surgery": "No",
+    "surgeries": "",
+    "smoker": "No",
+    "alcohol": "Yes",
+    "drugs": "No",
+    "occupation": "Retired",
+    "pharmacy_name": "Guardian Chemists",
+    "pharmacy_phone": "+91 839893 10955",
+    "pharmacy_address": "89, Main Bazaar, Jaipur",
+    "signature": "Arvind Grewal",
+    "signature_date": "09/10/2025"
+  },
+  "blank_fields": [
+    "emergency_contact_phone",
+    "policy_number",
+    "email"
+  ],
+  "patient_ref": "P008"
+}

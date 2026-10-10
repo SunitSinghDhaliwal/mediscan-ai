@@ -1,0 +1,69 @@
+{
+  "doc_type": "lab_report",
+  "date": "2026-05-07",
+  "patient_name": "Harjit Arora",
+  "age": 44,
+  "sex": "Male",
+  "lab": "Precision Path Labs",
+  "lab_id": "LB260576362",
+  "referred_by": "Dr. Anil K. Sharma",
+  "results": [
+    {
+      "panel": "COMPLETE BLOOD COUNT",
+      "test": "Haemoglobin",
+      "value": "14.0",
+      "unit": "g/dL",
+      "ref_range": "12 - 16.5",
+      "flag": "N"
+    },
+    {
+      "panel": "COMPLETE BLOOD COUNT",
+      "test": "Total Leucocyte Count",
+      "value": "6037",
+      "unit": "cells/cumm",
+      "ref_range": "4000 - 11000",
+      "flag": "N"
+    },
+    {
+      "panel": "COMPLETE BLOOD COUNT",
+      "test": "Platelet Count",
+      "value": "2.25",
+      "unit": "lakhs/cumm",
+      "ref_range": "1.5 - 4.5",
+      "flag": "N"
+    },
+    {
+      "panel": "LIPID PROFILE",
+      "test": "Total Cholesterol",
+      "value": "158",
+      "unit": "mg/dL",
+      "ref_range": "< 200",
+      "flag": "N"
+    },
+    {
+      "panel": "LIPID PROFILE",
+      "test": "Triglycerides",
+      "value": "125",
+      "unit": "mg/dL",
+      "ref_range": "< 150",
+      "flag": "N"
+    },
+    {
+      "panel": "LIPID PROFILE",
+      "test": "HDL Cholesterol",
+      "value": "55",
+      "unit": "mg/dL",
+      "ref_range": "> 40",
+      "flag": "N"
+    },
+    {
+      "panel": "LIPID PROFILE",
+      "test": "LDL Cholesterol",
+      "value": "73",
+      "unit": "mg/dL",
+      "ref_range": "< 100",
+      "flag": "N"
+    }
+  ],
+  "patient_ref": "P002"
+}

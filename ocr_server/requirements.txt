@@ -1,0 +1,7 @@
+# Add these to the environment where Unlimited-OCR already runs.
+# Model card's tested stack: Python 3.12, CUDA 12.9, torch 2.10.0, torchvision 0.25.0, transformers 4.57.1,
+# Pillow, einops, addict, easydict, pymupdf, psutil, matplotlib.
+fastapi>=0.115
+uvicorn>=0.30
+python-multipart>=0.0.9
+pymupdf>=1.24

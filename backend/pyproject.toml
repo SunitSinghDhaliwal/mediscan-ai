@@ -1,0 +1,35 @@
+[project]
+name = "mediscan-backend"
+version = "0.1.0"
+description = "MediScan AI API: document ingestion, OCR jobs, patient records"
+requires-python = ">=3.10"
+dependencies = [
+    "emr-form-parser",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "sqlalchemy>=2.0.30",
+    "psycopg[binary]>=3.2",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "python-multipart>=0.0.9",
+    "pyjwt>=2.8",
+    "bcrypt>=4.1",
+    "cryptography>=42",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.uv.sources]
+emr-form-parser = { path = "..", editable = true }
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["app", "app.routers", "app.services"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

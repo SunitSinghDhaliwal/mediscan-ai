@@ -1,0 +1,67 @@
+{
+  "doc_type": "prescription",
+  "date": "2026-01-10",
+  "patient_name": "Naveen Saini",
+  "age": 65,
+  "sex": "Male",
+  "doctor": "Dr. Sameer Bhalla",
+  "clinic": "Shivalik Health Centre",
+  "opd_no": "OPD/2026/8927",
+  "vitals": {
+    "bp": "113/75",
+    "pulse": 70,
+    "temp": "100.2",
+    "spo2": 95,
+    "weight": 56
+  },
+  "complaint": "Burning micturition for 2 days",
+  "diagnoses": [
+    {
+      "description": "Urinary Tract Infection",
+      "icd10": "N39.0"
+    },
+    {
+      "description": "Type 2 Diabetes Mellitus",
+      "icd10": "E11.9"
+    },
+    {
+      "description": "Dyslipidemia",
+      "icd10": "E78.5"
+    }
+  ],
+  "medications": [
+    {
+      "name": "Tab. Taxim-O 200",
+      "brand": "Taxim-O 200",
+      "generic": "cefixime",
+      "strength": "200 mg",
+      "dose": "1 tab",
+      "frequency": "1-0-1",
+      "timing": "after food",
+      "duration": "7 days"
+    },
+    {
+      "name": "Tab. Glycomet GP 1",
+      "brand": "Glycomet GP 1",
+      "generic": "metformin + glimepiride",
+      "strength": "500 mg / 1 mg",
+      "dose": "1 tab",
+      "frequency": "1-0-0",
+      "timing": "before breakfast",
+      "duration": "30 days"
+    },
+    {
+      "name": "Tab. Atorva 10",
+      "brand": "Atorva 10",
+      "generic": "atorvastatin",
+      "strength": "10 mg",
+      "dose": "1 tab",
+      "frequency": "0-0-1",
+      "timing": "after dinner",
+      "duration": "30 days"
+    }
+  ],
+  "follow_up": "2026-01-24",
+  "generic_printed": false,
+  "patient_ref": "P009"
+}

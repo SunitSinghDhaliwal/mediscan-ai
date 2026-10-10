@@ -1,0 +1,50 @@
+{
+  "doc_type": "intake",
+  "date": "2025-10-12",
+  "fields": {
+    "name": "Naveen Saini",
+    "dob": "03/04/1960",
+    "gender": "Male",
+    "address": "427, Shastri Nagar",
+    "city": "Patiala",
+    "state": "Punjab",
+    "zip": "147001",
+    "email": "naveen.saini29@example.com",
+    "phone": "+91 897221 44412",
+    "preferred_contact": "Phone",
+    "emergency_contact_name": "Lakshmi Saini",
+    "emergency_contact_phone": "",
+    "relationship_to_patient": "Mother",
+    "insurance_provider": "Star Health",
+    "policy_number": "",
+    "group_number": "GRP-6414",
+    "policyholder_name": "Naveen Saini",
+    "insurance_relationship": "Self",
+    "reason_for_visit": "Routine check-up and follow-up of type 2 diabetes mellitus",
+    "duration": "6 months",
+    "treated_before": "Yes",
+    "conditions": [
+      "Diabetes"
+    ],
+    "has_meds": "Yes",
+    "medications": "Glycomet GP 1, Atorva 10",
+    "has_allergies": "No",
+    "allergies": "",
+    "has_surgery": "No",
+    "surgeries": "",
+    "smoker": "No",
+    "alcohol": "No",
+    "drugs": "No",
+    "occupation": "Software Engineer",
+    "pharmacy_name": "Jan Aushadhi Kendra",
+    "pharmacy_phone": "+91 711865 23750",
+    "pharmacy_address": "8, Main Bazaar, Patiala",
+    "signature": "Naveen Saini",
+    "signature_date": "12/10/2025"
+  },
+  "blank_fields": [
+    "emergency_contact_phone",
+    "policy_number"
+  ],
+  "patient_ref": "P009"
+}

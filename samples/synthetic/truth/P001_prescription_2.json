@@ -1,0 +1,77 @@
+{
+  "doc_type": "prescription",
+  "date": "2026-04-07",
+  "patient_name": "Simran Sharma",
+  "age": 71,
+  "sex": "Female",
+  "doctor": "Dr. Anil K. Sharma",
+  "clinic": "Shivalik Health Centre",
+  "opd_no": "OPD/2026/7154",
+  "vitals": {
+    "bp": "143/82",
+    "pulse": 81,
+    "temp": "98.4",
+    "spo2": 98,
+    "weight": 59
+  },
+  "complaint": "Sore throat and fever for 3 days",
+  "diagnoses": [
+    {
+      "description": "Acute Pharyngitis",
+      "icd10": "J02.9"
+    },
+    {
+      "description": "Type 2 Diabetes Mellitus",
+      "icd10": "E11.9"
+    },
+    {
+      "description": "Essential Hypertension",
+      "icd10": "I10"
+    }
+  ],
+  "medications": [
+    {
+      "name": "Tab. Augmentin 625 Duo",
+      "brand": "Augmentin 625 Duo",
+      "generic": "amoxicillin + clavulanic acid",
+      "strength": "500 mg / 125 mg",
+      "dose": "1 tab",
+      "frequency": "1-0-1",
+      "timing": "after food",
+      "duration": "5 days"
+    },
+    {
+      "name": "Tab. Dolo 650",
+      "brand": "Dolo 650",
+      "generic": "paracetamol",
+      "strength": "650 mg",
+      "dose": "1 tab",
+      "frequency": "SOS",
+      "timing": "if fever > 100 F",
+      "duration": "3 days"
+    },
+    {
+      "name": "Tab. Glycomet GP 1",
+      "brand": "Glycomet GP 1",
+      "generic": "metformin + glimepiride",
+      "strength": "500 mg / 1 mg",
+      "dose": "1 tab",
+      "frequency": "1-0-0",
+      "timing": "before breakfast",
+      "duration": "30 days"
+    },
+    {
+      "name": "Tab. Telma 40",
+      "brand": "Telma 40",
+      "generic": "telmisartan",
+      "strength": "40 mg",
+      "dose": "1 tab",
+      "frequency": "1-0-0",
+      "timing": "after breakfast",
+      "duration": "30 days"
+    }
+  ],
+  "follow_up": "2026-04-21",
+  "generic_printed": true,
+  "patient_ref": "P001"
+}
