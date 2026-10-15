@@ -61,8 +61,7 @@ def main() -> None:
         dest.write_text(res["text"], encoding="utf-8")
         with timings.open("a", encoding="utf-8") as f:
             f.write(f"{path.name},{res['pages']},{res['ms']},{total_ms},{len(res['text'])}\n")
-        print(f"[{i}/{len(files)}] {path.name}: {res['ms'] / 1000:.1f}s, {len(res['text'])} chars"
-              f" (from {res.get('output_file', '?')})")
+        print(f"[{i}/{len(files)}] {path.name}: {res['ms'] / 1000:.1f}s, {len(res['text'])} chars")
     print(f"done; {failed} failed" if failed else "done")
 
 

@@ -1,12 +1,17 @@
 """Unlimited-OCR as a small HTTP service, for the GPU machine.
 
 Loads Unlimited-OCR once (Transformers) and serves:
-    POST /ocr     multipart "file" (PNG/JPEG/TIFF/WEBP image or PDF) -> {"text", "pages", "ms", "output_file"}
+    POST /ocr     multipart "file" (PNG/JPEG/TIFF/WEBP image or PDF) -> {"text", "pages", "ms"}
     GET  /health
+
+"text" is the model's raw output, grounding tags included: every block starts with
+<|det|>type [x1, y1, x2, y2]<|/det|> (type = header/title/text/table/..., box on a 0-999 grid).
+result.md, which save_results writes, drops those tags and glues neighbouring blocks together,
+so we take infer()'s return value instead and keep the layout for the parser.
 
 Run it in the Python environment where Unlimited-OCR already works (the one runScript.py uses):
     pip install -r ocr_server/requirements.txt
-    set UNLIMITED_OCR_MODEL=C:\\path\\to\\Unlimited-OCR       (folder with the downloaded model files)
+    $env:UNLIMITED_OCR_MODEL = "F:\\OCR-Capstone\\UnlimitedOCR"   (PowerShell; the folder with the model files)
     python ocr_server/server.py                               (http://127.0.0.1:8001)
 
 Settings (environment variables; defaults match runScript.py, which is known to work on the A6000):
@@ -15,11 +20,9 @@ Settings (environment variables; defaults match runScript.py, which is known to 
     OCR_MODE              base | gundam                    default base
     OCR_MAX_LENGTH        max tokens generated per page    default 8192
     OCR_NO_REPEAT_NGRAM   0 = off (runScript.py), 35 = model card's loop guard   default 0
-    OCR_KEEP_DIR          if set, keep each request's raw output folder there (for debugging)
     OCR_HOST, OCR_PORT    default 127.0.0.1, 8001
 """
 import os
-import shutil
 import tempfile
 import threading
 import time
@@ -35,13 +38,10 @@ PROMPT = os.environ.get("OCR_PROMPT", "<image>Document parsing")
 MODE = os.environ.get("OCR_MODE", "base")
 MAX_LENGTH = int(os.environ.get("OCR_MAX_LENGTH", "8192"))
 NO_REPEAT_NGRAM = int(os.environ.get("OCR_NO_REPEAT_NGRAM", "0"))
-KEEP_DIR = os.environ.get("OCR_KEEP_DIR")
 # from the model card: base = one 1024px view, gundam = tiled crops (can help on dense small text)
 SIZES = {"base": {"base_size": 1024, "image_size": 1024, "crop_mode": False},
          "gundam": {"base_size": 1024, "image_size": 640, "crop_mode": True}}
 PDF_DPI = 300
-# text files infer(save_results=True) may write, best first; images it writes are ignored
-TEXT_EXTS = (".html", ".mmd", ".md", ".txt")
 
 
 def _dtype() -> torch.dtype:
@@ -58,19 +58,6 @@ _model = AutoModel.from_pretrained(MODEL, trust_remote_code=True, use_safetensor
                                    device_map="cuda").eval()
 
 
-def _read_result(returned: object, out_dir: Path) -> tuple[str, str]:
-    """infer() may return the text, or only write it to out_dir when save_results=True.
-    Returns (text, where it came from)."""
-    if isinstance(returned, str) and returned.strip():
-        return returned, "return value"
-    for ext in TEXT_EXTS:
-        files = sorted(p for p in out_dir.rglob(f"*{ext}") if p.is_file())
-        if files:  # several files of one kind = one per page
-            return "\n\n".join(f.read_text(encoding="utf-8") for f in files), ", ".join(f.name for f in files)
-    found = ", ".join(p.name for p in out_dir.rglob("*") if p.is_file()) or "nothing"
-    raise RuntimeError(f"Unlimited-OCR produced no text file (output folder had: {found})")
-
-
 def _pdf_to_pngs(pdf: Path, out_dir: Path) -> list[str]:
     import fitz  # pymupdf
 
@@ -83,27 +70,24 @@ def _pdf_to_pngs(pdf: Path, out_dir: Path) -> list[str]:
     return paths
 
 
-def run_ocr(data: bytes, suffix: str) -> tuple[str, int, str]:
+def run_ocr(data: bytes, suffix: str) -> tuple[str, int]:
     with tempfile.TemporaryDirectory(prefix="ocr-") as tmp:
         tmp_dir = Path(tmp)
         src = tmp_dir / f"input{suffix}"
         src.write_bytes(data)
-        out_dir = tmp_dir / "out"
-        out_dir.mkdir()
-        common = {"output_path": str(out_dir), "max_length": MAX_LENGTH, "no_repeat_ngram_size": NO_REPEAT_NGRAM,
-                  "save_results": True}
         pages = _pdf_to_pngs(src, tmp_dir) if suffix == ".pdf" else [str(src)]
+        # output_path is required by infer() even though nothing is saved (save_results=False)
+        common = {"output_path": str(tmp_dir / "out"), "max_length": MAX_LENGTH,
+                  "no_repeat_ngram_size": NO_REPEAT_NGRAM, "save_results": False}
         with _gpu, torch.inference_mode():
             if len(pages) == 1:
-                returned = _model.infer(_tokenizer, prompt=PROMPT, image_file=pages[0], ngram_window=128,
-                                        **SIZES[MODE], **common)
-            else:  # the model card's multi-page call; it only supports the base configuration
-                returned = _model.infer_multi(_tokenizer, prompt="<image>Multi page parsing.", image_files=pages,
-                                              image_size=1024, ngram_window=1024, **common)
-        if KEEP_DIR:
-            shutil.copytree(out_dir, Path(KEEP_DIR) / f"{time.strftime('%Y%m%d-%H%M%S')}-{tmp_dir.name}")
-        text, source = _read_result(returned, out_dir)
-        return text, len(pages), source
+                # eval_mode=True: return the decoded text instead of streaming it to stdout
+                text = _model.infer(_tokenizer, prompt=PROMPT, image_file=pages[0], ngram_window=128,
+                                    eval_mode=True, **SIZES[MODE], **common)
+            else:  # one call for all pages (base configuration only); pages are separated by <PAGE>
+                text, _tokens = _model.infer_multi(_tokenizer, prompt="<image>Multi page parsing.",
+                                                   image_files=pages, image_size=1024, ngram_window=1024, **common)
+        return text, len(pages)
 
 
 @app.post("/ocr")
@@ -117,10 +101,10 @@ def ocr(file: UploadFile = File(...)) -> dict:
             raise HTTPException(415, "send an image or a PDF")
     t0 = time.perf_counter()
     try:
-        text, pages, source = run_ocr(data, suffix)
+        text, pages = run_ocr(data, suffix)
     except Exception as e:
         raise HTTPException(500, f"{type(e).__name__}: {e}") from e
-    return {"text": text, "pages": pages, "ms": int((time.perf_counter() - t0) * 1000), "output_file": source}
+    return {"text": text, "pages": pages, "ms": int((time.perf_counter() - t0) * 1000)}
 
 
 @app.get("/health")
