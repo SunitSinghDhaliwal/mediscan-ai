@@ -14,6 +14,9 @@ Capstone project CPG 36, Thapar Institute of Engineering and Technology.
   worked out line by line, and every problem next to the scan that shows it.
 - **Patient:** sees where their claim is and which paper is still missing, and can photograph it.
 
+**Picking up the project?** Read [docs/HANDOVER.md](docs/HANDOVER.md) first, then
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/INSURANCE_AND_TESTING.md](docs/INSURANCE_AND_TESTING.md).
+
 ## Run the demo
 
 ### On a laptop (macOS or Linux)

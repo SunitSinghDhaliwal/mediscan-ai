@@ -1,0 +1,135 @@
+# MediScan AI: handover
+
+Start here. This file tells you what the project is, what works today, how to run it, and what is
+left. Two companion files go deeper:
+
+- [ARCHITECTURE.md](ARCHITECTURE.md): how a scan becomes a record, every module, the database, the API, the frontend.
+- [INSURANCE_AND_TESTING.md](INSURANCE_AND_TESTING.md): the claim rules and scoring, and how accuracy was measured.
+
+Capstone project CPG 36, Thapar Institute of Engineering and Technology. Original team repo:
+`RamitJoshi41/emr-form-parser`. All work described here is on the branch **`mediscan-complete`**.
+
+## What it does
+
+MediScan reads scanned medical papers (handwritten encounter forms, intake forms, prescriptions, lab
+reports, discharge summaries, hospital bills, claim forms, policy schedules) and turns them into:
+
+1. **A patient record** that a doctor has checked: medicines, allergies, diagnoses, lab results, vitals.
+2. **Clinical alerts**: allergy clashes, drug interactions, abnormal or worsening lab results, worrying vitals.
+3. **Insurance claims checked against Indian (IRDAI) rules**: missing papers, mismatched names or dates,
+   waiting periods, exclusions, room-rent caps, non-payable items, duplicate bills, and the payable amount
+   worked out line by line.
+
+Four roles sign in: **clinician**, **insurance reviewer** (TPA desk), **patient**, **admin**.
+
+## Status
+
+| Area | State | Notes |
+|---|---|---|
+| Upload, OCR, document type detection | Working | Unlimited-OCR on a GPU, Tesseract on CPU as automatic fallback |
+| Form reading (2 encounter-form templates) | Working | Template registration plus per-field zones; tick boxes read from pixels |
+| Typed documents (prescription, lab, discharge, bill, receipt, claim form, policy, intake) | Working | |
+| Validation and repair (dates, BP, phone, ICD-10, drug names) | Working | |
+| Confidence per value, review queue, sign-off | Working | Below 0.80 goes to a person |
+| Patient matching by name and date of birth | Working | Unmatched papers wait for a person to pick the patient |
+| Patient record, alerts, lab trends, medicine timeline | Working | |
+| Insurance claims: build, check, score, decide, notify | Working | Full lifecycle with events and audit |
+| Encrypted storage (AES-256-GCM), roles, audit log | Working | |
+| Live updates (WebSocket), notification bell | Working | |
+| React frontend, every screen | Working | Built copy committed in `frontend/dist`, no Node needed to run |
+| Unlimited-OCR on the teacher's GPU (A6000) | Ready, not re-run since the last changes | `ocr_server/server.py`, see "GPU machine" below |
+| Unlimited-OCR on Kaggle T4 | Partly working | fp16 on T4 garbles some pages (see Known issues) |
+| Local LLM features (ICD coding, summaries) | Not started | Optional; listed under Next steps |
+| Push to GitHub | Blocked | Needs the Claude GitHub App on the account, or a manual push |
+
+All 21 parser tests and 10 API tests pass. A clean clone was installed, seeded and clicked through in a
+browser with no errors.
+
+## Run it
+
+### macOS or Linux laptop
+
+Needs Python 3.10+ and Tesseract (`brew install tesseract`).
+
+```bash
+git clone <repo> && cd <repo> && git checkout mediscan-complete
+./run_demo.sh            # venv, packages, .env with fresh keys, demo data (~4 min first time), server
+./run_demo.sh --reset    # wipe and reload the demo data
+```
+
+Open http://127.0.0.1:8000.
+
+### Windows
+
+Install Tesseract (UB-Mannheim build) and put it on PATH, then `.\run_demo.ps1` (or `.\run_demo.ps1 -Reset`).
+
+### GPU machine (Unlimited-OCR)
+
+1. In the Python environment where Unlimited-OCR already runs:
+   `pip install -r ocr_server/requirements.txt`, set `UNLIMITED_OCR_MODEL` to the weights folder,
+   then `python ocr_server/server.py` (serves http://127.0.0.1:8001).
+2. In another terminal, `run_demo` as above. With `MEDISCAN_OCR_BACKEND=auto` (the default in `.env`)
+   the app uses the GPU server whenever it answers. The side menu shows which engine is reading.
+3. If the GPU server is on another machine, set `MEDISCAN_OCR_URL=http://<ip>:8001` in `.env`.
+
+Seeding through the GPU takes roughly 10 to 15 minutes, so do it before a demo.
+
+### Demo accounts (password `mediscan123`)
+
+| Email | Role |
+|---|---|
+| doctor@mediscan.local | Clinician (Dr. Navneet Kaur) |
+| reviewer@mediscan.local | Insurance reviewer (Rohit Bansal) |
+| patient@mediscan.local | Patient whose claim is waiting on a missing paper |
+| admin@mediscan.local | Admin |
+| simran@patient.local etc. | Patients of the six clinical demo cases |
+
+The sign-in page has one-click buttons for the first four.
+
+## Five-minute demo
+
+1. Front page, then **Try the demo**.
+2. **Doctor → Today**: the top patient has a penicillin allergy on her intake form and was prescribed
+   Augmentin. Both scan snippets are shown, circled.
+3. **Papers to check**: open an encounter form. Boxes on the scan show every value read (blue read,
+   orange check, red hard to read). Pick one to compare "on the paper" with "saved as", correct it, sign off.
+4. **Upload**: drop a scan and watch it get read.
+5. **Reviewer → Claims to decide**: open a flagged claim. Findings come with scan snippets; the bill
+   becomes the payable amount deduction by deduction; ask the hospital for a paper (message pre-written).
+6. **Patient**: the claim says which paper is missing; add it and send again.
+7. **Reviewer → Policy rules**: the waiting periods, exclusions and non-payable items being checked.
+
+## Known issues and limits
+
+- **Tesseract on handwriting is weak**: about 59% of encounter-form fields read exactly. That is why
+  anything under 0.80 confidence goes to a person, and why Unlimited-OCR is the main engine.
+- **Unlimited-OCR on Kaggle's T4**: T4 has no bfloat16. In fp16 the model needs a patch
+  (`masked_scatter_` gets a fp32 source; cast it) and then 7 of 10 test pages read well, 3 fell into
+  repetition loops. fp32 doesn't fit in 16 GB. On an A6000/A100 with bfloat16 this doesn't happen.
+  The app detects garbled output and re-reads that page with Tesseract automatically.
+- The model's `infer()` sets `max_new_tokens=32768` itself, so the `max_length` argument doesn't cap it.
+- **Claim false alarms with Tesseract**: when bill rows are unread, the bill-total check is skipped and a
+  "rows couldn't be read" warning is raised instead, which sends the claim to a person.
+- All demo papers are synthetic. The original dataset's labels were broken, so `mediscan/synth` generates
+  forms, clinical papers and claims with full ground truth.
+- SQLite is the default database. PostgreSQL works by setting `MEDISCAN_DATABASE_URL`.
+
+## Next steps, roughly in order
+
+1. Run the evals with Unlimited-OCR output on the GPU machine and fill the GPU column in the README table
+   (`eval/eval_forms.py --ocr-dir ...`, see INSURANCE_AND_TESTING.md).
+2. Push the branch and open a pull request into `master`.
+3. Optional local LLM: suggest ICD-10 codes for free-text diagnoses and write a one-paragraph patient
+   summary. Keep it behind a config flag and keep the rules as the source of truth.
+4. More form templates: add a reference layout to `mediscan/extract/form_layouts.json` (built from a
+   clean render, see ARCHITECTURE.md).
+5. Real-world testing with a few genuine (de-identified) scans.
+
+## House rules
+
+- Never commit `.env`. It holds `MEDISCAN_SECRET_KEY` (signs logins) and `MEDISCAN_DATA_KEY` (decrypts
+  every stored record and file). Losing the data key means losing the data.
+- Don't change `master` directly; work on a branch and open a pull request.
+- After changing the frontend, run `npm run build` in `frontend/` and commit `frontend/dist`, so demo
+  machines don't need Node.
+- Run both test suites before committing (`python -m pytest tests` and `cd backend && python -m pytest`).

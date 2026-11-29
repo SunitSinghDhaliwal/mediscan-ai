@@ -10,6 +10,7 @@ lets a laptop demo show GPU-quality results for documents that were OCR'd on the
 from __future__ import annotations
 
 import hashlib
+import logging
 import json
 import time
 from dataclasses import dataclass, field
@@ -20,6 +21,8 @@ import numpy as np
 from rapidfuzz import fuzz
 
 from ..ocr import tesseract, unlimited
+
+log = logging.getLogger("mediscan.engine")
 from ..ocr.base import OcrPage, norm
 from .documents import PARSERS, Parsed
 from .forms import extract_form
@@ -93,6 +96,14 @@ class Result:
                 "ocr_text": "\n".join(" ".join(w[0] for w in l["words"]) for l in self.ocr.get("lines", []))}
 
 
+def looks_readable(page: OcrPage) -> bool:
+    """False for empty output or the repetition loops a model can fall into (same few words over and over)."""
+    words = [w.text.lower() for l in page.lines for w in l.words if w.text.strip()]
+    if len(words) < 5:
+        return False
+    return len(words) < 40 or len(set(words)) / len(words) >= 0.2
+
+
 class Engine:
     def __init__(self, ocr: str = "auto", unlimited_url: str = "http://127.0.0.1:8001",
                  cache_dir: Path | None = None, files_dir: Path | None = None):
@@ -133,8 +144,30 @@ class Engine:
             return page
         if name == "unlimited":
             ok, buf = cv2.imencode(".png", img)
-            return unlimited.run(buf.tobytes(), filename, self.url, w, h)
-        return tesseract.run(remove_rules(img), psm=6)
+            try:
+                page = unlimited.run(buf.tobytes(), filename, self.url, w, h, timeout=600 if self.ocr == "unlimited" else 180)
+            except Exception as e:  # GPU server down, timed out or errored mid-request
+                if self.ocr == "unlimited":
+                    raise
+                log.warning("Unlimited-OCR failed (%s), reading %s with Tesseract", e, filename)
+                return self._tesseract(img, note="GPU OCR failed")
+            if self.ocr != "unlimited" and not looks_readable(page):
+                log.warning("Unlimited-OCR output for %s looks garbled, reading with Tesseract", filename)
+                return self._tesseract(img, note="GPU output unreadable")
+            return page
+        return self._tesseract(img)
+
+    @staticmethod
+    def _tesseract(img, note: str | None = None) -> OcrPage:
+        import pytesseract
+        try:
+            page = tesseract.run(remove_rules(img), psm=6)
+        except pytesseract.TesseractNotFoundError as e:
+            raise RuntimeError("Tesseract isn't installed on this computer and the Unlimited-OCR server isn't "
+                               "answering. Install Tesseract (brew install tesseract) or start ocr_server.") from e
+        if note:
+            page.engine = f"tesseract ({note})"
+        return page
 
     def process(self, data: bytes, filename: str = "upload.jpg") -> Result:
         t0 = time.perf_counter()
@@ -150,8 +183,8 @@ class Engine:
         doc_type, cconf = classify(page)
         tables: dict[str, list] = {}
         if doc_type in ("patient_encounter_form", "encounter_form_child"):
-            form_page = page if page.engine != "tesseract" else tesseract.run(img)  # sparse mode for anchors
-            res = extract_form(img, form_page, doc_type, zone_ocr=page.engine == "tesseract")
+            form_page = page if not page.engine.startswith("tesseract") else tesseract.run(img)  # sparse mode for anchors
+            res = extract_form(img, form_page, doc_type, zone_ocr=page.engine.startswith("tesseract"))
             fields = res["fields"]
             tables["registration"] = [res["registration"]]
         elif doc_type in PARSERS:
