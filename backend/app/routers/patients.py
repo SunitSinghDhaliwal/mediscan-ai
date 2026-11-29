@@ -5,7 +5,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..deps import CurrentUser, Db, Staff, audit, ensure_can_view_patient
-from ..models import Allergy, Diagnosis, DocStatus, Document, LabResult, Medication, Patient, Role, User
+from ..models import Allergy, Diagnosis, DocStatus, Document, LabResult, Medication, Patient, Role, User, Vital
+from ..services.alerts import patient_alerts
 from ..schemas import PatientCreate, PatientOut, PatientRecord, PatientSummary
 
 router = APIRouter(prefix="/api/patients", tags=["patients"])
@@ -13,6 +14,22 @@ router = APIRouter(prefix="/api/patients", tags=["patients"])
 
 def _norm(s: str) -> str:
     return " ".join(s.lower().split())
+
+
+@router.get("/overview")
+def overview(db: Db, user: Staff) -> list[dict]:
+    """Patient list with alert counts for the clinician home screen."""
+    out = []
+    for p in db.scalars(select(Patient).order_by(Patient.id.desc())):
+        alerts = patient_alerts(db, p)
+        last = db.scalar(select(Document.created_at).where(Document.patient_id == p.id).order_by(Document.created_at.desc()))
+        out.append({"id": p.id, "mrn": p.mrn, "full_name": p.full_name, "dob": p.dob, "sex": p.sex,
+                    "critical": sum(a["severity"] == "critical" for a in alerts),
+                    "major": sum(a["severity"] == "major" for a in alerts), "alerts": len(alerts),
+                    "top_alert": alerts[0]["title"] if alerts else None,
+                    "documents": db.query(Document).filter(Document.patient_id == p.id).count(),
+                    "last_activity": last.isoformat() if last else None})
+    return out
 
 
 @router.get("", response_model=list[PatientSummary])
@@ -53,7 +70,9 @@ def _record(db: Session, user: User, patient: Patient) -> PatientRecord:
                                 .order_by(Diagnosis.diagnosed_on.desc())).all(),
         "lab_results": db.scalars(select(LabResult).where(LabResult.patient_id == pid)
                                   .order_by(LabResult.test, LabResult.collected_on)).all(),
+        "vitals": db.scalars(select(Vital).where(Vital.patient_id == pid).order_by(Vital.taken_on)).all(),
         "documents": db.scalars(docs).all(),
+        "alerts": patient_alerts(db, patient),
     }, from_attributes=True)
 
 

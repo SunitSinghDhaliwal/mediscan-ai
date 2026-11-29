@@ -52,6 +52,7 @@ class Role(str, enum.Enum):
     admin = "admin"
     clinician = "clinician"
     patient = "patient"
+    insurance_reviewer = "insurance_reviewer"
 
 
 class DocType(str, enum.Enum):
@@ -59,7 +60,18 @@ class DocType(str, enum.Enum):
     prescription = "prescription"
     lab_report = "lab_report"
     discharge_summary = "discharge_summary"
+    patient_encounter_form = "patient_encounter_form"
+    encounter_form_child = "encounter_form_child"
+    hospital_bill = "hospital_bill"
+    payment_receipt = "payment_receipt"
+    claim_form = "claim_form"
+    policy_schedule = "policy_schedule"
     unknown = "unknown"
+
+
+CLINICAL_TYPES = {DocType.intake, DocType.prescription, DocType.lab_report, DocType.discharge_summary,
+                  DocType.patient_encounter_form, DocType.encounter_form_child}
+INSURANCE_TYPES = {DocType.hospital_bill, DocType.payment_receipt, DocType.claim_form, DocType.policy_schedule}
 
 
 class DocStatus(str, enum.Enum):
@@ -128,6 +140,14 @@ class Document(Base):
     ocr_text: Mapped[str | None] = mapped_column(EncryptedText)
     ocr_ms: Mapped[int | None] = mapped_column(Integer)
     document_date: Mapped[dt.date | None] = mapped_column(Date)
+    # extraction output: fields, tables, OCR lines with boxes (encrypted - holds PHI)
+    extraction: Mapped[dict | None] = mapped_column(EncryptedJSON)
+    ocr_engine: Mapped[str | None] = mapped_column(String(40))
+    confidence: Mapped[float | None] = mapped_column(Float)
+    low_conf_fields: Mapped[int | None] = mapped_column(Integer)
+    match_note: Mapped[str | None] = mapped_column(String(200))  # how the patient was matched
+    reviewed_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    reviewed_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), default=_now)
     updated_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now)
 
@@ -141,7 +161,10 @@ class ExtractedField(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     document_id: Mapped[int] = mapped_column(ForeignKey("documents.id"), index=True)
     key: Mapped[str] = mapped_column(String(100))
+    label: Mapped[str | None] = mapped_column(String(120))
     value: Mapped[Any] = mapped_column(EncryptedJSON)
+    original: Mapped[Any] = mapped_column(EncryptedJSON, nullable=True)  # as extracted, kept when corrected
+    box: Mapped[list | None] = mapped_column(JSON)  # [x0, y0, x1, y1] on the page image
     confidence: Mapped[float] = mapped_column(Float)
     source: Mapped[str] = mapped_column(String(32))  # parser | ner | manual
     status: Mapped[FieldStatus] = mapped_column(_enum(FieldStatus), default=FieldStatus.pending)
@@ -201,6 +224,86 @@ class LabResult(Base):
     ref_range: Mapped[str | None] = mapped_column(String(100))
     flag: Mapped[str | None] = mapped_column(String(8))  # H | L | N
     collected_on: Mapped[dt.date | None] = mapped_column(Date)
+
+
+class Vital(Base):
+    __tablename__ = "vitals"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    patient_id: Mapped[int] = mapped_column(ForeignKey("patients.id"), index=True)
+    document_id: Mapped[int | None] = mapped_column(ForeignKey("documents.id"))
+    name: Mapped[str] = mapped_column(String(30))  # bp, pulse, temp, spo2, rr, glucose, gcs
+    value: Mapped[str] = mapped_column(String(30))
+    taken_on: Mapped[dt.date | None] = mapped_column(Date)
+
+
+class ClaimStatus(str, enum.Enum):
+    draft = "draft"  # patient still attaching documents
+    incomplete = "incomplete"  # submitted, required document missing - back to the patient
+    under_review = "under_review"  # validated and scored, waiting for the reviewer
+    docs_requested = "docs_requested"  # reviewer asked for more documents
+    approved = "approved"
+    rejected = "rejected"
+
+
+class Claim(Base):
+    __tablename__ = "claims"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    claim_no: Mapped[str] = mapped_column(String(32), unique=True, index=True)
+    patient_id: Mapped[int] = mapped_column(ForeignKey("patients.id"), index=True)
+    created_by: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    claim_type: Mapped[str] = mapped_column(String(20), default="reimbursement")
+    status: Mapped[ClaimStatus] = mapped_column(_enum(ClaimStatus), default=ClaimStatus.draft, index=True)
+    title: Mapped[str | None] = mapped_column(String(200))  # e.g. "Acute appendicitis, Aug 2026"
+    score: Mapped[int | None] = mapped_column(Integer)
+    flagged: Mapped[bool] = mapped_column(Boolean, default=False)
+    result: Mapped[dict | None] = mapped_column(EncryptedJSON)  # checker output (checks, parts, admissible)
+    claimed_amount: Mapped[float | None] = mapped_column(Float)
+    admissible_amount: Mapped[float | None] = mapped_column(Float)
+    approved_amount: Mapped[float | None] = mapped_column(Float)
+    reviewer_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    decision_note: Mapped[str | None] = mapped_column(Text)
+    submitted_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+    decided_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    updated_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now)
+
+    documents: Mapped[list["ClaimDocument"]] = relationship(cascade="all, delete-orphan")
+    events: Mapped[list["ClaimEvent"]] = relationship(cascade="all, delete-orphan", order_by="ClaimEvent.at")
+
+
+class ClaimDocument(Base):
+    __tablename__ = "claim_documents"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    claim_id: Mapped[int] = mapped_column(ForeignKey("claims.id"), index=True)
+    document_id: Mapped[int] = mapped_column(ForeignKey("documents.id"), index=True)
+
+
+class ClaimEvent(Base):
+    """The claim's state history (Figure 4.7) - shown as a timeline to patient and reviewer."""
+    __tablename__ = "claim_events"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    claim_id: Mapped[int] = mapped_column(ForeignKey("claims.id"), index=True)
+    at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    status: Mapped[str] = mapped_column(String(32))
+    note: Mapped[str | None] = mapped_column(Text)
+    score: Mapped[int | None] = mapped_column(Integer)
+
+
+class Notification(Base):
+    __tablename__ = "notifications"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    title: Mapped[str] = mapped_column(String(200))
+    body: Mapped[str | None] = mapped_column(Text)
+    link: Mapped[str | None] = mapped_column(String(200))
+    read: Mapped[bool] = mapped_column(Boolean, default=False)
 
 
 class AuditLog(Base):

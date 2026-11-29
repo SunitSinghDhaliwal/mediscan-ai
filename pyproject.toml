@@ -3,7 +3,7 @@ name = "emr-form-parser"
 version = "0.1.0"
 description = "Parse OCR output of medical forms (tables, checkboxes, free text) into structured JSON"
 requires-python = ">=3.10"
-dependencies = []
+dependencies = ["numpy", "opencv-python-headless", "pillow", "rapidfuzz", "pytesseract", "httpx"]
 
 [project.optional-dependencies]
 test = ["pytest"]
@@ -16,7 +16,11 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["emr_parser"]
+packages = ["emr_parser", "mediscan", "mediscan.synth", "mediscan.ocr", "mediscan.extract", "mediscan.clinical",
+            "mediscan.insurance"]
+
+[tool.setuptools.package-data]
+mediscan = ["fonts/*", "extract/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

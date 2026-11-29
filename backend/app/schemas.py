@@ -108,6 +108,9 @@ class DocumentOut(_Orm):
     id: int
     patient_id: int | None
     filename: str
+    ocr_engine: str | None = None
+    confidence: float | None = None
+    low_conf_fields: int | None = None
     content_type: str
     size_bytes: int
     sha256: str
@@ -123,7 +126,10 @@ class DocumentOut(_Orm):
 class FieldOut(_Orm):
     id: int
     key: str
+    label: str | None = None
     value: Any
+    original: Any = None
+    box: list | None = None
     confidence: float
     source: str
     status: FieldStatus
@@ -132,6 +138,19 @@ class FieldOut(_Orm):
 class DocumentDetail(DocumentOut):
     ocr_text: str | None
     fields: list[FieldOut]
+    extraction: dict | None = None
+    ocr_engine: str | None = None
+    confidence: float | None = None
+    low_conf_fields: int | None = None
+    match_note: str | None = None
+
+
+class VitalOut(_Orm):
+    id: int
+    document_id: int | None
+    name: str
+    value: str
+    taken_on: dt.date | None
 
 
 class PatientRecord(BaseModel):
@@ -142,4 +161,6 @@ class PatientRecord(BaseModel):
     allergies: list[AllergyOut]
     diagnoses: list[DiagnosisOut]
     lab_results: list[LabResultOut]
+    vitals: list[VitalOut] = []
     documents: list[DocumentOut]
+    alerts: list[dict] = []

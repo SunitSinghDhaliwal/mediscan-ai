@@ -1,0 +1,44 @@
+"""Notifications, audit log and system status (which OCR engine is live)."""
+from fastapi import APIRouter, Request
+from sqlalchemy import func, select
+
+from ..deps import Admin, CurrentUser, Db
+from ..models import AuditLog, Claim, ClaimStatus, DocStatus, Document, Notification, Patient, User
+
+router = APIRouter(prefix="/api", tags=["system"])
+
+
+@router.get("/notifications")
+def notifications(db: Db, user: CurrentUser) -> list[dict]:
+    rows = db.scalars(select(Notification).where(Notification.user_id == user.id).order_by(Notification.at.desc()).limit(50))
+    return [{"id": n.id, "at": n.at.isoformat(), "title": n.title, "body": n.body, "link": n.link, "read": n.read}
+            for n in rows]
+
+
+@router.post("/notifications/read")
+def mark_read(db: Db, user: CurrentUser) -> dict:
+    for n in db.scalars(select(Notification).where(Notification.user_id == user.id, Notification.read.is_(False))):
+        n.read = True
+    db.commit()
+    return {"ok": True}
+
+
+@router.get("/system/status")
+def system_status(request: Request, db: Db, user: CurrentUser) -> dict:
+    eng = request.app.state.jobs.ocr
+    count = lambda q: db.scalar(select(func.count()).select_from(q.subquery()))  # noqa: E731
+    return {"ocr": eng.status(),
+            "counts": {"patients": count(select(Patient.id)), "documents": count(select(Document.id)),
+                       "needs_review": count(select(Document.id).where(Document.status == DocStatus.needs_review)),
+                       "processing": count(select(Document.id).where(Document.status.in_(
+                           [DocStatus.queued, DocStatus.ocr_running, DocStatus.extracting]))),
+                       "claims_under_review": count(select(Claim.id).where(Claim.status == ClaimStatus.under_review)),
+                       "users": count(select(User.id))}}
+
+
+@router.get("/audit")
+def audit_log(db: Db, admin: Admin, limit: int = 200) -> list[dict]:
+    rows = db.scalars(select(AuditLog).order_by(AuditLog.at.desc()).limit(min(limit, 1000)))
+    names = {u.id: u.full_name for u in db.scalars(select(User))}
+    return [{"id": a.id, "at": a.at.isoformat(), "user": names.get(a.user_id, "-"), "action": a.action,
+             "entity": a.entity, "entity_id": a.entity_id, "detail": a.detail} for a in rows]

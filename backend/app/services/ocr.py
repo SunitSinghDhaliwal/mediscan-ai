@@ -1,11 +1,18 @@
-"""OCR engines. `http` calls ocr_server/ (Unlimited-OCR on the GPU machine); `files` reads text that
-was OCR'd elsewhere, so the rest of the system can be developed and tested without a GPU."""
+"""OCR + extraction engine for the API. Wraps mediscan.extract.Engine (Unlimited-OCR on the GPU server,
+Tesseract on the CPU, plus a cache of earlier GPU results)."""
+from __future__ import annotations
+
+import sys
 from pathlib import Path
 from typing import Protocol
 
-import httpx
+from ..config import ROOT, get_settings
 
-from ..config import get_settings
+if str(ROOT) not in sys.path:  # the mediscan package lives at the repo root
+    sys.path.insert(0, str(ROOT))
+
+from mediscan.extract.engine import Engine  # noqa: E402
+from mediscan.ocr import unlimited  # noqa: E402
 
 
 class OcrError(RuntimeError):
@@ -13,42 +20,27 @@ class OcrError(RuntimeError):
 
 
 class OcrEngine(Protocol):
-    async def run(self, data: bytes, filename: str, content_type: str) -> str: ...
+    def extract(self, data: bytes, filename: str) -> dict: ...
 
 
-class HttpOcr:
-    def __init__(self, url: str, timeout_s: float):
-        self.url = url.rstrip("/")
-        self.timeout_s = timeout_s
+class MediscanEngine:
+    def __init__(self) -> None:
+        s = get_settings()
+        backend = {"http": "unlimited", "files": "tesseract"}.get(s.ocr_backend, s.ocr_backend)
+        self.engine = Engine(ocr=backend, unlimited_url=s.ocr_url,
+                             cache_dir=s.ocr_cache_dir if s.ocr_cache_dir.is_dir() else None)
 
-    async def run(self, data: bytes, filename: str, content_type: str) -> str:
-        try:
-            async with httpx.AsyncClient(timeout=self.timeout_s) as client:
-                r = await client.post(f"{self.url}/ocr", files={"file": (filename, data, content_type)})
-        except httpx.HTTPError as e:
-            raise OcrError(f"OCR server unreachable at {self.url}: {e}") from e
-        if r.status_code != 200:
-            raise OcrError(f"OCR server returned {r.status_code}: {r.text[:300]}")
-        return r.json()["text"]
+    def extract(self, data: bytes, filename: str) -> dict:
+        return self.engine.process(data, filename).to_json()
 
-
-class FileOcr:
-    """Looks for <dir>/<upload name without extension>.md (or .mmd / .txt / .html)."""
-
-    def __init__(self, directory: Path):
-        self.directory = directory
-
-    async def run(self, data: bytes, filename: str, content_type: str) -> str:
-        stem = Path(filename).stem
-        for ext in (".md", ".mmd", ".txt", ".html"):
-            path = self.directory / f"{stem}{ext}"
-            if path.is_file():
-                return path.read_text(encoding="utf-8")
-        raise OcrError(f"files OCR backend: no {stem}.md in {self.directory}")
+    def status(self) -> dict:
+        s = get_settings()
+        h = unlimited.health(s.ocr_url)
+        cache = s.ocr_cache_dir
+        return {"backend": s.ocr_backend, "unlimited_url": s.ocr_url, "unlimited_online": bool(h),
+                "unlimited": h, "active_engine": self.engine.engine_name(),
+                "cached_gpu_results": len(list(cache.glob("*.json"))) if cache.is_dir() else 0}
 
 
-def get_engine() -> OcrEngine:
-    s = get_settings()
-    if s.ocr_backend == "http":
-        return HttpOcr(s.ocr_url, s.ocr_timeout_s)
-    return FileOcr(s.ocr_samples_dir)
+def get_engine() -> MediscanEngine:
+    return MediscanEngine()

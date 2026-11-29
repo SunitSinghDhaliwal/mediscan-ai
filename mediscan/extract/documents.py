@@ -240,7 +240,7 @@ def parse_discharge(page: OcrPage) -> Parsed:
     return p
 
 
-BILL_ROW = re.compile(r"^\s*\S{0,3}\s*(.+?)\s+(\S{1,3})\s+" + MONEY + r"\s+" + MONEY + r"\s*$")
+BILL_ROW = re.compile(r"^\s*(\S{0,3})\s+(.+?)\s+(\S{1,3})\s+" + MONEY + r"\s+" + MONEY + r"\s*$")
 
 
 def parse_bill(page: OcrPage) -> Parsed:
@@ -260,12 +260,14 @@ def parse_bill(page: OcrPage) -> Parsed:
         m = BILL_ROW.match(l.text)
         if not m:
             continue
-        name, qty, rate, amount = m.group(1), m.group(2), money(m.group(3)), money(m.group(4))
+        sno, name, qty, rate, amount = m.group(1), m.group(2), m.group(3), money(m.group(4)), money(m.group(5))
+        sno = re.sub(r"\D", "", sno.translate(str.maketrans("lIZzSsOo|", "112255001")))
         name = re.sub(r"^\d+\s+", "", name).strip()
         q = re.sub(r"\D", "", qty.translate(str.maketrans("lIZzSsOo|", "112255001")))
         q = int(q) if q else (round(amount / rate) if rate else 1)
         head = "Consumables" if name.lower().startswith("consumables") else None
-        items.append({"item": name.replace("Consumables:", "").strip(), "head": head, "qty": q, "rate": rate,
+        items.append({"sno": int(sno) if sno else None, "item": name.replace("Consumables:", "").strip(), "head": head,
+                      "qty": q, "rate": rate,
                       "amount": amount, "conf": round(l.conf, 3), "box": [round(v) for v in l.box],
                       "maths_ok": rate is not None and amount is not None and abs(q * rate - amount) < 1})
     p.tables["items"] = items

@@ -46,6 +46,7 @@ def require(*roles: Role) -> Callable[[User], User]:
 
 Staff = Annotated[User, Depends(require(Role.clinician, Role.admin))]
 Admin = Annotated[User, Depends(require(Role.admin))]
+Reviewer = Annotated[User, Depends(require(Role.insurance_reviewer, Role.admin))]
 
 
 def ensure_can_view_patient(user: User, patient_id: int) -> None:

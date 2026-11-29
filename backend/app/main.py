@@ -7,9 +7,9 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from .config import get_settings
+from .config import ROOT, get_settings
 from .db import init_db
-from .routers import auth, documents, patients, users, ws
+from .routers import auth, claims, documents, patients, system, users, ws
 from .services import ocr
 from .services.pipeline import JobRunner
 
@@ -29,10 +29,24 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(title="MediScan AI", version="0.1.0", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=get_settings().cors_origins, allow_credentials=True,
                    allow_methods=["*"], allow_headers=["*"])
-for r in (auth.router, users.router, patients.router, documents.router, ws.router):
+for r in (auth.router, users.router, patients.router, documents.router, claims.router, system.router, ws.router):
     app.include_router(r)
 
 
 @app.get("/api/health")
 def health() -> dict[str, str]:
     return {"status": "ok", "ocr_backend": get_settings().ocr_backend}
+
+
+# serve the built frontend (frontend/dist) from the same port, so the demo is one process
+_DIST = ROOT / "frontend" / "dist"
+if _DIST.is_dir():
+    from fastapi.responses import FileResponse
+    from fastapi.staticfiles import StaticFiles
+
+    app.mount("/assets", StaticFiles(directory=_DIST / "assets"), name="assets")
+
+    @app.get("/{path:path}", include_in_schema=False)
+    def spa(path: str) -> FileResponse:
+        f = _DIST / path
+        return FileResponse(f if path and f.is_file() else _DIST / "index.html")

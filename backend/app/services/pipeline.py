@@ -10,9 +10,11 @@ from typing import Any
 
 from sqlalchemy import select
 
+from ..config import get_settings
 from ..db import new_session
-from ..models import Document, DocStatus
-from . import storage
+from ..models import ClaimDocument, Document, DocStatus
+from . import claims as claim_service
+from . import records, storage
 from .events import bus
 from .ocr import OcrEngine
 
@@ -39,7 +41,26 @@ def _load_meta(doc_id: int) -> tuple[str, str, str] | None:
         return None if doc is None else (doc.sha256, doc.filename, doc.content_type)
 
 
+def _store(doc_id: int, result: dict) -> dict[str, Any]:
+    with new_session() as db:
+        doc = db.get(Document, doc_id)
+        assert doc is not None
+        records.store_extraction(db, doc, result, get_settings().review_threshold)
+        if doc.patient_id is None:
+            patient, note = records.match_patient(db, doc)
+            doc.match_note = note
+            if patient is not None:
+                doc.patient_id = patient.id
+        doc.status = DocStatus.needs_review
+        doc.error = None
+        db.commit()
+        claim_ids = list(db.scalars(select(ClaimDocument.claim_id).where(ClaimDocument.document_id == doc_id)))
+        return {"type": "document", "id": doc.id, "status": doc.status.value, "doc_type": doc.doc_type.value,
+                "patient_id": doc.patient_id, "confidence": doc.confidence, "claims": claim_ids}
+
+
 async def process_document(doc_id: int, ocr: OcrEngine) -> None:
+    """queued -> OCR + extraction (mediscan engine) -> needs_review; claims holding the document re-validate."""
     meta = await asyncio.to_thread(_load_meta, doc_id)
     if meta is None:
         return
@@ -47,11 +68,11 @@ async def process_document(doc_id: int, ocr: OcrEngine) -> None:
     bus.publish(await asyncio.to_thread(_update, doc_id, DocStatus.ocr_running, error=None))
     try:
         data = await asyncio.to_thread(storage.load, sha256)
-        t0 = time.perf_counter()
-        text = await ocr.run(data, filename, content_type)
-        ocr_ms = int((time.perf_counter() - t0) * 1000)
-        # TODO(day 2): classify document type, extract fields + confidence, match patient
-        event = await asyncio.to_thread(_update, doc_id, DocStatus.needs_review, ocr_text=text, ocr_ms=ocr_ms)
+        result = await asyncio.to_thread(ocr.extract, data, filename)
+        bus.publish(await asyncio.to_thread(_update, doc_id, DocStatus.extracting))
+        event = await asyncio.to_thread(_store, doc_id, result)
+        for cid in event.get("claims", []):
+            await asyncio.to_thread(claim_service.revalidate_if_waiting, cid)
     except Exception as e:  # a bad document must not kill the worker; the error is shown in the UI
         log.exception("document %s failed", doc_id)
         event = await asyncio.to_thread(_update, doc_id, DocStatus.failed, error=f"{type(e).__name__}: {e}"[:1000])

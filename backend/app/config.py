@@ -13,7 +13,8 @@ class Settings(BaseSettings):
 
     model_config = SettingsConfigDict(env_file=ROOT / ".env", env_prefix="MEDISCAN_", extra="ignore")
 
-    database_url: str = "postgresql+psycopg://mediscan:mediscan@localhost:5432/mediscan"
+    # SQLite by default so a laptop needs nothing installed; set a postgresql+psycopg:// URL for Postgres
+    database_url: str = f"sqlite:///{ROOT / 'data' / 'mediscan.db'}"
     secret_key: SecretStr  # signs JWTs
     data_key: SecretStr  # base64, 32 bytes: AES-256-GCM key for PHI columns and stored files
     token_minutes: int = 8 * 60
@@ -21,12 +22,15 @@ class Settings(BaseSettings):
     storage_dir: Path = ROOT / "data" / "files"
     max_upload_mb: int = 25
 
-    # "http": call ocr_server/ on the GPU machine.  "files": read pre-OCR'd text from ocr_samples_dir
-    # (named after the upload, e.g. P001_prescription_1.png -> P001_prescription_1.md) - for laptops.
-    ocr_backend: Literal["http", "files"] = "files"
+    # "auto": Unlimited-OCR (ocr_server/ at ocr_url) when it answers, otherwise Tesseract on the CPU.
+    # "unlimited" / "tesseract" force one engine. "http" is the old name for "unlimited".
+    ocr_backend: Literal["auto", "unlimited", "tesseract", "http", "files"] = "auto"
     ocr_url: str = "http://127.0.0.1:8001"
     ocr_timeout_s: float = 900
     ocr_samples_dir: Path = ROOT / "samples" / "ocr"
+    # earlier Unlimited-OCR outputs (<sha256>.json) - lets a laptop show GPU results for known files
+    ocr_cache_dir: Path = ROOT / "ocr_cache" / "unlimited"
+    review_threshold: float = 0.80  # fields below this confidence are highlighted for review
 
     cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
 
