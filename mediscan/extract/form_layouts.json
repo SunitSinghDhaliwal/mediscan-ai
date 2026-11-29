@@ -1,0 +1,2637 @@
+{
+"patient_encounter_form": {
+"size": [
+1275,
+1650
+],
+"anchors": [
+{
+"text": "Patient Encounter Form",
+"bbox": [
+436.5,
+37,
+837.5,
+60
+]
+},
+{
+"text": "Event:",
+"bbox": [
+480,
+96,
+541,
+108
+]
+},
+{
+"text": "DATE & TIME (24hr)",
+"bbox": [
+66,
+139,
+254,
+154
+]
+},
+{
+"text": "Last Name:",
+"bbox": [
+66,
+169,
+157,
+181
+]
+},
+{
+"text": "First Name:",
+"bbox": [
+66,
+197,
+157,
+209
+]
+},
+{
+"text": "Phone #:",
+"bbox": [
+66,
+225,
+139,
+237
+]
+},
+{
+"text": "Age:",
+"bbox": [
+66,
+253,
+102,
+268
+]
+},
+{
+"text": "Female",
+"bbox": [
+289,
+253,
+336,
+264
+]
+},
+{
+"text": "Male",
+"bbox": [
+373.015625,
+253,
+404.015625,
+264
+]
+},
+{
+"text": "Transgender",
+"bbox": [
+439.8125,
+253,
+521.8125,
+267
+]
+},
+{
+"text": "DOB*:",
+"bbox": [
+66,
+283,
+115,
+295
+]
+},
+{
+"text": "PHN*:",
+"bbox": [
+326,
+283,
+373,
+295
+]
+},
+{
+"text": "Family Physician*:",
+"bbox": [
+66,
+313,
+211,
+328
+]
+},
+{
+"text": "PATIENT CATEGORY",
+"bbox": [
+66,
+354,
+251,
+366
+]
+},
+{
+"text": "(A=Athlete, E=Event Staff, P=Performer, S=Spectator, U=Unknown)",
+"bbox": [
+66,
+376,
+444,
+387
+]
+},
+{
+"text": "PARTICIPANT ID",
+"bbox": [
+66,
+398,
+215,
+410
+]
+},
+{
+"text": "(Race/Bib Number)",
+"bbox": [
+66,
+418,
+171,
+428
+]
+},
+{
+"text": "TRIAGE ACUITY SCALE**",
+"bbox": [
+66,
+444,
+295,
+456
+]
+},
+{
+"text": "PRESENTING COMPLAINT",
+"bbox": [
+66,
+508,
+306,
+520
+]
+},
+{
+"text": "HISTORY",
+"bbox": [
+66,
+549,
+150,
+561
+]
+},
+{
+"text": "Past History",
+"bbox": [
+62,
+683,
+157,
+698
+]
+},
+{
+"text": "Medications",
+"bbox": [
+62,
+713,
+158,
+725
+]
+},
+{
+"text": "Allergies",
+"bbox": [
+62,
+743,
+131,
+758
+]
+},
+{
+"text": "Level of Consciousness",
+"bbox": [
+60,
+787,
+282,
+800
+]
+},
+{
+"text": "(AVPU)",
+"bbox": [
+90,
+808,
+128,
+818
+]
+},
+{
+"text": "VITAL SIGNS",
+"bbox": [
+406.0,
+800,
+525.0,
+812
+]
+},
+{
+"text": "Time",
+"bbox": [
+261,
+847,
+291,
+856
+]
+},
+{
+"text": "Temp.",
+"bbox": [
+261,
+871,
+298,
+883
+]
+},
+{
+"text": "Pulse",
+"bbox": [
+262,
+894,
+294,
+904
+]
+},
+{
+"text": "B.P.",
+"bbox": [
+262,
+919,
+283,
+928
+]
+},
+{
+"text": "R.R.",
+"bbox": [
+262,
+943,
+285,
+952
+]
+},
+{
+"text": "SaO2",
+"bbox": [
+262,
+967,
+294,
+976
+]
+},
+{
+"text": "Glucose",
+"bbox": [
+262,
+990,
+310,
+1000
+]
+},
+{
+"text": "PHYSICAL FINDINGS",
+"bbox": [
+58,
+1050,
+251,
+1062
+]
+},
+{
+"text": "CLINICAL IMPRESSION OF CARE PROVIDER",
+"bbox": [
+668,
+150,
+1072,
+162
+]
+},
+{
+"text": "Abrasion",
+"bbox": [
+688,
+172,
+745,
+183
+]
+},
+{
+"text": "Concussion",
+"bbox": [
+688,
+197,
+762,
+207
+]
+},
+{
+"text": "Dislocation",
+"bbox": [
+688,
+220,
+760,
+231
+]
+},
+{
+"text": "Hyperthermia",
+"bbox": [
+688,
+244,
+778,
+258
+]
+},
+{
+"text": "Blister",
+"bbox": [
+873,
+172,
+915,
+183
+]
+},
+{
+"text": "Contusion",
+"bbox": [
+873,
+197,
+938,
+207
+]
+},
+{
+"text": "Dizziness",
+"bbox": [
+873,
+221,
+934,
+231
+]
+},
+{
+"text": "Hypothermia",
+"bbox": [
+873,
+244,
+957,
+258
+]
+},
+{
+"text": "Chest Pain",
+"bbox": [
+1058,
+172,
+1126,
+183
+]
+},
+{
+"text": "Dental",
+"bbox": [
+1058,
+196,
+1101,
+207
+]
+},
+{
+"text": "Fracture",
+"bbox": [
+1058,
+222,
+1111,
+231
+]
+},
+{
+"text": "Intoxication",
+"bbox": [
+1058,
+245,
+1134,
+255
+]
+},
+{
+"text": "MEDICATION or IV GIVEN",
+"bbox": [
+666,
+316,
+902,
+328
+]
+},
+{
+"text": "Time:",
+"bbox": [
+674,
+345,
+711,
+355
+]
+},
+{
+"text": "Medication/IV",
+"bbox": [
+765,
+344,
+853,
+357
+]
+},
+{
+"text": "Provider Name:",
+"bbox": [
+965,
+344,
+1065,
+355
+]
+},
+{
+"text": "TREATMENT & SERVICES PROVIDED",
+"bbox": [
+664,
+448,
+1002,
+460
+]
+},
+{
+"text": "Antacid",
+"bbox": [
+683,
+469,
+732,
+480
+]
+},
+{
+"text": "Counselling",
+"bbox": [
+683,
+491,
+759,
+505
+]
+},
+{
+"text": "Ibuprofen",
+"bbox": [
+683,
+513,
+745,
+527
+]
+},
+{
+"text": "Immobilization",
+"bbox": [
+683,
+535,
+779,
+546
+]
+},
+{
+"text": "R.I.C.E",
+"bbox": [
+683,
+559,
+725,
+568
+]
+},
+{
+"text": "Sling",
+"bbox": [
+683,
+579,
+715,
+593
+]
+},
+{
+"text": "Splint/Taping/Tensor",
+"bbox": [
+963,
+471,
+1094,
+485
+]
+},
+{
+"text": "Stretching",
+"bbox": [
+963,
+493,
+1030,
+507
+]
+},
+{
+"text": "Tylenol",
+"bbox": [
+962,
+515,
+1008,
+529
+]
+},
+{
+"text": "Vaseline",
+"bbox": [
+963,
+537,
+1017,
+548
+]
+},
+{
+"text": "Wound Management",
+"bbox": [
+963,
+559,
+1098,
+573
+]
+},
+{
+"text": "DISCHARGE ACUITY SCALE**",
+"bbox": [
+662,
+640,
+933,
+652
+]
+},
+{
+"text": "FOLLOW-UP",
+"bbox": [
+662,
+700,
+775,
+712
+]
+},
+{
+"text": "Event Medical Team",
+"bbox": [
+681,
+719,
+811,
+730
+]
+},
+{
+"text": "Family Physician/Clinic",
+"bbox": [
+681,
+763,
+828,
+777
+]
+},
+{
+"text": "DISPOSITION",
+"bbox": [
+940,
+702,
+1065,
+714
+]
+},
+{
+"text": "Returned to Event/work",
+"bbox": [
+959,
+721,
+1113,
+734
+]
+},
+{
+"text": "Left Event (private vehicle)",
+"bbox": [
+959,
+743,
+1135,
+757
+]
+},
+{
+"text": "Left Event (taxi)",
+"bbox": [
+959,
+765,
+1063,
+777
+]
+},
+{
+"text": "Left Event (event staff)",
+"bbox": [
+959,
+787,
+1109,
+799
+]
+},
+{
+"text": "Ambulance Transport",
+"bbox": [
+959,
+809,
+1097,
+823
+]
+},
+{
+"text": "Air Evacuation",
+"bbox": [
+959,
+832,
+1053,
+842
+]
+},
+{
+"text": "DISCHARGE INSTRUCTIONS",
+"bbox": [
+660,
+913,
+905,
+925
+]
+},
+{
+"text": "ADDITIONAL NOTES",
+"bbox": [
+660,
+953,
+837,
+965
+]
+},
+{
+"text": "Did the care provided on site prevent a visit to another medical",
+"bbox": [
+658,
+1058,
+1040,
+1071
+]
+},
+{
+"text": "facility (i.e. hospital, clinic, family doctor)?",
+"bbox": [
+658,
+1074,
+913,
+1087
+]
+},
+{
+"text": "LEVEL OF TRAINING OF CARE PROVIDER***",
+"bbox": [
+656,
+1103,
+1040,
+1115
+]
+},
+{
+"text": "LOCATION CARE WAS PROVIDED",
+"bbox": [
+656,
+1133,
+944,
+1145
+]
+},
+{
+"text": "DISCHARGE TIME",
+"bbox": [
+656,
+1163,
+810,
+1175
+]
+},
+{
+"text": "Name of Attendant (please PRINT)",
+"bbox": [
+656,
+1197,
+967,
+1212
+]
+},
+{
+"text": "Signature of Attendant",
+"bbox": [
+656,
+1231,
+865,
+1246
+]
+},
+{
+"text": "*DOB, PHN, Family Physician (Optional)",
+"bbox": [
+62,
+1428,
+279,
+1439
+]
+},
+{
+"text": "**Triage/Discharge Acuity Scale Level",
+"bbox": [
+62,
+1443,
+268,
+1454
+]
+},
+{
+"text": "Black/Deceased - obvious non-survivable injury",
+"bbox": [
+62,
+1458,
+324,
+1469
+]
+},
+{
+"text": "Red/Emergent - critical, resuscitation, chest pain, collapse",
+"bbox": [
+62,
+1473,
+382,
+1484
+]
+},
+{
+"text": "Yellow/Urgent - overdose no ABC compromise, SOB",
+"bbox": [
+61,
+1488,
+343,
+1499
+]
+},
+{
+"text": "Green/Minor - assessment required, wound care, prescriptions",
+"bbox": [
+62,
+1503,
+405,
+1514
+]
+},
+{
+"text": "White/Dispensary - product requests, customer service",
+"bbox": [
+62,
+1518,
+365,
+1529
+]
+},
+{
+"text": "***Level of Training of Care Provider",
+"bbox": [
+62,
+1548,
+261,
+1559
+]
+},
+{
+"text": "PCP, SFA, OFA #, EMR, LPN, RN, NP, MD, Chiro, Physio, etc.",
+"bbox": [
+62,
+1566,
+386,
+1577
+]
+},
+{
+"text": "MGM Pt. ID:",
+"bbox": [
+502,
+1431,
+572,
+1440
+]
+},
+{
+"text": "RA ID:",
+"bbox": [
+502,
+1515,
+539,
+1524
+]
+},
+{
+"text": "2011",
+"bbox": [
+1172,
+1631,
+1203,
+1640
+]
+}
+],
+"zones": {
+"event": [
+550,
+86,
+904,
+112.8
+],
+"date_time": [
+259.890625,
+130,
+603.890625,
+155.4
+],
+"last": [
+163.0625,
+160,
+507.0625,
+186.8
+],
+"first": [
+163.40625,
+188,
+507.40625,
+214.8
+],
+"phone": [
+145.46875,
+216,
+489.46875,
+242.8
+],
+"age": [
+108.34375,
+244,
+252.34375,
+270.8
+],
+"dob": [
+121.296875,
+274,
+315.296875,
+300.8
+],
+"phn": [
+379.046875,
+274,
+633.046875,
+300.8
+],
+"physician": [
+217.265625,
+304,
+561.265625,
+330.8
+],
+"category": [
+256.421875,
+344,
+370.421875,
+370.8
+],
+"participant_id": [
+221.328125,
+388,
+385.328125,
+414.8
+],
+"complaint": [
+311.71875,
+498,
+615.71875,
+524.8
+],
+"history": [
+66,
+560,
+656,
+666
+],
+"past_history": [
+181.421875,
+674,
+525.421875,
+700.8
+],
+"medications": [
+181.890625,
+704,
+525.890625,
+730.8
+],
+"allergies": [
+154.796875,
+734,
+498.796875,
+760.8
+],
+"avpu": [
+144,
+819,
+218,
+845.8
+],
+"vitals.time.1": [
+366,
+837,
+480,
+862.4
+],
+"vitals.time.2": [
+478,
+837,
+592,
+862.4
+],
+"vitals.time.3": [
+588,
+837,
+702,
+862.4
+],
+"vitals.temp.1": [
+366,
+861,
+480,
+886.4
+],
+"vitals.temp.2": [
+478,
+861,
+592,
+886.4
+],
+"vitals.temp.3": [
+588,
+861,
+702,
+886.4
+],
+"vitals.pulse.1": [
+366,
+885,
+480,
+910.4
+],
+"vitals.pulse.2": [
+478,
+885,
+592,
+910.4
+],
+"vitals.pulse.3": [
+588,
+885,
+702,
+910.4
+],
+"vitals.bp.1": [
+366,
+909,
+480,
+934.4
+],
+"vitals.bp.2": [
+478,
+909,
+592,
+934.4
+],
+"vitals.bp.3": [
+588,
+909,
+702,
+934.4
+],
+"vitals.rr.1": [
+366,
+933,
+480,
+958.4
+],
+"vitals.rr.2": [
+478,
+933,
+592,
+958.4
+],
+"vitals.rr.3": [
+588,
+933,
+702,
+958.4
+],
+"vitals.sao2.1": [
+366,
+957,
+480,
+982.4
+],
+"vitals.sao2.2": [
+478,
+957,
+592,
+982.4
+],
+"vitals.sao2.3": [
+588,
+957,
+702,
+982.4
+],
+"vitals.glucose.1": [
+366,
+981,
+480,
+1006.4
+],
+"vitals.glucose.2": [
+478,
+981,
+592,
+1006.4
+],
+"vitals.glucose.3": [
+588,
+981,
+702,
+1006.4
+],
+"vitals.gcs.1": [
+366,
+1005,
+480,
+1030.4
+],
+"vitals.gcs.2": [
+478,
+1005,
+592,
+1030.4
+],
+"vitals.gcs.3": [
+588,
+1005,
+702,
+1030.4
+],
+"physical_findings": [
+58,
+1062,
+658,
+1142
+],
+"impression_other": [
+739,
+259,
+1173,
+284.4
+],
+"iv.1.time": [
+664,
+365,
+758,
+390.4
+],
+"iv.1.medication": [
+754,
+365,
+958,
+390.4
+],
+"iv.1.provider": [
+954,
+365,
+1223,
+390.4
+],
+"iv.2.time": [
+664,
+395,
+758,
+420.4
+],
+"iv.2.medication": [
+754,
+395,
+958,
+420.4
+],
+"iv.2.provider": [
+954,
+395,
+1223,
+420.4
+],
+"discharge_instructions": [
+910.5625,
+904,
+1233.0,
+929.4
+],
+"additional_notes": [
+660,
+964,
+1223,
+1038
+],
+"provider_level": [
+1045.796875,
+1094,
+1229.796875,
+1119.4
+],
+"location": [
+950.125,
+1124,
+1234.125,
+1149.4
+],
+"discharge_time": [
+816.015625,
+1154,
+950.015625,
+1179.4
+],
+"attendant": [
+973.1875,
+1188,
+1227.1875,
+1213.4
+],
+"signature": [
+870.828125,
+1222,
+1174.828125,
+1250.2
+],
+"mgm_pt_id": [
+506,
+1455,
+660,
+1480.4
+],
+"ra_id": [
+506,
+1537,
+660,
+1562.4
+]
+},
+"boxes": [
+{
+"group": "gender",
+"option": "Female",
+"bbox": [
+268,
+251,
+283,
+266
+]
+},
+{
+"group": "gender",
+"option": "Male",
+"bbox": [
+352.015625,
+251,
+367.015625,
+266
+]
+},
+{
+"group": "gender",
+"option": "Transgender",
+"bbox": [
+419.8125,
+251,
+434.8125,
+266
+]
+},
+{
+"group": "triage",
+"option": "Black",
+"bbox": [
+66,
+463,
+81,
+478
+]
+},
+{
+"group": "triage",
+"option": "Red",
+"bbox": [
+148.171875,
+463,
+163.171875,
+478
+]
+},
+{
+"group": "triage",
+"option": "Yellow",
+"bbox": [
+219.875,
+463,
+234.875,
+478
+]
+},
+{
+"group": "triage",
+"option": "Green",
+"bbox": [
+306.890625,
+463,
+321.890625,
+478
+]
+},
+{
+"group": "triage",
+"option": "White",
+"bbox": [
+393.265625,
+463,
+408.265625,
+478
+]
+},
+{
+"group": "impression",
+"option": "Abrasion",
+"bbox": [
+668,
+170,
+682,
+184
+]
+},
+{
+"group": "impression",
+"option": "Concussion",
+"bbox": [
+668,
+194,
+682,
+208
+]
+},
+{
+"group": "impression",
+"option": "Dislocation",
+"bbox": [
+668,
+218,
+682,
+232
+]
+},
+{
+"group": "impression",
+"option": "Hyperthermia",
+"bbox": [
+668,
+242,
+682,
+256
+]
+},
+{
+"group": "impression",
+"option": "Blister",
+"bbox": [
+853,
+170,
+867,
+184
+]
+},
+{
+"group": "impression",
+"option": "Contusion",
+"bbox": [
+853,
+194,
+867,
+208
+]
+},
+{
+"group": "impression",
+"option": "Dizziness",
+"bbox": [
+853,
+218,
+867,
+232
+]
+},
+{
+"group": "impression",
+"option": "Hypothermia",
+"bbox": [
+853,
+242,
+867,
+256
+]
+},
+{
+"group": "impression",
+"option": "Chest Pain",
+"bbox": [
+1038,
+170,
+1052,
+184
+]
+},
+{
+"group": "impression",
+"option": "Dental",
+"bbox": [
+1038,
+194,
+1052,
+208
+]
+},
+{
+"group": "impression",
+"option": "Fracture",
+"bbox": [
+1038,
+218,
+1052,
+232
+]
+},
+{
+"group": "impression",
+"option": "Intoxication",
+"bbox": [
+1038,
+242,
+1052,
+256
+]
+},
+{
+"group": "impression",
+"option": "Other",
+"bbox": [
+668,
+266,
+682,
+280
+]
+},
+{
+"group": "treatment",
+"option": "Antacid",
+"bbox": [
+664,
+467,
+677,
+480
+]
+},
+{
+"group": "treatment",
+"option": "Counselling",
+"bbox": [
+664,
+489,
+677,
+502
+]
+},
+{
+"group": "treatment",
+"option": "Ibuprofen",
+"bbox": [
+664,
+511,
+677,
+524
+]
+},
+{
+"group": "treatment",
+"option": "Immobilization",
+"bbox": [
+664,
+533,
+677,
+546
+]
+},
+{
+"group": "treatment",
+"option": "R.I.C.E",
+"bbox": [
+664,
+555,
+677,
+568
+]
+},
+{
+"group": "treatment",
+"option": "Sling",
+"bbox": [
+664,
+577,
+677,
+590
+]
+},
+{
+"group": "treatment",
+"option": "Other",
+"bbox": [
+664,
+599,
+677,
+612
+]
+},
+{
+"group": "treatment",
+"option": "Splint/Taping/Tensor",
+"bbox": [
+944,
+469,
+957,
+482
+]
+},
+{
+"group": "treatment",
+"option": "Stretching",
+"bbox": [
+944,
+491,
+957,
+504
+]
+},
+{
+"group": "treatment",
+"option": "Tylenol",
+"bbox": [
+944,
+513,
+957,
+526
+]
+},
+{
+"group": "treatment",
+"option": "Vaseline",
+"bbox": [
+944,
+535,
+957,
+548
+]
+},
+{
+"group": "treatment",
+"option": "Wound Management",
+"bbox": [
+944,
+557,
+957,
+570
+]
+},
+{
+"group": "treatment",
+"option": "Other",
+"bbox": [
+944,
+579,
+957,
+592
+]
+},
+{
+"group": "treatment",
+"option": "Other",
+"bbox": [
+944,
+601,
+957,
+614
+]
+},
+{
+"group": "discharge_acuity",
+"option": "Black",
+"bbox": [
+662,
+657,
+675,
+670
+]
+},
+{
+"group": "discharge_acuity",
+"option": "Red",
+"bbox": [
+736.171875,
+657,
+749.171875,
+670
+]
+},
+{
+"group": "discharge_acuity",
+"option": "Yellow",
+"bbox": [
+799.875,
+657,
+812.875,
+670
+]
+},
+{
+"group": "discharge_acuity",
+"option": "Green",
+"bbox": [
+878.890625,
+657,
+891.890625,
+670
+]
+},
+{
+"group": "discharge_acuity",
+"option": "White",
+"bbox": [
+957.265625,
+657,
+970.265625,
+670
+]
+},
+{
+"group": "follow_up",
+"option": "Event Medical Team",
+"bbox": [
+662,
+717,
+675,
+730
+]
+},
+{
+"group": "follow_up",
+"option": "ER",
+"bbox": [
+662,
+739,
+675,
+752
+]
+},
+{
+"group": "follow_up",
+"option": "Family Physician/Clinic",
+"bbox": [
+662,
+761,
+675,
+774
+]
+},
+{
+"group": "follow_up",
+"option": "Other",
+"bbox": [
+662,
+783,
+675,
+796
+]
+},
+{
+"group": "disposition",
+"option": "Returned to Event/work",
+"bbox": [
+940,
+719,
+953,
+732
+]
+},
+{
+"group": "disposition",
+"option": "Left Event (private vehicle)",
+"bbox": [
+940,
+741,
+953,
+754
+]
+},
+{
+"group": "disposition",
+"option": "Left Event (taxi)",
+"bbox": [
+940,
+763,
+953,
+776
+]
+},
+{
+"group": "disposition",
+"option": "Left Event (event staff)",
+"bbox": [
+940,
+785,
+953,
+798
+]
+},
+{
+"group": "disposition",
+"option": "Ambulance Transport",
+"bbox": [
+940,
+807,
+953,
+820
+]
+},
+{
+"group": "disposition",
+"option": "Air Evacuation",
+"bbox": [
+940,
+829,
+953,
+842
+]
+},
+{
+"group": "disposition",
+"option": "AMA",
+"bbox": [
+940,
+851,
+953,
+864
+]
+},
+{
+"group": "disposition",
+"option": "Other",
+"bbox": [
+940,
+873,
+953,
+886
+]
+},
+{
+"group": "prevented_visit",
+"option": "Yes",
+"bbox": [
+1000,
+1070,
+1013,
+1083
+]
+},
+{
+"group": "prevented_visit",
+"option": "No",
+"bbox": [
+1078,
+1070,
+1091,
+1083
+]
+}
+]
+},
+"encounter_form_child": {
+"size": [
+1275,
+1650
+],
+"anchors": [
+{
+"text": "ENCOUNTER FORM",
+"bbox": [
+505.5,
+64,
+768.5,
+82
+]
+},
+{
+"text": "Name of Child:",
+"bbox": [
+63,
+103,
+174,
+114
+]
+},
+{
+"text": "DOB:",
+"bbox": [
+543,
+103,
+582,
+114
+]
+},
+{
+"text": "Date:",
+"bbox": [
+843,
+103,
+884,
+114
+]
+},
+{
+"text": "Medical",
+"bbox": [
+141.0,
+141,
+206.0,
+152
+]
+},
+{
+"text": "7 day Medical Screening",
+"bbox": [
+84,
+172,
+243,
+186
+]
+},
+{
+"text": "30 day Comprehensive Exam",
+"bbox": [
+84,
+206,
+275,
+220
+]
+},
+{
+"text": "Emergency Room Visit",
+"bbox": [
+84,
+241,
+230,
+254
+]
+},
+{
+"text": "Sick Visit",
+"bbox": [
+84,
+274,
+142,
+285
+]
+},
+{
+"text": "Well Child Visit",
+"bbox": [
+84,
+308,
+180,
+319
+]
+},
+{
+"text": "Immunization",
+"bbox": [
+84,
+343,
+173,
+353
+]
+},
+{
+"text": "Follow-up (Describe below)",
+"bbox": [
+84,
+376,
+260,
+390
+]
+},
+{
+"text": "Dental",
+"bbox": [
+378.5,
+141,
+434.5,
+152
+]
+},
+{
+"text": "Oral Exam/Cleaning",
+"bbox": [
+316,
+172,
+445,
+186
+]
+},
+{
+"text": "Orthodontia (Braces)",
+"bbox": [
+316,
+240,
+452,
+252
+]
+},
+{
+"text": "Behavioral Health",
+"bbox": [
+563.5,
+141,
+714.5,
+152
+]
+},
+{
+"text": "Psych Evaluation",
+"bbox": [
+549,
+172,
+659,
+186
+]
+},
+{
+"text": "Medication",
+"bbox": [
+549,
+240,
+620,
+251
+]
+},
+{
+"text": "Crisis Evaluation",
+"bbox": [
+549,
+274,
+657,
+285
+]
+},
+{
+"text": "Vision",
+"bbox": [
+846.5,
+141,
+898.5,
+152
+]
+},
+{
+"text": "Hearing",
+"bbox": [
+1072.5,
+141,
+1139.5,
+155
+]
+},
+{
+"text": "Diagnoses/Conditions (medical, mental health, developmental, learning and substance use) :",
+"bbox": [
+62,
+444,
+799,
+458
+]
+},
+{
+"text": "Procedures done and results, if available:",
+"bbox": [
+62,
+542,
+392,
+555
+]
+},
+{
+"text": "Immunizations given:",
+"bbox": [
+62,
+640,
+232,
+654
+]
+},
+{
+"text": "Allergies:",
+"bbox": [
+62,
+738,
+137,
+752
+]
+},
+{
+"text": "Prescription(s) given:",
+"bbox": [
+62,
+836,
+233,
+850
+]
+},
+{
+"text": "Is follow-up or referral to another provider needed?",
+"bbox": [
+62,
+939,
+472,
+953
+]
+},
+{
+"text": "(If yes, describe below.)",
+"bbox": [
+795,
+940,
+949,
+954
+]
+},
+{
+"text": "Other important medical and social information (if applicable):",
+"bbox": [
+62,
+1014,
+559,
+1028
+]
+},
+{
+"text": "Provider Signature:",
+"bbox": [
+60,
+1095,
+204,
+1109
+]
+},
+{
+"text": "Provider Name (Print.):",
+"bbox": [
+669,
+1095,
+841,
+1108
+]
+},
+{
+"text": "Facility:",
+"bbox": [
+60,
+1129,
+116,
+1143
+]
+},
+{
+"text": "Telephone Number:",
+"bbox": [
+668,
+1129,
+815,
+1143
+]
+},
+{
+"text": "AGENCY USE ONLY: Date entered in FamilyNet",
+"bbox": [
+62,
+1159,
+338,
+1172
+]
+},
+{
+"text": "(File copy of Encounter Form in Medical section of paper case record.)",
+"bbox": [
+474,
+1159,
+894,
+1172
+]
+},
+{
+"text": "Rev.January, 2010",
+"bbox": [
+1083,
+1199,
+1192,
+1211
+]
+}
+],
+"zones": {
+"child_name": [
+180.109375,
+94,
+514.109375,
+120.8
+],
+"dob": [
+587.703125,
+94,
+831.703125,
+120.8
+],
+"date": [
+889.890625,
+94,
+1203.890625,
+120.8
+],
+"diagnoses.1": [
+54,
+461,
+443,
+486.4
+],
+"diagnoses.2": [
+442,
+461,
+831,
+486.4
+],
+"diagnoses.3": [
+830,
+461,
+1219,
+486.4
+],
+"diagnoses.4": [
+54,
+485,
+443,
+510.4
+],
+"diagnoses.5": [
+442,
+485,
+831,
+510.4
+],
+"diagnoses.6": [
+830,
+485,
+1219,
+510.4
+],
+"diagnoses.7": [
+54,
+509,
+443,
+534.4
+],
+"diagnoses.8": [
+442,
+509,
+831,
+534.4
+],
+"diagnoses.9": [
+830,
+509,
+1219,
+534.4
+],
+"procedures.1": [
+54,
+559,
+443,
+584.4
+],
+"procedures.2": [
+442,
+559,
+831,
+584.4
+],
+"procedures.3": [
+830,
+559,
+1219,
+584.4
+],
+"procedures.4": [
+54,
+583,
+443,
+608.4
+],
+"procedures.5": [
+442,
+583,
+831,
+608.4
+],
+"procedures.6": [
+830,
+583,
+1219,
+608.4
+],
+"procedures.7": [
+54,
+607,
+443,
+632.4
+],
+"procedures.8": [
+442,
+607,
+831,
+632.4
+],
+"procedures.9": [
+830,
+607,
+1219,
+632.4
+],
+"immunizations.1": [
+54,
+657,
+443,
+682.4
+],
+"immunizations.2": [
+442,
+657,
+831,
+682.4
+],
+"immunizations.3": [
+830,
+657,
+1219,
+682.4
+],
+"immunizations.4": [
+54,
+681,
+443,
+706.4
+],
+"immunizations.5": [
+442,
+681,
+831,
+706.4
+],
+"immunizations.6": [
+830,
+681,
+1219,
+706.4
+],
+"immunizations.7": [
+54,
+705,
+443,
+730.4
+],
+"immunizations.8": [
+442,
+705,
+831,
+730.4
+],
+"immunizations.9": [
+830,
+705,
+1219,
+730.4
+],
+"allergies.1": [
+54,
+755,
+443,
+780.4
+],
+"allergies.2": [
+442,
+755,
+831,
+780.4
+],
+"allergies.3": [
+830,
+755,
+1219,
+780.4
+],
+"allergies.4": [
+54,
+779,
+443,
+804.4
+],
+"allergies.5": [
+442,
+779,
+831,
+804.4
+],
+"allergies.6": [
+830,
+779,
+1219,
+804.4
+],
+"allergies.7": [
+54,
+803,
+443,
+828.4
+],
+"allergies.8": [
+442,
+803,
+831,
+828.4
+],
+"allergies.9": [
+830,
+803,
+1219,
+828.4
+],
+"prescriptions.1": [
+54,
+853,
+443,
+878.4
+],
+"prescriptions.2": [
+442,
+853,
+831,
+878.4
+],
+"prescriptions.3": [
+830,
+853,
+1219,
+878.4
+],
+"prescriptions.4": [
+54,
+877,
+443,
+902.4
+],
+"prescriptions.5": [
+442,
+877,
+831,
+902.4
+],
+"prescriptions.6": [
+830,
+877,
+1219,
+902.4
+],
+"prescriptions.7": [
+54,
+901,
+443,
+926.4
+],
+"prescriptions.8": [
+442,
+901,
+831,
+926.4
+],
+"prescriptions.9": [
+830,
+901,
+1219,
+926.4
+],
+"followup_detail": [
+60,
+956,
+1220,
+1006
+],
+"other_info": [
+60,
+1030,
+1220,
+1080
+],
+"provider_signature": [
+209.921875,
+1086,
+603.921875,
+1112.8
+],
+"provider_name": [
+846.578125,
+1086,
+1200.578125,
+1112.8
+],
+"facility": [
+129.90625,
+1120,
+583.90625,
+1146.8
+],
+"telephone": [
+820.96875,
+1120,
+1184.96875,
+1146.8
+]
+},
+"boxes": [
+{
+"group": "services_medical",
+"option": "7 day Medical Screening",
+"bbox": [
+64,
+170,
+78,
+184
+]
+},
+{
+"group": "services_medical",
+"option": "30 day Comprehensive Exam",
+"bbox": [
+64,
+204,
+78,
+218
+]
+},
+{
+"group": "services_medical",
+"option": "Emergency Room Visit",
+"bbox": [
+64,
+238,
+78,
+252
+]
+},
+{
+"group": "services_medical",
+"option": "Sick Visit",
+"bbox": [
+64,
+272,
+78,
+286
+]
+},
+{
+"group": "services_medical",
+"option": "Well Child Visit",
+"bbox": [
+64,
+306,
+78,
+320
+]
+},
+{
+"group": "services_medical",
+"option": "Immunization",
+"bbox": [
+64,
+340,
+78,
+354
+]
+},
+{
+"group": "services_medical",
+"option": "Follow-up (Describe below)",
+"bbox": [
+64,
+374,
+78,
+388
+]
+},
+{
+"group": "services_medical",
+"option": "Surgery",
+"bbox": [
+64,
+408,
+78,
+422
+]
+},
+{
+"group": "services_dental",
+"option": "Oral Exam/Cleaning",
+"bbox": [
+296,
+170,
+310,
+184
+]
+},
+{
+"group": "services_dental",
+"option": "Follow-Up",
+"bbox": [
+296,
+204,
+310,
+218
+]
+},
+{
+"group": "services_dental",
+"option": "Orthodontia (Braces)",
+"bbox": [
+296,
+238,
+310,
+252
+]
+},
+{
+"group": "services_dental",
+"option": "Surgery",
+"bbox": [
+296,
+272,
+310,
+286
+]
+},
+{
+"group": "services_behavioral",
+"option": "Psych Evaluation",
+"bbox": [
+529,
+170,
+543,
+184
+]
+},
+{
+"group": "services_behavioral",
+"option": "Follow-Up",
+"bbox": [
+529,
+204,
+543,
+218
+]
+},
+{
+"group": "services_behavioral",
+"option": "Medication",
+"bbox": [
+529,
+238,
+543,
+252
+]
+},
+{
+"group": "services_behavioral",
+"option": "Crisis Evaluation",
+"bbox": [
+529,
+272,
+543,
+286
+]
+},
+{
+"group": "services_vision",
+"option": "Evaluation",
+"bbox": [
+762,
+170,
+776,
+184
+]
+},
+{
+"group": "services_vision",
+"option": "Follow-Up",
+"bbox": [
+762,
+204,
+776,
+218
+]
+},
+{
+"group": "services_hearing",
+"option": "Evaluation",
+"bbox": [
+995,
+170,
+1009,
+184
+]
+},
+{
+"group": "services_hearing",
+"option": "Follow-Up",
+"bbox": [
+995,
+204,
+1009,
+218
+]
+},
+{
+"group": "followup_needed",
+"option": "Yes",
+"bbox": [
+615,
+937,
+629,
+951
+]
+},
+{
+"group": "followup_needed",
+"option": "No",
+"bbox": [
+705,
+937,
+719,
+951
+]
+}
+]
+}
+}

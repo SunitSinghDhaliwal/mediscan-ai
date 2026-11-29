@@ -1,0 +1,158 @@
+{
+ "documents": 77,
+ "type_detection": 1.0,
+ "key_fields": 0.9307875894988067,
+ "fields": {
+  "claim_form:policy_no": {
+   "n": 8,
+   "ok": 6
+  },
+  "claim_form:patient_name": {
+   "n": 8,
+   "ok": 8
+  },
+  "claim_form:diagnosis": {
+   "n": 8,
+   "ok": 8
+  },
+  "claim_form:claimed_amount": {
+   "n": 8,
+   "ok": 8
+  },
+  "claim_form:admission_date": {
+   "n": 8,
+   "ok": 8
+  },
+  "claim_form:icd10": {
+   "n": 8,
+   "ok": 5
+  },
+  "policy_schedule:policy_no": {
+   "n": 8,
+   "ok": 8
+  },
+  "policy_schedule:sum_insured": {
+   "n": 8,
+   "ok": 8
+  },
+  "policy_schedule:inception": {
+   "n": 8,
+   "ok": 8
+  },
+  "policy_schedule:room_rent": {
+   "n": 8,
+   "ok": 8
+  },
+  "policy_schedule:copay": {
+   "n": 8,
+   "ok": 8
+  },
+  "policy_schedule:period_end": {
+   "n": 8,
+   "ok": 8
+  },
+  "hospital_bill:bill_no": {
+   "n": 8,
+   "ok": 8
+  },
+  "hospital_bill:patient_name": {
+   "n": 8,
+   "ok": 8
+  },
+  "hospital_bill:admission_date": {
+   "n": 8,
+   "ok": 8
+  },
+  "hospital_bill:gross_total": {
+   "n": 8,
+   "ok": 8
+  },
+  "hospital_bill:items_count": {
+   "n": 8,
+   "ok": 6
+  },
+  "hospital_bill:items_total": {
+   "n": 8,
+   "ok": 6
+  },
+  "payment_receipt:amount": {
+   "n": 8,
+   "ok": 7
+  },
+  "payment_receipt:bill_no": {
+   "n": 8,
+   "ok": 5
+  },
+  "lab_report:patient_name": {
+   "n": 18,
+   "ok": 18
+  },
+  "lab_report:result": {
+   "n": 158,
+   "ok": 142
+  },
+  "prescription:patient_name": {
+   "n": 16,
+   "ok": 16
+  },
+  "prescription:date": {
+   "n": 16,
+   "ok": 16
+  },
+  "prescription:medications": {
+   "n": 16,
+   "ok": 16
+  },
+  "discharge_summary:patient_name": {
+   "n": 7,
+   "ok": 7
+  },
+  "discharge_summary:uhid": {
+   "n": 7,
+   "ok": 7
+  },
+  "discharge_summary:discharge_date": {
+   "n": 7,
+   "ok": 7
+  },
+  "discharge_summary:primary_diagnosis": {
+   "n": 7,
+   "ok": 7
+  },
+  "discharge_summary:medications": {
+   "n": 7,
+   "ok": 7
+  }
+ },
+ "misses": [
+  "C102_claim_form.jpg icd10: want 'I21.4' got '121.4'",
+  "C102_payment_receipt.jpg bill_no: want 'IPB/2026/39396' got '1PB/2026/39396'",
+  "C102_lab_report.jpg result:Blood Urea: want '21' got '2'",
+  "C103_hospital_bill.jpg items_count: want 22 got 21",
+  "C103_hospital_bill.jpg items_total: want 171170.0 got 170650.0",
+  "C103_payment_receipt.jpg bill_no: want 'IPB/2026/35019' got '1PB/2026/35019'",
+  "C103_lab_report.jpg result:Haemoglobin: want '13.7' got '1307'",
+  "C103_lab_report.jpg result:Triglycerides: want '135' got '35'",
+  "C103_lab_report.jpg result:HDL Cholesterol: want '52' got '40'",
+  "C104_hospital_bill.jpg items_count: want 16 got 15",
+  "C104_hospital_bill.jpg items_total: want 69388.0 got 68688.0",
+  "C104_lab_report.jpg result:Platelet Count: want '2.75' got '2'",
+  "C105_payment_receipt.jpg amount: want -21964.0 got 21964.0",
+  "C105_payment_receipt.jpg bill_no: want 'IPB/2026/37755' got '1PB/2026/37755'",
+  "C106_claim_form.jpg policy_no: want 'IL48591788' got '/L48591788'",
+  "C106_claim_form.jpg icd10: want 'I50.21' got '150.21'",
+  "C107_lab_report.jpg result:Haemoglobin: want '13.3' got '13'",
+  "C107_lab_report.jpg result:Platelet Count: want '3.59' got '1.5'",
+  "C108_claim_form.jpg policy_no: want 'IL30842155' got '/L30842155'",
+  "C108_claim_form.jpg icd10: want 'I21.4' got '121.4'",
+  "P001_lab_report_1.jpg result:HbA1c: want '9.2' got None",
+  "P001_lab_report_1.jpg result:Blood Urea: want '21' got '15'",
+  "P001_lab_report_1.jpg result:Serum Potassium: want '3.9' got '3'",
+  "P001_lab_report_2.jpg result:Serum Uric Acid: want '6.2' got '3'",
+  "P001_lab_report_3.jpg result:HbA1c: want '7.1' got None",
+  "P002_lab_report_2.jpg result:LDL Cholesterol: want '73' got '8'",
+  "P004_lab_report_1.jpg result:Serum Creatinine: want '1.31' got '131'",
+  "P004_lab_report_3.jpg result:Haemoglobin: want '13.9' got '13'",
+  "P004_lab_report_3.jpg result:Blood Urea: want '21' got '20'"
+ ]
+}

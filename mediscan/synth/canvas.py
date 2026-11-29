@@ -39,6 +39,8 @@ class Canvas:
     tick: str = "x"  # x | tick | fill
     fields: dict[str, dict] = field(default_factory=dict)
     boxes: list[dict] = field(default_factory=list)
+    printed: list[dict] = field(default_factory=list)  # printed labels with boxes: registration anchors
+    zones: dict[str, list[float]] = field(default_factory=dict)  # where each value may be written
 
     def __post_init__(self) -> None:
         self.img = Image.new("RGB", (self.w, self.h), (252, 252, 250))
@@ -50,6 +52,7 @@ class Canvas:
         """Draws printed text; returns the x where it ends."""
         f = font(size, style)
         self.d.text((x, y), s, font=f, fill=fill, anchor=anchor)
+        self.printed.append({"text": s, "bbox": list(self.d.textbbox((x, y), s, font=f, anchor=anchor))})
         if anchor[0] == "m":
             return x + f.getlength(s) / 2
         return x + f.getlength(s)
@@ -64,6 +67,8 @@ class Canvas:
     def value(self, key: str, s: str, x: float, y: float, size: int = 17, max_w: float | None = None) -> None:
         """Handwritten-looking value whose top-left is (x, y). Shrinks to fit max_w. Recorded as ground truth."""
         s = str(s)
+        if key not in self.zones:
+            self.zones[key] = [x - 6, y - 3, x + (max_w or 330) + 8, y + size * 1.4]
         size = int(size * HAND_SCALE[self.hand])
         f = font(size, self.hand)
         while max_w and s and f.getlength(s) > max_w and size > 9:
@@ -91,6 +96,7 @@ class Canvas:
     def multiline(self, key: str, s: str, x: float, y: float, width: float, line_h: int, lines: int,
                   size: int = 16, rule: bool = True) -> None:
         """Wrapped value over ruled lines; recorded as one field."""
+        self.zones[key] = [x, y - 2, x + width, y + lines * line_h]
         f = font(int(size * HAND_SCALE[self.hand]), self.hand)
         words, rows, cur = s.split(), [], ""
         for w_ in words:

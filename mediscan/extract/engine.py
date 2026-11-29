@@ -1,0 +1,149 @@
+"""The extraction engine: image bytes -> document type + fields with confidence + tables.
+
+    from mediscan.extract.engine import Engine
+    result = Engine(ocr="tesseract").process(open("bill.jpg", "rb").read(), "bill.jpg")
+
+OCR engines: "unlimited" (ocr_server on the GPU), "tesseract" (CPU), "auto" (unlimited when its server
+answers, else tesseract). A cache directory of earlier Unlimited-OCR outputs, keyed by the file's SHA-256,
+lets a laptop demo show GPU-quality results for documents that were OCR'd on the GPU before.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import cv2
+from rapidfuzz import fuzz
+
+from ..ocr import tesseract, unlimited
+from ..ocr.base import OcrPage, norm
+from .documents import PARSERS, Parsed
+from .forms import extract_form
+from .image import deskew, load, remove_rules
+
+REVIEW_THRESHOLD = 0.80
+
+SIGNATURES = [  # (doc type, phrases; first match in the page's top text wins)
+    ("patient_encounter_form", ["patient encounter form"]),
+    ("encounter_form_child", ["name of child", "encounter form"]),
+    ("claim_form", ["claim form", "to be filled in by the insured"]),
+    ("policy_schedule", ["policy schedule"]),
+    ("payment_receipt", ["payment receipt", "received with thanks"]),
+    ("hospital_bill", ["final bill", "in-patient bill", "gross total"]),
+    ("discharge_summary", ["discharge summary"]),
+    ("lab_report", ["biological ref", "lab id", "nabl", "end of report"]),
+    ("intake", ["intake form", "patient information", "emergency contact"]),
+    ("prescription", ["opd no", "rx", "c/o", "follow-up"]),
+]
+TITLES = {"patient_encounter_form": "Patient encounter form", "encounter_form_child": "Child encounter form",
+          "claim_form": "Insurance claim form", "policy_schedule": "Policy schedule", "payment_receipt": "Payment receipt",
+          "hospital_bill": "Hospital bill", "discharge_summary": "Discharge summary", "lab_report": "Lab report",
+          "intake": "Patient intake form", "prescription": "Prescription", "unknown": "Unknown document"}
+
+
+def classify(page: OcrPage) -> tuple[str, float]:
+    text = norm(" ".join(l.text for l in page.lines[:40]))
+    full = norm(page.text)
+    for doc_type, phrases in SIGNATURES:
+        for ph in phrases:
+            if ph in text or (doc_type == "prescription" and f" {ph} " in f" {full} "):
+                return doc_type, 0.95
+    # fuzzy fallback on the first lines (OCR may garble the title)
+    best, best_t = 0, "unknown"
+    for doc_type, phrases in SIGNATURES:
+        for ph in phrases:
+            for l in page.lines[:12]:
+                r = fuzz.partial_ratio(ph, norm(l.text))
+                if r > best and len(ph) > 6:
+                    best, best_t = r, doc_type
+    return (best_t, best / 100) if best >= 80 else ("unknown", 0.3)
+
+
+@dataclass
+class Result:
+    doc_type: str
+    title: str
+    fields: dict[str, dict]
+    tables: dict[str, list] = field(default_factory=dict)
+    ocr: dict = field(default_factory=dict)
+    width: int = 0
+    height: int = 0
+    engine: str = ""
+    ms: int = 0
+    classification_conf: float = 0.0
+
+    @property
+    def confidence(self) -> float:
+        vals = [f["conf"] for f in self.fields.values() if f.get("value") not in (None, "", [])]
+        return round(sum(vals) / len(vals), 3) if vals else 0.0
+
+    @property
+    def needs_review(self) -> list[str]:
+        return [k for k, f in self.fields.items() if f.get("value") not in (None, "", []) and f["conf"] < REVIEW_THRESHOLD]
+
+    def to_json(self) -> dict:
+        return {"doc_type": self.doc_type, "title": self.title, "fields": self.fields, "tables": self.tables,
+                "width": self.width, "height": self.height, "engine": self.engine, "ms": self.ms,
+                "confidence": self.confidence, "needs_review": self.needs_review,
+                "classification_conf": self.classification_conf}
+
+
+class Engine:
+    def __init__(self, ocr: str = "auto", unlimited_url: str = "http://127.0.0.1:8001",
+                 cache_dir: Path | None = None):
+        self.ocr = ocr
+        self.url = unlimited_url
+        self.cache_dir = cache_dir
+
+    def engine_name(self) -> str:
+        if self.ocr == "auto":
+            return "unlimited" if unlimited.health(self.url) else "tesseract"
+        return self.ocr
+
+    def _cached(self, sha: str, w: int, h: int) -> OcrPage | None:
+        if not self.cache_dir:
+            return None
+        p = self.cache_dir / f"{sha}.json"
+        if not p.is_file():
+            return None
+        d = json.loads(p.read_text())
+        page = unlimited.parse(d["text"], w, h)
+        page.engine, page.ms = "unlimited (cached GPU run)", d.get("ms", 0)
+        return page
+
+    def page_ocr(self, data: bytes, filename: str, img) -> OcrPage:
+        h, w = img.shape[:2]
+        sha = hashlib.sha256(data).hexdigest()
+        cached = self._cached(sha, w, h)
+        if cached is not None:
+            return cached
+        name = self.engine_name()
+        if name == "unlimited":
+            ok, buf = cv2.imencode(".png", img)
+            return unlimited.run(buf.tobytes(), filename, self.url, w, h)
+        return tesseract.run(remove_rules(img), psm=6)
+
+    def process(self, data: bytes, filename: str = "upload.jpg") -> Result:
+        t0 = time.perf_counter()
+        img = load(data)[0]
+        img, _ = deskew(img)
+        # cached / GPU outputs refer to the original image, so OCR the bytes as uploaded when cached
+        page = self.page_ocr(data, filename, img)
+        doc_type, cconf = classify(page)
+        tables: dict[str, list] = {}
+        if doc_type in ("patient_encounter_form", "encounter_form_child"):
+            form_page = page if page.engine != "tesseract" else tesseract.run(img)  # sparse mode for anchors
+            res = extract_form(img, form_page, doc_type, zone_ocr=page.engine == "tesseract")
+            fields = res["fields"]
+            tables["registration"] = [res["registration"]]
+        elif doc_type in PARSERS:
+            parsed: Parsed = PARSERS[doc_type](page)
+            fields, tables = parsed.fields, parsed.tables
+        else:
+            fields = {}
+        h, w = img.shape[:2]
+        return Result(doc_type, TITLES[doc_type], fields, tables, page.to_json(), w, h, page.engine,
+                      int((time.perf_counter() - t0) * 1000), cconf)

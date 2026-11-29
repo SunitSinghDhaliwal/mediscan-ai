@@ -1,0 +1,445 @@
+{
+ "engine": "tesseract",
+ "forms": 10,
+ "seconds_per_form": 4.96,
+ "field_exact": 0.575,
+ "cer": 0.5673,
+ "checkbox_acc": {
+  "patient_encounter_form": 0.9815,
+  "encounter_form_child": 1.0
+ },
+ "by_font": {
+  "patrick": 0.4483,
+  "kalam": 0.5223,
+  "architect": 0.6339,
+  "caveat": 0.7593
+ },
+ "review": {
+  "flagged": 290,
+  "flagged_wrong": 223,
+  "passed": 270,
+  "passed_wrong": 15
+ },
+ "fields": {
+  "encounter_form_child:allergies.1": {
+   "n": 5,
+   "exact": 0.0,
+   "cer": 0.58
+  },
+  "encounter_form_child:allergies.2": {
+   "n": 5,
+   "exact": 0.8,
+   "cer": 0.6
+  },
+  "encounter_form_child:allergies.3": {
+   "n": 5,
+   "exact": 0.8,
+   "cer": 2.0
+  },
+  "encounter_form_child:allergies.4": {
+   "n": 5,
+   "exact": 0.8,
+   "cer": 1.6
+  },
+  "encounter_form_child:allergies.5": {
+   "n": 5,
+   "exact": 1.0,
+   "cer": 0.0
+  },
+  "encounter_form_child:allergies.6": {
+   "n": 5,
+   "exact": 1.0,
+   "cer": 0.0
+  },
+  "encounter_form_child:allergies.7": {
+   "n": 5,
+   "exact": 0.8,
+   "cer": 0.4
+  },
+  "encounter_form_child:allergies.8": {
+   "n": 5,
+   "exact": 1.0,
+   "cer": 0.0
+  },
+  "encounter_form_child:allergies.9": {
+   "n": 5,
+   "exact": 1.0,
+   "cer": 0.0
+  },
+  "encounter_form_child:child_name": {
+   "n": 5,
+   "exact": 0.2,
+   "cer": 0.387
+  },
+  "encounter_form_child:date": {
+   "n": 5,
+   "exact": 0.2,
+   "cer": 0.26
+  },
+  "encounter_form_child:diagnoses.1": {
+   "n": 5,
+   "exact": 0.0,
+   "cer": 0.635
+  },
+  "encounter_form_child:diagnoses.2": {
+   "n": 5,
+   "exact": 0.2,
+   "cer": 2.556
+  },
+  "encounter_form_child:diagnoses.3": {
+   "n": 5,
+   "exact": 0.8,
+   "cer": 2.8
+  },
+  "encounter_form_child:diagnoses.4": {
+   "n": 5,
+   "exact": 0.8,
+   "cer": 4.8
+  },
+  "encounter_form_child:diagnoses.5": {
+   "n": 5,
+   "exact": 0.8,
+   "cer": 1.0
+  },
+  "encounter_form_child:diagnoses.6": {
+   "n": 5,
+   "exact": 1.0,
+   "cer": 0.0
+  },
+  "encounter_form_child:diagnoses.7": {
+   "n": 5,
+   "exact": 1.0,
+   "cer": 0.0
+  },
+  "encounter_form_child:diagnoses.8": {
+   "n": 5,
+   "exact": 1.0,
+   "cer": 0.0
+  },
+  "encounter_form_child:diagnoses.9": {
+   "n": 5,
+   "exact": 1.0,
+   "cer": 0.0
+  },
+  "encounter_form_child:dob": {
+   "n": 5,
+   "exact": 0.4,
+   "cer": 0.2
+  },
+  "encounter_form_child:facility": {
+   "n": 5,
+   "exact": 0.0,
+   "cer": 0.299
+  },
+  "encounter_form_child:followup_detail": {
+   "n": 5,
+   "exact": 0.2,
+   "cer": 7.857
+  },
+  "encounter_form_child:immunizations.1": {
+   "n": 5,
+   "exact": 0.2,
+   "cer": 0.644
+  },
+  "encounter_form_child:immunizations.2": {
+   "n": 5,
+   "exact": 0.8,
+   "cer": 0.8
+  },
+  "encounter_form_child:immunizations.3": {
+   "n": 5,
+   "exact": 0.8,
+   "cer": 0.4
+  },
+  "encounter_form_child:immunizations.4": {
+   "n": 5,
+   "exact": 0.6,
+   "cer": 2.6
+  },
+  "encounter_form_child:immunizations.5": {
+   "n": 5,
+   "exact": 1.0,
+   "cer": 0.0
+  },
+  "encounter_form_child:immunizations.6": {
+   "n": 5,
+   "exact": 1.0,
+   "cer": 0.0
+  },
+  "encounter_form_child:immunizations.7": {
+   "n": 5,
+   "exact": 0.8,
+   "cer": 1.0
+  },
+  "encounter_form_child:immunizations.8": {
+   "n": 5,
+   "exact": 1.0,
+   "cer": 0.0
+  },
+  "encounter_form_child:immunizations.9": {
+   "n": 5,
+   "exact": 1.0,
+   "cer": 0.0
+  },
+  "encounter_form_child:other_info": {
+   "n": 5,
+   "exact": 0.2,
+   "cer": 2.493
+  },
+  "encounter_form_child:prescriptions.1": {
+   "n": 5,
+   "exact": 0.2,
+   "cer": 0.303
+  },
+  "encounter_form_child:prescriptions.2": {
+   "n": 5,
+   "exact": 0.6,
+   "cer": 0.4
+  },
+  "encounter_form_child:prescriptions.3": {
+   "n": 5,
+   "exact": 0.8,
+   "cer": 0.6
+  },
+  "encounter_form_child:prescriptions.4": {
+   "n": 5,
+   "exact": 0.6,
+   "cer": 7.8
+  },
+  "encounter_form_child:prescriptions.5": {
+   "n": 5,
+   "exact": 1.0,
+   "cer": 0.0
+  },
+  "encounter_form_child:prescriptions.6": {
+   "n": 5,
+   "exact": 1.0,
+   "cer": 0.0
+  },
+  "encounter_form_child:prescriptions.7": {
+   "n": 5,
+   "exact": 0.8,
+   "cer": 0.4
+  },
+  "encounter_form_child:prescriptions.8": {
+   "n": 5,
+   "exact": 0.8,
+   "cer": 3.4
+  },
+  "encounter_form_child:prescriptions.9": {
+   "n": 5,
+   "exact": 1.0,
+   "cer": 0.0
+  },
+  "encounter_form_child:procedures.1": {
+   "n": 5,
+   "exact": 0.0,
+   "cer": 0.625
+  },
+  "encounter_form_child:procedures.2": {
+   "n": 5,
+   "exact": 0.6,
+   "cer": 0.448
+  },
+  "encounter_form_child:procedures.3": {
+   "n": 5,
+   "exact": 0.8,
+   "cer": 1.0
+  },
+  "encounter_form_child:procedures.4": {
+   "n": 5,
+   "exact": 0.6,
+   "cer": 7.8
+  },
+  "encounter_form_child:procedures.5": {
+   "n": 5,
+   "exact": 1.0,
+   "cer": 0.0
+  },
+  "encounter_form_child:procedures.6": {
+   "n": 5,
+   "exact": 1.0,
+   "cer": 0.0
+  },
+  "encounter_form_child:procedures.7": {
+   "n": 5,
+   "exact": 1.0,
+   "cer": 0.0
+  },
+  "encounter_form_child:procedures.8": {
+   "n": 5,
+   "exact": 1.0,
+   "cer": 0.0
+  },
+  "encounter_form_child:procedures.9": {
+   "n": 5,
+   "exact": 1.0,
+   "cer": 0.0
+  },
+  "encounter_form_child:provider_name": {
+   "n": 5,
+   "exact": 0.2,
+   "cer": 0.353
+  },
+  "encounter_form_child:provider_signature": {
+   "n": 5,
+   "exact": 0.0,
+   "cer": 0.471
+  },
+  "encounter_form_child:telephone": {
+   "n": 5,
+   "exact": 0.0,
+   "cer": 0.413
+  },
+  "patient_encounter_form:additional_notes": {
+   "n": 5,
+   "exact": 0.0,
+   "cer": 1.707
+  },
+  "patient_encounter_form:age": {
+   "n": 5,
+   "exact": 1.0,
+   "cer": 0.0
+  },
+  "patient_encounter_form:allergies": {
+   "n": 5,
+   "exact": 1.0,
+   "cer": 0.0
+  },
+  "patient_encounter_form:attendant": {
+   "n": 5,
+   "exact": 0.8,
+   "cer": 0.016
+  },
+  "patient_encounter_form:avpu": {
+   "n": 5,
+   "exact": 1.0,
+   "cer": 0.0
+  },
+  "patient_encounter_form:category": {
+   "n": 5,
+   "exact": 0.8,
+   "cer": 0.2
+  },
+  "patient_encounter_form:complaint": {
+   "n": 5,
+   "exact": 0.8,
+   "cer": 0.017
+  },
+  "patient_encounter_form:date_time": {
+   "n": 5,
+   "exact": 0.0,
+   "cer": 0.25
+  },
+  "patient_encounter_form:discharge_instructions": {
+   "n": 5,
+   "exact": 1.0,
+   "cer": 0.0
+  },
+  "patient_encounter_form:discharge_time": {
+   "n": 5,
+   "exact": 0.2,
+   "cer": 0.32
+  },
+  "patient_encounter_form:dob": {
+   "n": 5,
+   "exact": 0.6,
+   "cer": 0.146
+  },
+  "patient_encounter_form:event": {
+   "n": 5,
+   "exact": 0.0,
+   "cer": 0.327
+  },
+  "patient_encounter_form:first": {
+   "n": 5,
+   "exact": 0.6,
+   "cer": 0.214
+  },
+  "patient_encounter_form:history": {
+   "n": 5,
+   "exact": 0.0,
+   "cer": 0.179
+  },
+  "patient_encounter_form:impression_other": {
+   "n": 5,
+   "exact": 0.0,
+   "cer": 5.812
+  },
+  "patient_encounter_form:iv": {
+   "n": 30,
+   "exact": 0.6,
+   "cer": 0.163
+  },
+  "patient_encounter_form:last": {
+   "n": 5,
+   "exact": 0.4,
+   "cer": 0.222
+  },
+  "patient_encounter_form:location": {
+   "n": 5,
+   "exact": 0.6,
+   "cer": 0.034
+  },
+  "patient_encounter_form:medications": {
+   "n": 5,
+   "exact": 1.0,
+   "cer": 0.0
+  },
+  "patient_encounter_form:mgm_pt_id": {
+   "n": 5,
+   "exact": 0.4,
+   "cer": 0.12
+  },
+  "patient_encounter_form:participant_id": {
+   "n": 5,
+   "exact": 0.2,
+   "cer": 0.6
+  },
+  "patient_encounter_form:past_history": {
+   "n": 5,
+   "exact": 1.0,
+   "cer": 0.0
+  },
+  "patient_encounter_form:phn": {
+   "n": 5,
+   "exact": 0.6,
+   "cer": 0.049
+  },
+  "patient_encounter_form:phone": {
+   "n": 5,
+   "exact": 0.0,
+   "cer": 0.187
+  },
+  "patient_encounter_form:physical_findings": {
+   "n": 5,
+   "exact": 0.0,
+   "cer": 1.203
+  },
+  "patient_encounter_form:physician": {
+   "n": 5,
+   "exact": 0.6,
+   "cer": 0.083
+  },
+  "patient_encounter_form:provider_level": {
+   "n": 5,
+   "exact": 1.0,
+   "cer": 0.0
+  },
+  "patient_encounter_form:ra_id": {
+   "n": 5,
+   "exact": 0.6,
+   "cer": 0.2
+  },
+  "patient_encounter_form:signature": {
+   "n": 5,
+   "exact": 0.8,
+   "cer": 0.024
+  },
+  "patient_encounter_form:vitals": {
+   "n": 120,
+   "exact": 0.4,
+   "cer": 0.455
+  }
+ }
+}

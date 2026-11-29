@@ -94,7 +94,7 @@ def adult(rng: random.Random, hand: str | None = None) -> tuple[Canvas, dict]:
     c.line(68, 80, W - 50, 84, 2)
     c.text(480, 92, "Event:", 17, "bold")
     c.line(548, 110, 905, 110)
-    c.value("event", rng.choice(EVENTS), 556, 89, 17)
+    c.value("event", rng.choice(EVENTS), 556, 89, 17, max_w=340)
 
     # ---- left column: demographics -----------------------------------------------------------
     x = 66
@@ -102,17 +102,17 @@ def adult(rng: random.Random, hand: str | None = None) -> tuple[Canvas, dict]:
     rows = [("last", "Last Name:", last), ("first", "First Name:", first), ("phone", "Phone #:", _phone(rng))]
     for i, (k, lab, v) in enumerate(rows):
         c.labeled(k, lab, v, x, 166 + i * 28, 16, 17)
-    c.labeled("age", "Age:", str(age), x, 250, 16, 17)
+    c.labeled("age", "Age:", str(age), x, 250, 16, 17, max_w=130)
     bx = 268
     for opt in ["Female", "Male", "Transgender"]:
         bx = c.checkbox("gender", opt, opt == sex, bx, 251, 15, label_size=13) + 16
-    c.labeled("dob", "DOB*:", _maybe(rng, 0.9, dob.strftime("%d/%m/%Y")), x, 280, 16, 17)
-    c.labeled("phn", "PHN*:", _maybe(rng, 0.85, str(rng.randint(10**9, 10**10 - 1))), 326, 280, 16, 17)
+    c.labeled("dob", "DOB*:", _maybe(rng, 0.9, dob.strftime("%d/%m/%Y")), x, 280, 16, 17, max_w=180)
+    c.labeled("phn", "PHN*:", _maybe(rng, 0.85, str(rng.randint(10**9, 10**10 - 1))), 326, 280, 16, 17, max_w=240)
     c.labeled("physician", "Family Physician*:", _maybe(rng, 0.85, rng.choice(PHYSICIANS)), x, 310, 16, 17)
 
-    c.labeled("category", "PATIENT CATEGORY", rng.choice("AEPSU"), x, 350, 17, 17, "bold")
+    c.labeled("category", "PATIENT CATEGORY", rng.choice("AEPSU"), x, 350, 17, 17, "bold", max_w=100)
     c.text(x, 374, "(A=Athlete, E=Event Staff, P=Performer, S=Spectator, U=Unknown)", 11)
-    c.labeled("participant_id", "PARTICIPANT ID", str(rng.randint(1000, 9999)), x, 394, 17, 17, "bold")
+    c.labeled("participant_id", "PARTICIPANT ID", str(rng.randint(1000, 9999)), x, 394, 17, 17, "bold", max_w=150)
     c.text(x, 416, "(Race/Bib Number)", 11)
     c.text(x, 440, "TRIAGE ACUITY SCALE**", 17, "bold")
     triage = rng.choice(ACUITY)
@@ -129,7 +129,7 @@ def adult(rng: random.Random, hand: str | None = None) -> tuple[Canvas, dict]:
 
     c.text(60, 784, "Level of Consciousness", 17, "bold")
     c.text(90, 806, "(AVPU)", 11)
-    c.value("avpu", rng.choice("AVPU"), 150, 822, 17)
+    c.value("avpu", rng.choice("AVPU"), 150, 822, 17, max_w=60)
 
     # vitals grid
     gx0, gy0, gx1 = 256, 788, 674
@@ -214,13 +214,13 @@ def adult(rng: random.Random, hand: str | None = None) -> tuple[Canvas, dict]:
     c.checkbox("prevented_visit", "Yes", prev == "Yes", 1000, 1070, 13)
     c.checkbox("prevented_visit", "No", prev == "No", 1078, 1070, 13)
     c.labeled("provider_level", "LEVEL OF TRAINING OF CARE PROVIDER***", rng.choice(PROVIDER_LEVELS), 656, 1100,
-              16, 16, "bold")
-    c.labeled("location", "LOCATION CARE WAS PROVIDED", rng.choice(LOCATIONS), 656, 1130, 16, 16, "bold")
+              16, 16, "bold", max_w=170)
+    c.labeled("location", "LOCATION CARE WAS PROVIDED", rng.choice(LOCATIONS), 656, 1130, 16, 16, "bold", max_w=270)
     c.labeled("discharge_time", "DISCHARGE TIME",
-              f"{(when + dt.timedelta(minutes=rng.randint(20, 180))):%H:%M}", 656, 1160, 16, 16, "bold")
-    c.labeled("attendant", "Name of Attendant (please PRINT)", attendant, 656, 1194, 16, 16, "bold")
+              f"{(when + dt.timedelta(minutes=rng.randint(20, 180))):%H:%M}", 656, 1160, 16, 16, "bold", max_w=120)
+    c.labeled("attendant", "Name of Attendant (please PRINT)", attendant, 656, 1194, 16, 16, "bold", max_w=240)
     c.labeled("signature", "Signature of Attendant", f"{attendant[0]}. {attendant.split()[-1]}", 656, 1228, 16, 18,
-              "bold")
+              "bold", max_w=290)
 
     c.rect(52, 1420, 666, 1588)
     for i, s in enumerate(["*DOB, PHN, Family Physician (Optional)", "**Triage/Discharge Acuity Scale Level",
@@ -233,9 +233,9 @@ def adult(rng: random.Random, hand: str | None = None) -> tuple[Canvas, dict]:
     c.text(62, 1546, "***Level of Training of Care Provider", 11)
     c.text(62, 1564, "PCP, SFA, OFA #, EMR, LPN, RN, NP, MD, Chiro, Physio, etc.", 11)
     c.text(502, 1428, "MGM Pt. ID:", 12)
-    c.value("mgm_pt_id", str(rng.randint(10000, 99999)), 512, 1458, 16)
+    c.value("mgm_pt_id", str(rng.randint(10000, 99999)), 512, 1458, 16, max_w=140)
     c.text(502, 1512, "RA ID:", 12)
-    c.value("ra_id", str(rng.randint(1000, 9999)), 512, 1540, 16)
+    c.value("ra_id", str(rng.randint(1000, 9999)), 512, 1540, 16, max_w=140)
     c.text(1172, 1628, "2011", 12)
 
     truth = c.truth(ADULT_GROUPS)
@@ -275,8 +275,8 @@ def child(rng: random.Random, hand: str | None = None) -> tuple[Canvas, dict]:
     c.line(538, 92, 538, 128)
     c.line(838, 92, 838, 128)
     c.labeled("child_name", "Name of Child:", f"{first} {last}", 63, 100, 15, 17, max_w=320)
-    c.labeled("dob", "DOB:", dob.strftime("%d/%m/%Y"), 543, 100, 15, 17)
-    c.labeled("date", "Date:", date.strftime("%d/%m/%Y"), 843, 100, 15, 17)
+    c.labeled("dob", "DOB:", dob.strftime("%d/%m/%Y"), 543, 100, 15, 17, max_w=230)
+    c.labeled("date", "Date:", date.strftime("%d/%m/%Y"), 843, 100, 15, 17, max_w=300)
 
     col_x = [L, 290, 523, 756, 989, R]
     c.rect(L, 132, R, 436)
@@ -301,9 +301,8 @@ def child(rng: random.Random, hand: str | None = None) -> tuple[Canvas, dict]:
         c.line(444, y, 444, y + 72)
         c.line(832, y, 832, y + 72)
         cells = [(60, 0), (448, 0), (836, 0), (60, 1), (448, 1), (836, 1), (60, 2), (448, 2), (836, 2)]
-        for i, it in enumerate(items):
-            x, r = cells[i]
-            c.value(f"{key}.{i + 1}", it, x, y + r * 24 + 2, 16, max_w=375)
+        for i, (x, r) in enumerate(cells):
+            c.value(f"{key}.{i + 1}", items[i] if i < len(items) else "", x, y + r * 24 + 2, 16, max_w=375)
         c.fields[key] = {"value": "; ".join(items), "bbox": None}
         return y + 72
 

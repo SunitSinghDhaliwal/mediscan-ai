@@ -149,7 +149,7 @@ def hospital_bill(case: ClaimCase, items: list[dict], name: str, uhid: str, ipd:
         rows.append([str(n), f"{it['head']}: {it['item']}" if it["head"] in ("Consumables",) else it["item"],
                      str(it["qty"]), _money(it["rate"]), _money(it["amount"])])
     page.table(rows, [0.08, 0.5, 0.08, 0.16, 0.18], size=21, pad=6)
-    advance = rng.choice([10000, 20000, 25000, 50000])
+    advance = min(rng.choice([10000, 20000, 25000, 50000]), int(shown_total * 0.4) // 1000 * 1000)
     page.table([["Gross Total", _money(shown_total)], ["Less: Advance paid", _money(advance)],
                 ["Balance paid at discharge", _money(shown_total - advance)]], [0.7, 0.3], size=23, header=False)
     page.gap(30)

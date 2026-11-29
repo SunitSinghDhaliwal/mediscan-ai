@@ -1,0 +1,114 @@
+"""Image loading and clean-up (OpenCV): PDF/image bytes -> straightened BGR page."""
+from __future__ import annotations
+
+import cv2
+import numpy as np
+
+
+def load(data: bytes, max_side: int = 2400) -> list[np.ndarray]:
+    """Returns one BGR image per page. PDFs are rendered at 200 dpi (needs pymupdf)."""
+    if data[:5] == b"%PDF-":
+        import fitz  # pymupdf
+
+        pages = []
+        with fitz.open(stream=data, filetype="pdf") as doc:
+            for page in doc:
+                pix = page.get_pixmap(dpi=200)
+                arr = np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.width, pix.n)
+                pages.append(cv2.cvtColor(arr, cv2.COLOR_RGB2BGR if pix.n == 3 else cv2.COLOR_RGBA2BGR))
+        return [_limit(p, max_side) for p in pages]
+    img = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
+    if img is None:
+        raise ValueError("not an image or PDF")
+    return [_limit(img, max_side)]
+
+
+def _limit(img: np.ndarray, max_side: int) -> np.ndarray:
+    h, w = img.shape[:2]
+    s = max_side / max(h, w)
+    return cv2.resize(img, (int(w * s), int(h * s)), interpolation=cv2.INTER_AREA) if s < 1 else img
+
+
+def skew_angle(img: np.ndarray) -> float:
+    """Angle (degrees) of the page's long near-horizontal lines (table rules, underlines)."""
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY) if img.ndim == 3 else img
+    edges = cv2.Canny(gray, 60, 180)
+    w = gray.shape[1]
+    lines = cv2.HoughLinesP(edges, 1, np.pi / 1800, threshold=120, minLineLength=w // 5, maxLineGap=8)
+    if lines is None:
+        return 0.0
+    angles = []
+    for x0, y0, x1, y1 in lines.reshape(-1, 4):
+        a = np.degrees(np.arctan2(y1 - y0, x1 - x0))
+        if abs(a) < 5:
+            angles.append(a)
+    return float(np.median(angles)) if len(angles) >= 3 else 0.0
+
+
+def deskew(img: np.ndarray) -> tuple[np.ndarray, float]:
+    a = skew_angle(img)
+    if abs(a) < 0.08:
+        return img, 0.0
+    h, w = img.shape[:2]
+    m = cv2.getRotationMatrix2D((w / 2, h / 2), a, 1.0)
+    out = cv2.warpAffine(img, m, (w, h), flags=cv2.INTER_CUBIC, borderValue=(250, 250, 250))
+    return out, a
+
+
+def enhance(img: np.ndarray) -> np.ndarray:
+    """Contrast clean-up for OCR: grayscale, CLAHE, light denoise."""
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY) if img.ndim == 3 else img
+    gray = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8)).apply(gray)
+    return cv2.fastNlMeansDenoising(gray, None, 7, 7, 21)
+
+
+def ink_fraction(gray: np.ndarray, box: tuple[float, float, float, float], shrink: float = 0.22) -> float:
+    """Fraction of dark pixels inside a box (shrunk to skip its border) - the checkbox reader."""
+    x0, y0, x1, y1 = box
+    dx, dy = (x1 - x0) * shrink, (y1 - y0) * shrink
+    xa, ya, xb, yb = int(round(x0 + dx)), int(round(y0 + dy)), int(round(x1 - dx)), int(round(y1 - dy))
+    h, w = gray.shape[:2]
+    xa, ya, xb, yb = max(0, xa), max(0, ya), min(w, xb), min(h, yb)
+    if xb <= xa or yb <= ya:
+        return 0.0
+    crop = gray[ya:yb, xa:xb]
+    return float((crop < 140).mean())
+
+
+def snap_square(gray: np.ndarray, box: tuple[float, float, float, float], search: float = 10) -> tuple | None:
+    """Find the printed checkbox square near an expected position; returns its box or None."""
+    x0, y0, x1, y1 = box
+    size = (x1 - x0 + y1 - y0) / 2
+    h, w = gray.shape[:2]
+    xa, ya = max(0, int(x0 - search)), max(0, int(y0 - search))
+    xb, yb = min(w, int(x1 + search)), min(h, int(y1 + search))
+    crop = gray[ya:yb, xa:xb]
+    if crop.size == 0:
+        return None
+    bw = cv2.adaptiveThreshold(crop, 255, cv2.ADAPTIVE_THRESH_MEAN_C, cv2.THRESH_BINARY_INV, 15, 8)
+    contours, _ = cv2.findContours(bw, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)
+    best, best_d = None, 1e9
+    for c in contours:
+        bx, by, bw_, bh = cv2.boundingRect(c)
+        if not (0.65 * size <= bw_ <= 1.4 * size and 0.65 * size <= bh <= 1.4 * size):
+            continue
+        if abs(bw_ - bh) > 0.3 * size:
+            continue
+        d = abs(xa + bx - x0) + abs(ya + by - y0)
+        if d < best_d:
+            best, best_d = (xa + bx, ya + by, xa + bx + bw_, ya + by + bh), d
+    return best
+
+
+def remove_rules(img: np.ndarray) -> np.ndarray:
+    """Grayscale page with table borders and underlines whited out - Tesseract reads ruled tables
+    badly otherwise. Unlimited-OCR gets the original image."""
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY) if img.ndim == 3 else img.copy()
+    bw = cv2.adaptiveThreshold(gray, 255, cv2.ADAPTIVE_THRESH_MEAN_C, cv2.THRESH_BINARY_INV, 25, 15)
+    w = gray.shape[1]
+    horiz = cv2.morphologyEx(bw, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (max(30, w // 40), 1)))
+    vert = cv2.morphologyEx(bw, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (1, max(25, w // 45))))
+    mask = cv2.dilate(horiz | vert, np.ones((3, 3), np.uint8))
+    out = gray.copy()
+    out[mask > 0] = 255
+    return out
