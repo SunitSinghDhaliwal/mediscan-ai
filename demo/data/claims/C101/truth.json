@@ -1,0 +1,364 @@
+{
+ "claim_id": "C101",
+ "admission": "dengue",
+ "patient": {
+  "name": "Neha Patel",
+  "dob": "1971-04-04",
+  "sex": "Female",
+  "phone": "+91 646618 27326",
+  "policy_no": "PMJ59813338"
+ },
+ "insurer": "HDFC ERGO",
+ "plan": "Optima Secure",
+ "sum_insured": 1000000,
+ "room": "Semi-Private Room",
+ "admitted": "2026-08-20",
+ "discharged": "2026-08-24",
+ "claimed": 26776,
+ "billed": 26776,
+ "bill_no": "IPB/2026/64948",
+ "problems": [
+  "missing_document"
+ ],
+ "missing_document": "discharge_summary",
+ "documents": [
+  {
+   "file": "C101_claim_form.jpg",
+   "kind": "claim_form",
+   "truth": {
+    "doc_type": "claim_form",
+    "policy_no": "PMJ59813338",
+    "insured_name": "Neha Patel",
+    "patient_name": "Neha Patel",
+    "relationship": "Self",
+    "sex": "Female",
+    "dob": "1971-04-04",
+    "hospital": "CityCare Multispeciality Hospital",
+    "room": "Semi-Private Room",
+    "admission_date": "2026-08-20",
+    "discharge_date": "2026-08-24",
+    "diagnosis": "Dengue Fever with Thrombocytopenia",
+    "icd10": "A90",
+    "claim_type": "Reimbursement",
+    "claimed_amount": 26776,
+    "billed_amount": 26776,
+    "ip_no": "IPD/2026/7860",
+    "procedure": "Nil",
+    "doctor": "Dr. Sameer Bhalla",
+    "bank": "State Bank of India",
+    "ifsc": "SBIN0001599"
+   }
+  },
+  {
+   "file": "C101_policy_schedule.jpg",
+   "kind": "policy_schedule",
+   "truth": {
+    "doc_type": "policy_schedule",
+    "policy_no": "PMJ59813338",
+    "insurer": "HDFC ERGO",
+    "product": "Optima Secure",
+    "insured_name": "Neha Patel",
+    "dob": "1971-04-04",
+    "sex": "Female",
+    "policy_start": "2025-11-06",
+    "policy_end": "2026-11-05",
+    "inception": "2021-11-07",
+    "sum_insured": 1000000,
+    "copay_pct": 0,
+    "room_rent": "Single Private AC",
+    "tpa": "In-house claims",
+    "ped": [
+     "Essential Hypertension"
+    ]
+   }
+  },
+  {
+   "file": "C101_hospital_bill.jpg",
+   "kind": "hospital_bill",
+   "truth": {
+    "doc_type": "hospital_bill",
+    "bill_no": "IPB/2026/64948",
+    "bill_date": "2026-08-24",
+    "patient_name": "Neha Patel",
+    "uhid": "CC845539",
+    "ipd_no": "IPD/2026/7860",
+    "room": "Semi-Private Room",
+    "admission_date": "2026-08-20",
+    "discharge_date": "2026-08-24",
+    "items": [
+     {
+      "head": "Room Charges",
+      "item": "Semi-Private Room (4 days x 3000)",
+      "qty": 4,
+      "rate": 3000,
+      "amount": 12000
+     },
+     {
+      "head": "Nursing",
+      "item": "Nursing charges",
+      "qty": 4,
+      "rate": 600,
+      "amount": 2400
+     },
+     {
+      "head": "Consultation",
+      "item": "Consultant visits",
+      "qty": 8,
+      "rate": 800,
+      "amount": 6400
+     },
+     {
+      "head": "Pharmacy",
+      "item": "IV NS 500 ml",
+      "qty": 10,
+      "rate": 42,
+      "amount": 420
+     },
+     {
+      "head": "Pharmacy",
+      "item": "IV RL 500 ml",
+      "qty": 6,
+      "rate": 48,
+      "amount": 288
+     },
+     {
+      "head": "Pharmacy",
+      "item": "Inj. Ondansetron 4 mg",
+      "qty": 4,
+      "rate": 22,
+      "amount": 88
+     },
+     {
+      "head": "Pharmacy",
+      "item": "Tab. Dolo 650",
+      "qty": 10,
+      "rate": 18,
+      "amount": 180
+     },
+     {
+      "head": "Pharmacy",
+      "item": "Tab. Ondem 4",
+      "qty": 10,
+      "rate": 18,
+      "amount": 180
+     },
+     {
+      "head": "Pharmacy",
+      "item": "Tab. Telma 40",
+      "qty": 10,
+      "rate": 18,
+      "amount": 180
+     },
+     {
+      "head": "Investigations",
+      "item": "NS1 Antigen",
+      "qty": 1,
+      "rate": 650,
+      "amount": 650
+     },
+     {
+      "head": "Investigations",
+      "item": "Platelet Count",
+      "qty": 4,
+      "rate": 150,
+      "amount": 600
+     },
+     {
+      "head": "Investigations",
+      "item": "Dengue IgM",
+      "qty": 1,
+      "rate": 700,
+      "amount": 700
+     },
+     {
+      "head": "Investigations",
+      "item": "Complete Blood Count",
+      "qty": 1,
+      "rate": 350,
+      "amount": 350
+     },
+     {
+      "head": "Investigations",
+      "item": "Kidney Function Test",
+      "qty": 1,
+      "rate": 650,
+      "amount": 650
+     },
+     {
+      "head": "Investigations",
+      "item": "Electrolytes",
+      "qty": 1,
+      "rate": 500,
+      "amount": 500
+     },
+     {
+      "head": "Consumables",
+      "item": "Registration charges",
+      "qty": 1,
+      "rate": 500,
+      "amount": 500
+     },
+     {
+      "head": "Consumables",
+      "item": "Documentation charges",
+      "qty": 1,
+      "rate": 300,
+      "amount": 300
+     },
+     {
+      "head": "Consumables",
+      "item": "Cotton and gauze",
+      "qty": 1,
+      "rate": 240,
+      "amount": 240
+     },
+     {
+      "head": "Consumables",
+      "item": "Surgical mask",
+      "qty": 1,
+      "rate": 150,
+      "amount": 150
+     }
+    ],
+    "items_total": 26776,
+    "stated_total": 26776,
+    "advance": 10000
+   }
+  },
+  {
+   "file": "C101_payment_receipt.jpg",
+   "kind": "payment_receipt",
+   "truth": {
+    "doc_type": "payment_receipt",
+    "receipt_no": "RCPT/2026/73567",
+    "date": "2026-08-24",
+    "received_from": "Neha Patel",
+    "bill_no": "IPB/2026/64948",
+    "amount": 16776,
+    "mode": "Debit Card"
+   }
+  },
+  {
+   "file": "C101_lab_report.jpg",
+   "kind": "lab_report",
+   "truth": {
+    "doc_type": "lab_report",
+    "date": "2026-08-19",
+    "patient_name": "Neha Patel",
+    "age": 55,
+    "sex": "Female",
+    "lab": "Precision Path Labs",
+    "lab_id": "LB260823518",
+    "referred_by": "Dr. Anil K. Sharma",
+    "results": [
+     {
+      "panel": "COMPLETE BLOOD COUNT",
+      "test": "Haemoglobin",
+      "value": "14.3",
+      "unit": "g/dL",
+      "ref_range": "12 - 16.5",
+      "flag": "N"
+     },
+     {
+      "panel": "COMPLETE BLOOD COUNT",
+      "test": "Total Leucocyte Count",
+      "value": "8273",
+      "unit": "cells/cumm",
+      "ref_range": "4000 - 11000",
+      "flag": "N"
+     },
+     {
+      "panel": "COMPLETE BLOOD COUNT",
+      "test": "Platelet Count",
+      "value": "2.25",
+      "unit": "lakhs/cumm",
+      "ref_range": "1.5 - 4.5",
+      "flag": "N"
+     },
+     {
+      "panel": "KIDNEY FUNCTION TEST",
+      "test": "Blood Urea",
+      "value": "34",
+      "unit": "mg/dL",
+      "ref_range": "15 - 40",
+      "flag": "N"
+     },
+     {
+      "panel": "KIDNEY FUNCTION TEST",
+      "test": "Serum Creatinine",
+      "value": "0.99",
+      "unit": "mg/dL",
+      "ref_range": "0.6 - 1.3",
+      "flag": "N"
+     },
+     {
+      "panel": "KIDNEY FUNCTION TEST",
+      "test": "Serum Uric Acid",
+      "value": "6.4",
+      "unit": "mg/dL",
+      "ref_range": "3.5 - 7.2",
+      "flag": "N"
+     },
+     {
+      "panel": "ELECTROLYTES",
+      "test": "Serum Sodium",
+      "value": "140",
+      "unit": "mmol/L",
+      "ref_range": "135 - 145",
+      "flag": "N"
+     },
+     {
+      "panel": "ELECTROLYTES",
+      "test": "Serum Potassium",
+      "value": "4.7",
+      "unit": "mmol/L",
+      "ref_range": "3.5 - 5.1",
+      "flag": "N"
+     }
+    ]
+   }
+  },
+  {
+   "file": "C101_prescription.jpg",
+   "kind": "prescription",
+   "truth": {
+    "doc_type": "prescription",
+    "date": "2026-09-04",
+    "patient_name": "Neha Patel",
+    "age": 55,
+    "sex": "Female",
+    "doctor": "Dr. R. Venkatesh",
+    "clinic": "Healwell Multispeciality Clinic",
+    "opd_no": "OPD/2026/9320",
+    "vitals": {
+     "bp": "142/84",
+     "pulse": 92,
+     "temp": "100.2",
+     "spo2": 95,
+     "weight": 74
+    },
+    "complaint": "Routine follow-up, no fresh complaints",
+    "diagnoses": [
+     {
+      "description": "Essential Hypertension",
+      "icd10": "I10"
+     }
+    ],
+    "medications": [
+     {
+      "name": "Tab. Telma 40",
+      "brand": "Telma 40",
+      "generic": "telmisartan",
+      "strength": "40 mg",
+      "dose": "1 tab",
+      "frequency": "1-0-0",
+      "timing": "after breakfast",
+      "duration": "30 days"
+     }
+    ],
+    "follow_up": "2026-09-11",
+    "generic_printed": false
+   }
+  }
+ ]
+}

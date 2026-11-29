@@ -1,0 +1,346 @@
+{
+ "claim_id": "C111",
+ "admission": "dengue",
+ "patient": {
+  "name": "Arvind Nair",
+  "dob": "1995-12-05",
+  "sex": "Male",
+  "phone": "+91 979386 51728",
+  "policy_no": "CH91812755"
+ },
+ "insurer": "Star Health",
+ "plan": "Family Health Optima",
+ "sum_insured": 500000,
+ "room": "Single Private AC",
+ "admitted": "2026-02-04",
+ "discharged": "2026-02-08",
+ "claimed": 33426,
+ "billed": 33426,
+ "bill_no": "IPB/2026/42258",
+ "problems": [],
+ "missing_document": null,
+ "documents": [
+  {
+   "file": "C111_claim_form.jpg",
+   "kind": "claim_form",
+   "truth": {
+    "doc_type": "claim_form",
+    "policy_no": "CH91812755",
+    "insured_name": "Arvind Nair",
+    "patient_name": "Arvind Nair",
+    "relationship": "Self",
+    "sex": "Male",
+    "dob": "1995-12-05",
+    "hospital": "CityCare Multispeciality Hospital",
+    "room": "Single Private AC",
+    "admission_date": "2026-02-04",
+    "discharge_date": "2026-02-08",
+    "diagnosis": "Dengue Fever with Thrombocytopenia",
+    "icd10": "A90",
+    "claim_type": "Reimbursement",
+    "claimed_amount": 33426,
+    "billed_amount": 33426,
+    "ip_no": "IPD/2026/8244",
+    "procedure": "Nil",
+    "doctor": "Dr. R. Venkatesh",
+    "bank": "HDFC Bank",
+    "ifsc": "HDFC0000728"
+   }
+  },
+  {
+   "file": "C111_policy_schedule.jpg",
+   "kind": "policy_schedule",
+   "truth": {
+    "doc_type": "policy_schedule",
+    "policy_no": "CH91812755",
+    "insurer": "Star Health",
+    "product": "Family Health Optima",
+    "insured_name": "Arvind Nair",
+    "dob": "1995-12-05",
+    "sex": "Male",
+    "policy_start": "2025-06-25",
+    "policy_end": "2026-06-24",
+    "inception": "2022-06-26",
+    "sum_insured": 500000,
+    "copay_pct": 0,
+    "room_rent": "1% of SI per day",
+    "tpa": "Star Health In-house TPA",
+    "ped": []
+   }
+  },
+  {
+   "file": "C111_discharge_summary.jpg",
+   "kind": "discharge_summary",
+   "truth": {
+    "doc_type": "discharge_summary",
+    "date": "2026-02-08",
+    "admission_date": "2026-02-04",
+    "discharge_date": "2026-02-08",
+    "patient_name": "Arvind Nair",
+    "age": 30,
+    "sex": "Male",
+    "uhid": "CC628994",
+    "ipd_no": "IPD/2026/8244",
+    "consultant": "Dr. R. Venkatesh",
+    "diagnoses": [
+     {
+      "description": "Dengue Fever with Thrombocytopenia",
+      "icd10": "A90"
+     }
+    ],
+    "allergies": [],
+    "procedures": "Nil",
+    "medications": [
+     {
+      "name": "Tab. Dolo 650",
+      "brand": "Dolo 650",
+      "generic": "paracetamol",
+      "strength": "650 mg",
+      "dose": "1 tab",
+      "frequency": "1-1-1",
+      "timing": "after food",
+      "duration": "5 days"
+     },
+     {
+      "name": "Tab. Ondem 4",
+      "brand": "Ondem 4",
+      "generic": "ondansetron",
+      "strength": "4 mg",
+      "dose": "1 tab",
+      "frequency": "SOS",
+      "timing": "for vomiting",
+      "duration": "3 days"
+     }
+    ]
+   }
+  },
+  {
+   "file": "C111_hospital_bill.jpg",
+   "kind": "hospital_bill",
+   "truth": {
+    "doc_type": "hospital_bill",
+    "bill_no": "IPB/2026/42258",
+    "bill_date": "2026-02-08",
+    "patient_name": "Arvind Nair",
+    "uhid": "CC628994",
+    "ipd_no": "IPD/2026/8244",
+    "room": "Single Private AC",
+    "admission_date": "2026-02-04",
+    "discharge_date": "2026-02-08",
+    "items": [
+     {
+      "head": "Room Charges",
+      "item": "Single Private AC (4 days x 5000)",
+      "qty": 4,
+      "rate": 5000,
+      "amount": 20000
+     },
+     {
+      "head": "Nursing",
+      "item": "Nursing charges",
+      "qty": 4,
+      "rate": 600,
+      "amount": 2400
+     },
+     {
+      "head": "Consultation",
+      "item": "Consultant visits",
+      "qty": 8,
+      "rate": 800,
+      "amount": 6400
+     },
+     {
+      "head": "Pharmacy",
+      "item": "IV NS 500 ml",
+      "qty": 10,
+      "rate": 42,
+      "amount": 420
+     },
+     {
+      "head": "Pharmacy",
+      "item": "IV RL 500 ml",
+      "qty": 6,
+      "rate": 48,
+      "amount": 288
+     },
+     {
+      "head": "Pharmacy",
+      "item": "Inj. Ondansetron 4 mg",
+      "qty": 4,
+      "rate": 22,
+      "amount": 88
+     },
+     {
+      "head": "Pharmacy",
+      "item": "Tab. Dolo 650",
+      "qty": 10,
+      "rate": 18,
+      "amount": 180
+     },
+     {
+      "head": "Pharmacy",
+      "item": "Tab. Ondem 4",
+      "qty": 10,
+      "rate": 18,
+      "amount": 180
+     },
+     {
+      "head": "Investigations",
+      "item": "NS1 Antigen",
+      "qty": 1,
+      "rate": 650,
+      "amount": 650
+     },
+     {
+      "head": "Investigations",
+      "item": "Platelet Count",
+      "qty": 4,
+      "rate": 150,
+      "amount": 600
+     },
+     {
+      "head": "Investigations",
+      "item": "Dengue IgM",
+      "qty": 1,
+      "rate": 700,
+      "amount": 700
+     },
+     {
+      "head": "Investigations",
+      "item": "Complete Blood Count",
+      "qty": 1,
+      "rate": 350,
+      "amount": 350
+     },
+     {
+      "head": "Investigations",
+      "item": "Liver Function Test",
+      "qty": 1,
+      "rate": 700,
+      "amount": 700
+     },
+     {
+      "head": "Consumables",
+      "item": "Surgical mask",
+      "qty": 1,
+      "rate": 150,
+      "amount": 150
+     },
+     {
+      "head": "Consumables",
+      "item": "Gloves (box)",
+      "qty": 1,
+      "rate": 320,
+      "amount": 320
+     }
+    ],
+    "items_total": 33426,
+    "stated_total": 33426,
+    "advance": 20000
+   }
+  },
+  {
+   "file": "C111_payment_receipt.jpg",
+   "kind": "payment_receipt",
+   "truth": {
+    "doc_type": "payment_receipt",
+    "receipt_no": "RCPT/2026/82859",
+    "date": "2026-02-08",
+    "received_from": "Arvind Nair",
+    "bill_no": "IPB/2026/42258",
+    "amount": 13426,
+    "mode": "Debit Card"
+   }
+  },
+  {
+   "file": "C111_lab_report.jpg",
+   "kind": "lab_report",
+   "truth": {
+    "doc_type": "lab_report",
+    "date": "2026-02-02",
+    "patient_name": "Arvind Nair",
+    "age": 30,
+    "sex": "Male",
+    "lab": "Lifeline Diagnostics & Pathology Lab",
+    "lab_id": "LB260245058",
+    "referred_by": "Dr. Navneet Kaur",
+    "results": [
+     {
+      "panel": "COMPLETE BLOOD COUNT",
+      "test": "Haemoglobin",
+      "value": "13.3",
+      "unit": "g/dL",
+      "ref_range": "12 - 16.5",
+      "flag": "N"
+     },
+     {
+      "panel": "COMPLETE BLOOD COUNT",
+      "test": "Total Leucocyte Count",
+      "value": "7682",
+      "unit": "cells/cumm",
+      "ref_range": "4000 - 11000",
+      "flag": "N"
+     },
+     {
+      "panel": "COMPLETE BLOOD COUNT",
+      "test": "Platelet Count",
+      "value": "3.72",
+      "unit": "lakhs/cumm",
+      "ref_range": "1.5 - 4.5",
+      "flag": "N"
+     },
+     {
+      "panel": "LIVER FUNCTION TEST",
+      "test": "SGOT (AST)",
+      "value": "23",
+      "unit": "U/L",
+      "ref_range": "5 - 40",
+      "flag": "N"
+     },
+     {
+      "panel": "LIVER FUNCTION TEST",
+      "test": "SGPT (ALT)",
+      "value": "19",
+      "unit": "U/L",
+      "ref_range": "7 - 56",
+      "flag": "N"
+     },
+     {
+      "panel": "LIVER FUNCTION TEST",
+      "test": "Total Bilirubin",
+      "value": "0.6",
+      "unit": "mg/dL",
+      "ref_range": "0.3 - 1.2",
+      "flag": "N"
+     }
+    ]
+   }
+  },
+  {
+   "file": "C111_prescription.jpg",
+   "kind": "prescription",
+   "truth": {
+    "doc_type": "prescription",
+    "date": "2026-02-16",
+    "patient_name": "Arvind Nair",
+    "age": 30,
+    "sex": "Male",
+    "doctor": "Dr. Navneet Kaur",
+    "clinic": "Shivalik Health Centre",
+    "opd_no": "OPD/2026/4182",
+    "vitals": {
+     "bp": "115/76",
+     "pulse": 74,
+     "temp": "99.1",
+     "spo2": 98,
+     "weight": 67
+    },
+    "complaint": "Routine follow-up, no fresh complaints",
+    "diagnoses": [],
+    "medications": [],
+    "follow_up": "2026-03-02",
+    "generic_printed": false
+   }
+  }
+ ]
+}

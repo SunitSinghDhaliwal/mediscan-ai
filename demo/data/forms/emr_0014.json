@@ -1,0 +1,622 @@
+{
+ "id": "emr_0014",
+ "template": "encounter_form_child",
+ "hand_font": "architect",
+ "tick": "x",
+ "rotation": 0.638,
+ "values": {
+  "child_name": "Ritu Bhatia",
+  "dob": "27/01/2020",
+  "date": "14/01/2024",
+  "diagnoses.1": "ADHD",
+  "diagnoses.2": "",
+  "diagnoses.3": "",
+  "diagnoses.4": "",
+  "diagnoses.5": "",
+  "diagnoses.6": "",
+  "diagnoses.7": "",
+  "diagnoses.8": "",
+  "diagnoses.9": "",
+  "diagnoses": "ADHD",
+  "procedures.1": "",
+  "procedures.2": "",
+  "procedures.3": "",
+  "procedures.4": "",
+  "procedures.5": "",
+  "procedures.6": "",
+  "procedures.7": "",
+  "procedures.8": "",
+  "procedures.9": "",
+  "procedures": "",
+  "immunizations.1": "",
+  "immunizations.2": "",
+  "immunizations.3": "",
+  "immunizations.4": "",
+  "immunizations.5": "",
+  "immunizations.6": "",
+  "immunizations.7": "",
+  "immunizations.8": "",
+  "immunizations.9": "",
+  "immunizations": "",
+  "allergies.1": "Peanuts",
+  "allergies.2": "",
+  "allergies.3": "",
+  "allergies.4": "",
+  "allergies.5": "",
+  "allergies.6": "",
+  "allergies.7": "",
+  "allergies.8": "",
+  "allergies.9": "",
+  "allergies": "Peanuts",
+  "prescriptions.1": "Amoxicillin 250mg TID x10d",
+  "prescriptions.2": "",
+  "prescriptions.3": "",
+  "prescriptions.4": "",
+  "prescriptions.5": "",
+  "prescriptions.6": "",
+  "prescriptions.7": "",
+  "prescriptions.8": "",
+  "prescriptions.9": "",
+  "prescriptions": "Amoxicillin 250mg TID x10d",
+  "followup_detail": "Dental review in 2 weeks",
+  "other_info": "Parent reports poor sleep for 2 weeks.",
+  "provider_signature": "Dr. Pooja Kapoor",
+  "provider_name": "Dr. Pooja Kapoor",
+  "facility": "Child Care Centre Mohali",
+  "telephone": "+91 66847 19730",
+  "services_medical": [
+   "7 day Medical Screening"
+  ],
+  "services_dental": [],
+  "services_behavioral": [
+   "Psych Evaluation"
+  ],
+  "services_vision": [
+   "Follow-Up"
+  ],
+  "services_hearing": [],
+  "followup_needed": "Yes"
+ },
+ "fields": {
+  "child_name": {
+   "value": "Ritu Bhatia",
+   "bbox": [
+    178,
+    106,
+    264,
+    119
+   ]
+  },
+  "dob": {
+   "value": "27/01/2020",
+   "bbox": [
+    585,
+    101,
+    676,
+    116
+   ]
+  },
+  "date": {
+   "value": "14/01/2024",
+   "bbox": [
+    888,
+    97,
+    972,
+    111
+   ]
+  },
+  "diagnoses.1": {
+   "value": "ADHD",
+   "bbox": [
+    56,
+    474,
+    97,
+    487
+   ]
+  },
+  "diagnoses.2": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.3": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.4": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.5": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.6": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.7": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.8": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.9": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses": {
+   "value": "ADHD",
+   "bbox": null
+  },
+  "procedures.1": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.2": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.3": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.4": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.5": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.6": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.7": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.8": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.9": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.1": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.2": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.3": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.4": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.5": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.6": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.7": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.8": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.9": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.1": {
+   "value": "Peanuts",
+   "bbox": [
+    59,
+    770,
+    117,
+    781
+   ]
+  },
+  "allergies.2": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.3": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.4": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.5": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.6": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.7": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.8": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.9": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies": {
+   "value": "Peanuts",
+   "bbox": null
+  },
+  "prescriptions.1": {
+   "value": "Amoxicillin 250mg TID x10d",
+   "bbox": [
+    60,
+    863,
+    252,
+    885
+   ]
+  },
+  "prescriptions.2": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.3": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.4": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.5": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.6": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.7": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.8": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.9": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions": {
+   "value": "Amoxicillin 250mg TID x10d",
+   "bbox": null
+  },
+  "followup_detail": {
+   "value": "Dental review in 2 weeks",
+   "bbox": [
+    66,
+    968,
+    253,
+    983
+   ]
+  },
+  "other_info": {
+   "value": "Parent reports poor sleep for 2 weeks.",
+   "bbox": [
+    66,
+    1040,
+    374,
+    1061
+   ]
+  },
+  "provider_signature": {
+   "value": "Dr. Pooja Kapoor",
+   "bbox": [
+    219,
+    1097,
+    354,
+    1117
+   ]
+  },
+  "provider_name": {
+   "value": "Dr. Pooja Kapoor",
+   "bbox": [
+    856,
+    1090,
+    991,
+    1110
+   ]
+  },
+  "facility": {
+   "value": "Child Care Centre Mohali",
+   "bbox": [
+    139,
+    1129,
+    334,
+    1147
+   ]
+  },
+  "telephone": {
+   "value": "+91 66847 19730",
+   "bbox": [
+    829,
+    1124,
+    961,
+    1139
+   ]
+  }
+ },
+ "checkboxes": [
+  {
+   "group": "services_medical",
+   "option": "7 day Medical Screening",
+   "checked": true,
+   "bbox": [
+    57,
+    176,
+    71,
+    190
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "30 day Comprehensive Exam",
+   "checked": false,
+   "bbox": [
+    57,
+    210,
+    71,
+    224
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Emergency Room Visit",
+   "checked": false,
+   "bbox": [
+    57,
+    244,
+    72,
+    258
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Sick Visit",
+   "checked": false,
+   "bbox": [
+    58,
+    278,
+    72,
+    292
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Well Child Visit",
+   "checked": false,
+   "bbox": [
+    58,
+    312,
+    72,
+    326
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Immunization",
+   "checked": false,
+   "bbox": [
+    59,
+    346,
+    73,
+    360
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Follow-up (Describe below)",
+   "checked": false,
+   "bbox": [
+    59,
+    380,
+    73,
+    394
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Surgery",
+   "checked": false,
+   "bbox": [
+    59,
+    414,
+    74,
+    428
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Oral Exam/Cleaning",
+   "checked": false,
+   "bbox": [
+    289,
+    174,
+    303,
+    188
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    289,
+    208,
+    303,
+    222
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Orthodontia (Braces)",
+   "checked": false,
+   "bbox": [
+    289,
+    242,
+    304,
+    256
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Surgery",
+   "checked": false,
+   "bbox": [
+    290,
+    276,
+    304,
+    290
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Psych Evaluation",
+   "checked": true,
+   "bbox": [
+    522,
+    171,
+    536,
+    185
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    522,
+    205,
+    536,
+    219
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Medication",
+   "checked": false,
+   "bbox": [
+    522,
+    239,
+    537,
+    253
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Crisis Evaluation",
+   "checked": false,
+   "bbox": [
+    523,
+    273,
+    537,
+    287
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Evaluation",
+   "checked": false,
+   "bbox": [
+    755,
+    168,
+    769,
+    183
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Follow-Up",
+   "checked": true,
+   "bbox": [
+    755,
+    202,
+    769,
+    217
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Evaluation",
+   "checked": false,
+   "bbox": [
+    988,
+    166,
+    1002,
+    180
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    988,
+    200,
+    1002,
+    214
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "Yes",
+   "checked": true,
+   "bbox": [
+    616,
+    937,
+    630,
+    951
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "No",
+   "checked": false,
+   "bbox": [
+    706,
+    936,
+    720,
+    950
+   ]
+  }
+ ]
+}

@@ -1,0 +1,623 @@
+{
+ "id": "emr_0032",
+ "template": "encounter_form_child",
+ "hand_font": "caveat",
+ "tick": "tick",
+ "rotation": -1.151,
+ "values": {
+  "child_name": "Rajesh Saini",
+  "dob": "10/04/2018",
+  "date": "05/04/2026",
+  "diagnoses.1": "Eczema",
+  "diagnoses.2": "",
+  "diagnoses.3": "",
+  "diagnoses.4": "",
+  "diagnoses.5": "",
+  "diagnoses.6": "",
+  "diagnoses.7": "",
+  "diagnoses.8": "",
+  "diagnoses.9": "",
+  "diagnoses": "Eczema",
+  "procedures.1": "Dental X-ray",
+  "procedures.2": "",
+  "procedures.3": "",
+  "procedures.4": "",
+  "procedures.5": "",
+  "procedures.6": "",
+  "procedures.7": "",
+  "procedures.8": "",
+  "procedures.9": "",
+  "procedures": "Dental X-ray",
+  "immunizations.1": "Varicella",
+  "immunizations.2": "",
+  "immunizations.3": "",
+  "immunizations.4": "",
+  "immunizations.5": "",
+  "immunizations.6": "",
+  "immunizations.7": "",
+  "immunizations.8": "",
+  "immunizations.9": "",
+  "immunizations": "Varicella",
+  "allergies.1": "Egg",
+  "allergies.2": "",
+  "allergies.3": "",
+  "allergies.4": "",
+  "allergies.5": "",
+  "allergies.6": "",
+  "allergies.7": "",
+  "allergies.8": "",
+  "allergies.9": "",
+  "allergies": "Egg",
+  "prescriptions.1": "Amoxicillin 250mg TID x10d",
+  "prescriptions.2": "",
+  "prescriptions.3": "",
+  "prescriptions.4": "",
+  "prescriptions.5": "",
+  "prescriptions.6": "",
+  "prescriptions.7": "",
+  "prescriptions.8": "",
+  "prescriptions.9": "",
+  "prescriptions": "Amoxicillin 250mg TID x10d",
+  "followup_detail": "",
+  "other_info": "",
+  "provider_signature": "Amit Gill",
+  "provider_name": "Amit Gill",
+  "facility": "Shivalik Health Centre",
+  "telephone": "+91 89189 20299",
+  "services_medical": [
+   "Immunization"
+  ],
+  "services_dental": [
+   "Oral Exam/Cleaning",
+   "Follow-Up"
+  ],
+  "services_behavioral": [],
+  "services_vision": [],
+  "services_hearing": [
+   "Follow-Up"
+  ],
+  "followup_needed": "No"
+ },
+ "fields": {
+  "child_name": {
+   "value": "Rajesh Saini",
+   "bbox": [
+    200,
+    94,
+    297,
+    117
+   ]
+  },
+  "dob": {
+   "value": "10/04/2018",
+   "bbox": [
+    608,
+    102,
+    704,
+    122
+   ]
+  },
+  "date": {
+   "value": "05/04/2026",
+   "bbox": [
+    910,
+    108,
+    1004,
+    128
+   ]
+  },
+  "diagnoses.1": {
+   "value": "Eczema",
+   "bbox": [
+    67,
+    458,
+    121,
+    476
+   ]
+  },
+  "diagnoses.2": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.3": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.4": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.5": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.6": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.7": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.8": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.9": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses": {
+   "value": "Eczema",
+   "bbox": null
+  },
+  "procedures.1": {
+   "value": "Dental X-ray",
+   "bbox": [
+    65,
+    556,
+    161,
+    579
+   ]
+  },
+  "procedures.2": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.3": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.4": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.5": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.6": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.7": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.8": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.9": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures": {
+   "value": "Dental X-ray",
+   "bbox": null
+  },
+  "immunizations.1": {
+   "value": "Varicella",
+   "bbox": [
+    63,
+    654,
+    125,
+    673
+   ]
+  },
+  "immunizations.2": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.3": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.4": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.5": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.6": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.7": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.8": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.9": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations": {
+   "value": "Varicella",
+   "bbox": null
+  },
+  "allergies.1": {
+   "value": "Egg",
+   "bbox": [
+    61,
+    752,
+    89,
+    773
+   ]
+  },
+  "allergies.2": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.3": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.4": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.5": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.6": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.7": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.8": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.9": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies": {
+   "value": "Egg",
+   "bbox": null
+  },
+  "prescriptions.1": {
+   "value": "Amoxicillin 250mg TID x10d",
+   "bbox": [
+    59,
+    850,
+    264,
+    875
+   ]
+  },
+  "prescriptions.2": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.3": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.4": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.5": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.6": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.7": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.8": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.9": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions": {
+   "value": "Amoxicillin 250mg TID x10d",
+   "bbox": null
+  },
+  "followup_detail": {
+   "value": "",
+   "bbox": null
+  },
+  "other_info": {
+   "value": "",
+   "bbox": null
+  },
+  "provider_signature": {
+   "value": "Amit Gill",
+   "bbox": [
+    210,
+    1087,
+    278,
+    1106
+   ]
+  },
+  "provider_name": {
+   "value": "Amit Gill",
+   "bbox": [
+    847,
+    1100,
+    914,
+    1119
+   ]
+  },
+  "facility": {
+   "value": "Shivalik Health Centre",
+   "bbox": [
+    130,
+    1119,
+    299,
+    1140
+   ]
+  },
+  "telephone": {
+   "value": "+91 89189 20299",
+   "bbox": [
+    820,
+    1137,
+    962,
+    1153
+   ]
+  }
+ },
+ "checkboxes": [
+  {
+   "group": "services_medical",
+   "option": "7 day Medical Screening",
+   "checked": false,
+   "bbox": [
+    77,
+    159,
+    91,
+    173
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "30 day Comprehensive Exam",
+   "checked": false,
+   "bbox": [
+    76,
+    193,
+    91,
+    207
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Emergency Room Visit",
+   "checked": false,
+   "bbox": [
+    76,
+    227,
+    90,
+    241
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Sick Visit",
+   "checked": false,
+   "bbox": [
+    75,
+    261,
+    89,
+    275
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Well Child Visit",
+   "checked": false,
+   "bbox": [
+    74,
+    295,
+    89,
+    309
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Immunization",
+   "checked": true,
+   "bbox": [
+    74,
+    329,
+    88,
+    343
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Follow-up (Describe below)",
+   "checked": false,
+   "bbox": [
+    73,
+    363,
+    87,
+    377
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Surgery",
+   "checked": false,
+   "bbox": [
+    72,
+    397,
+    86,
+    411
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Oral Exam/Cleaning",
+   "checked": true,
+   "bbox": [
+    309,
+    163,
+    323,
+    178
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Follow-Up",
+   "checked": true,
+   "bbox": [
+    308,
+    197,
+    323,
+    212
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Orthodontia (Braces)",
+   "checked": false,
+   "bbox": [
+    308,
+    231,
+    322,
+    246
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Surgery",
+   "checked": false,
+   "bbox": [
+    307,
+    265,
+    321,
+    280
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Psych Evaluation",
+   "checked": false,
+   "bbox": [
+    542,
+    168,
+    556,
+    182
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    541,
+    202,
+    555,
+    216
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Medication",
+   "checked": false,
+   "bbox": [
+    541,
+    236,
+    555,
+    250
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Crisis Evaluation",
+   "checked": false,
+   "bbox": [
+    540,
+    270,
+    554,
+    284
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Evaluation",
+   "checked": false,
+   "bbox": [
+    775,
+    173,
+    789,
+    187
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    774,
+    207,
+    788,
+    221
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Evaluation",
+   "checked": false,
+   "bbox": [
+    1008,
+    177,
+    1022,
+    192
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Follow-Up",
+   "checked": true,
+   "bbox": [
+    1007,
+    211,
+    1021,
+    226
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "Yes",
+   "checked": false,
+   "bbox": [
+    612,
+    937,
+    627,
+    951
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "No",
+   "checked": true,
+   "bbox": [
+    702,
+    938,
+    717,
+    953
+   ]
+  }
+ ]
+}

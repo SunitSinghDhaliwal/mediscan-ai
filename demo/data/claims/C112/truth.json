@@ -1,0 +1,411 @@
+{
+ "claim_id": "C112",
+ "admission": "cataract",
+ "patient": {
+  "name": "Lakshmi Saini",
+  "dob": "1976-04-25",
+  "sex": "Female",
+  "phone": "+91 697784 74708",
+  "policy_no": "SH89831100"
+ },
+ "insurer": "Star Health",
+ "plan": "Family Health Optima",
+ "sum_insured": 500000,
+ "room": "Semi-Private Room",
+ "admitted": "2026-06-10",
+ "discharged": "2026-06-11",
+ "claimed": 56290,
+ "billed": 56290,
+ "bill_no": "IPB/2026/72094",
+ "problems": [
+  "bill_total_mismatch"
+ ],
+ "missing_document": null,
+ "documents": [
+  {
+   "file": "C112_claim_form.jpg",
+   "kind": "claim_form",
+   "truth": {
+    "doc_type": "claim_form",
+    "policy_no": "SH89831100",
+    "insured_name": "Lakshmi Saini",
+    "patient_name": "Lakshmi Saini",
+    "relationship": "Self",
+    "sex": "Female",
+    "dob": "1976-04-25",
+    "hospital": "CityCare Multispeciality Hospital",
+    "room": "Semi-Private Room",
+    "admission_date": "2026-06-10",
+    "discharge_date": "2026-06-11",
+    "diagnosis": "Senile Cataract Right Eye",
+    "icd10": "H25.9",
+    "claim_type": "Reimbursement",
+    "claimed_amount": 56290,
+    "billed_amount": 56290,
+    "ip_no": "IPD/2026/9536",
+    "procedure": "Phacoemulsification with IOL implantation (right eye)",
+    "doctor": "Dr. Sameer Bhalla",
+    "bank": "Punjab National Bank",
+    "ifsc": "PUNB0012298"
+   }
+  },
+  {
+   "file": "C112_policy_schedule.jpg",
+   "kind": "policy_schedule",
+   "truth": {
+    "doc_type": "policy_schedule",
+    "policy_no": "SH89831100",
+    "insurer": "Star Health",
+    "product": "Family Health Optima",
+    "insured_name": "Lakshmi Saini",
+    "dob": "1976-04-25",
+    "sex": "Female",
+    "policy_start": "2026-02-17",
+    "policy_end": "2027-02-16",
+    "inception": "2023-02-18",
+    "sum_insured": 500000,
+    "copay_pct": 0,
+    "room_rent": "1% of SI per day",
+    "tpa": "Star Health In-house TPA",
+    "ped": [
+     "Type 2 Diabetes Mellitus"
+    ]
+   }
+  },
+  {
+   "file": "C112_discharge_summary.jpg",
+   "kind": "discharge_summary",
+   "truth": {
+    "doc_type": "discharge_summary",
+    "date": "2026-06-11",
+    "admission_date": "2026-06-10",
+    "discharge_date": "2026-06-11",
+    "patient_name": "Lakshmi Saini",
+    "age": 50,
+    "sex": "Female",
+    "uhid": "CC429690",
+    "ipd_no": "IPD/2026/9536",
+    "consultant": "Dr. Sameer Bhalla",
+    "diagnoses": [
+     {
+      "description": "Senile Cataract Right Eye",
+      "icd10": "H25.9"
+     },
+     {
+      "description": "Type 2 Diabetes Mellitus",
+      "icd10": "E11.9"
+     }
+    ],
+    "allergies": [],
+    "procedures": "Phacoemulsification with IOL implantation (right eye)",
+    "medications": [
+     {
+      "name": "Drops Moxicip Eye Drops",
+      "brand": "Moxicip Eye Drops",
+      "generic": "moxifloxacin",
+      "strength": "0.5%",
+      "dose": "1 drop",
+      "frequency": "1-1-1",
+      "timing": "right eye",
+      "duration": "14 days"
+     },
+     {
+      "name": "Drops Pred Forte Eye Drops",
+      "brand": "Pred Forte Eye Drops",
+      "generic": "prednisolone acetate",
+      "strength": "1%",
+      "dose": "1 drop",
+      "frequency": "1-1-1",
+      "timing": "right eye",
+      "duration": "21 days"
+     },
+     {
+      "name": "Tab. Glycomet GP 1",
+      "brand": "Glycomet GP 1",
+      "generic": "metformin + glimepiride",
+      "strength": "500 mg / 1 mg",
+      "dose": "1 tab",
+      "frequency": "1-0-0",
+      "timing": "before breakfast",
+      "duration": "30 days"
+     }
+    ]
+   }
+  },
+  {
+   "file": "C112_hospital_bill.jpg",
+   "kind": "hospital_bill",
+   "truth": {
+    "doc_type": "hospital_bill",
+    "bill_no": "IPB/2026/72094",
+    "bill_date": "2026-06-11",
+    "patient_name": "Lakshmi Saini",
+    "uhid": "CC429690",
+    "ipd_no": "IPD/2026/9536",
+    "room": "Semi-Private Room",
+    "admission_date": "2026-06-10",
+    "discharge_date": "2026-06-11",
+    "items": [
+     {
+      "head": "Room Charges",
+      "item": "Semi-Private Room (1 days x 3000)",
+      "qty": 1,
+      "rate": 3000,
+      "amount": 3000
+     },
+     {
+      "head": "Nursing",
+      "item": "Nursing charges",
+      "qty": 1,
+      "rate": 600,
+      "amount": 600
+     },
+     {
+      "head": "Consultation",
+      "item": "Consultant visits",
+      "qty": 2,
+      "rate": 800,
+      "amount": 1600
+     },
+     {
+      "head": "Pharmacy",
+      "item": "Foldable IOL (Acrysof)",
+      "qty": 1,
+      "rate": 14500,
+      "amount": 14500
+     },
+     {
+      "head": "Pharmacy",
+      "item": "Viscoelastic gel",
+      "qty": 1,
+      "rate": 1200,
+      "amount": 1200
+     },
+     {
+      "head": "Pharmacy",
+      "item": "Drops Moxicip Eye Drops",
+      "qty": 10,
+      "rate": 18,
+      "amount": 180
+     },
+     {
+      "head": "Pharmacy",
+      "item": "Drops Pred Forte Eye Drops",
+      "qty": 10,
+      "rate": 18,
+      "amount": 180
+     },
+     {
+      "head": "Pharmacy",
+      "item": "Tab. Glycomet GP 1",
+      "qty": 10,
+      "rate": 18,
+      "amount": 180
+     },
+     {
+      "head": "Investigations",
+      "item": "A-Scan Biometry",
+      "qty": 1,
+      "rate": 1500,
+      "amount": 1500
+     },
+     {
+      "head": "Investigations",
+      "item": "Keratometry",
+      "qty": 1,
+      "rate": 500,
+      "amount": 500
+     },
+     {
+      "head": "Investigations",
+      "item": "Complete Blood Count",
+      "qty": 1,
+      "rate": 350,
+      "amount": 350
+     },
+     {
+      "head": "Investigations",
+      "item": "Diabetes Profile",
+      "qty": 1,
+      "rate": 600,
+      "amount": 600
+     },
+     {
+      "head": "Investigations",
+      "item": "Kidney Function Test",
+      "qty": 1,
+      "rate": 650,
+      "amount": 650
+     },
+     {
+      "head": "Procedure",
+      "item": "Phacoemulsification - surgeon + OT",
+      "qty": 1,
+      "rate": 18000,
+      "amount": 18000
+     },
+     {
+      "head": "Consumables",
+      "item": "Admission kit",
+      "qty": 1,
+      "rate": 750,
+      "amount": 750
+     },
+     {
+      "head": "Consumables",
+      "item": "Registration charges",
+      "qty": 1,
+      "rate": 500,
+      "amount": 500
+     }
+    ],
+    "items_total": 44290,
+    "stated_total": 56290,
+    "advance": 50000
+   }
+  },
+  {
+   "file": "C112_payment_receipt.jpg",
+   "kind": "payment_receipt",
+   "truth": {
+    "doc_type": "payment_receipt",
+    "receipt_no": "RCPT/2026/29980",
+    "date": "2026-06-11",
+    "received_from": "Lakshmi Saini",
+    "bill_no": "IPB/2026/72094",
+    "amount": 6290,
+    "mode": "UPI"
+   }
+  },
+  {
+   "file": "C112_lab_report.jpg",
+   "kind": "lab_report",
+   "truth": {
+    "doc_type": "lab_report",
+    "date": "2026-06-09",
+    "patient_name": "Lakshmi Saini",
+    "age": 50,
+    "sex": "Female",
+    "lab": "Precision Path Labs",
+    "lab_id": "LB260677347",
+    "referred_by": "Dr. Anil K. Sharma",
+    "results": [
+     {
+      "panel": "COMPLETE BLOOD COUNT",
+      "test": "Haemoglobin",
+      "value": "13.6",
+      "unit": "g/dL",
+      "ref_range": "12 - 16.5",
+      "flag": "N"
+     },
+     {
+      "panel": "COMPLETE BLOOD COUNT",
+      "test": "Total Leucocyte Count",
+      "value": "6993",
+      "unit": "cells/cumm",
+      "ref_range": "4000 - 11000",
+      "flag": "N"
+     },
+     {
+      "panel": "COMPLETE BLOOD COUNT",
+      "test": "Platelet Count",
+      "value": "2.38",
+      "unit": "lakhs/cumm",
+      "ref_range": "1.5 - 4.5",
+      "flag": "N"
+     },
+     {
+      "panel": "DIABETES PROFILE",
+      "test": "Fasting Blood Sugar",
+      "value": "167",
+      "unit": "mg/dL",
+      "ref_range": "70 - 100",
+      "flag": "H"
+     },
+     {
+      "panel": "DIABETES PROFILE",
+      "test": "Post Prandial Blood Sugar",
+      "value": "251",
+      "unit": "mg/dL",
+      "ref_range": "70 - 140",
+      "flag": "H"
+     },
+     {
+      "panel": "DIABETES PROFILE",
+      "test": "HbA1c",
+      "value": "9.1",
+      "unit": "%",
+      "ref_range": "4 - 5.6",
+      "flag": "H"
+     },
+     {
+      "panel": "KIDNEY FUNCTION TEST",
+      "test": "Blood Urea",
+      "value": "27",
+      "unit": "mg/dL",
+      "ref_range": "15 - 40",
+      "flag": "N"
+     },
+     {
+      "panel": "KIDNEY FUNCTION TEST",
+      "test": "Serum Creatinine",
+      "value": "0.94",
+      "unit": "mg/dL",
+      "ref_range": "0.6 - 1.3",
+      "flag": "N"
+     },
+     {
+      "panel": "KIDNEY FUNCTION TEST",
+      "test": "Serum Uric Acid",
+      "value": "4.4",
+      "unit": "mg/dL",
+      "ref_range": "3.5 - 7.2",
+      "flag": "N"
+     }
+    ]
+   }
+  },
+  {
+   "file": "C112_prescription.jpg",
+   "kind": "prescription",
+   "truth": {
+    "doc_type": "prescription",
+    "date": "2026-06-26",
+    "patient_name": "Lakshmi Saini",
+    "age": 50,
+    "sex": "Female",
+    "doctor": "Dr. Sameer Bhalla",
+    "clinic": "Arogya Family Clinic",
+    "opd_no": "OPD/2026/7745",
+    "vitals": {
+     "bp": "120/73",
+     "pulse": 67,
+     "temp": "98.4",
+     "spo2": 95,
+     "weight": 60
+    },
+    "complaint": "Routine follow-up, no fresh complaints",
+    "diagnoses": [
+     {
+      "description": "Type 2 Diabetes Mellitus",
+      "icd10": "E11.9"
+     }
+    ],
+    "medications": [
+     {
+      "name": "Tab. Glycomet GP 1",
+      "brand": "Glycomet GP 1",
+      "generic": "metformin + glimepiride",
+      "strength": "500 mg / 1 mg",
+      "dose": "1 tab",
+      "frequency": "1-0-0",
+      "timing": "before breakfast",
+      "duration": "30 days"
+     }
+    ],
+    "follow_up": "2026-07-10",
+    "generic_printed": true
+   }
+  }
+ ]
+}

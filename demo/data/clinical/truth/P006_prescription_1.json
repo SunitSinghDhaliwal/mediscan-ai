@@ -1,0 +1,39 @@
+{
+  "doc_type": "prescription",
+  "date": "2025-12-09",
+  "patient_name": "Joseph Verma",
+  "age": 63,
+  "sex": "Male",
+  "doctor": "Dr. Sameer Bhalla",
+  "clinic": "Shivalik Health Centre",
+  "opd_no": "OPD/2025/8149",
+  "vitals": {
+    "bp": "122/70",
+    "pulse": 91,
+    "temp": "99.1",
+    "spo2": 97,
+    "weight": 64
+  },
+  "complaint": "Routine follow-up, no fresh complaints",
+  "diagnoses": [
+    {
+      "description": "Hypothyroidism",
+      "icd10": "E03.9"
+    }
+  ],
+  "medications": [
+    {
+      "name": "Tab. Thyronorm 50",
+      "brand": "Thyronorm 50",
+      "generic": "levothyroxine",
+      "strength": "50 mcg",
+      "dose": "1 tab",
+      "frequency": "1-0-0",
+      "timing": "empty stomach",
+      "duration": "30 days"
+    }
+  ],
+  "follow_up": "2025-12-23",
+  "generic_printed": true,
+  "patient_ref": "P006"
+}

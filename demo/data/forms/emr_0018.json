@@ -1,0 +1,627 @@
+{
+ "id": "emr_0018",
+ "template": "encounter_form_child",
+ "hand_font": "patrick",
+ "tick": "x",
+ "rotation": 0.655,
+ "values": {
+  "child_name": "Aarav Reddy",
+  "dob": "17/04/2014",
+  "date": "08/04/2024",
+  "diagnoses.1": "Iron deficiency anaemia",
+  "diagnoses.2": "",
+  "diagnoses.3": "",
+  "diagnoses.4": "",
+  "diagnoses.5": "",
+  "diagnoses.6": "",
+  "diagnoses.7": "",
+  "diagnoses.8": "",
+  "diagnoses.9": "",
+  "diagnoses": "Iron deficiency anaemia",
+  "procedures.1": "",
+  "procedures.2": "",
+  "procedures.3": "",
+  "procedures.4": "",
+  "procedures.5": "",
+  "procedures.6": "",
+  "procedures.7": "",
+  "procedures.8": "",
+  "procedures.9": "",
+  "procedures": "",
+  "immunizations.1": "",
+  "immunizations.2": "",
+  "immunizations.3": "",
+  "immunizations.4": "",
+  "immunizations.5": "",
+  "immunizations.6": "",
+  "immunizations.7": "",
+  "immunizations.8": "",
+  "immunizations.9": "",
+  "immunizations": "",
+  "allergies.1": "Penicillin",
+  "allergies.2": "",
+  "allergies.3": "",
+  "allergies.4": "",
+  "allergies.5": "",
+  "allergies.6": "",
+  "allergies.7": "",
+  "allergies.8": "",
+  "allergies.9": "",
+  "allergies": "Penicillin",
+  "prescriptions.1": "Cetirizine 5mg OD x5d",
+  "prescriptions.2": "Paracetamol syrup 5ml SOS",
+  "prescriptions.3": "",
+  "prescriptions.4": "",
+  "prescriptions.5": "",
+  "prescriptions.6": "",
+  "prescriptions.7": "",
+  "prescriptions.8": "",
+  "prescriptions.9": "",
+  "prescriptions": "Cetirizine 5mg OD x5d; Paracetamol syrup 5ml SOS",
+  "followup_detail": "Dental review in 2 weeks",
+  "other_info": "",
+  "provider_signature": "Dr. Priya Verma",
+  "provider_name": "Dr. Priya Verma",
+  "facility": "Stage Right Aid Station",
+  "telephone": "+91 88143 77744",
+  "services_medical": [
+   "Well Child Visit",
+   "Surgery"
+  ],
+  "services_dental": [
+   "Follow-Up",
+   "Orthodontia (Braces)"
+  ],
+  "services_behavioral": [],
+  "services_vision": [
+   "Evaluation",
+   "Follow-Up"
+  ],
+  "services_hearing": [
+   "Follow-Up"
+  ],
+  "followup_needed": "Yes"
+ },
+ "fields": {
+  "child_name": {
+   "value": "Aarav Reddy",
+   "bbox": [
+    178,
+    107,
+    260,
+    128
+   ]
+  },
+  "dob": {
+   "value": "17/04/2014",
+   "bbox": [
+    585,
+    103,
+    665,
+    119
+   ]
+  },
+  "date": {
+   "value": "08/04/2024",
+   "bbox": [
+    888,
+    99,
+    970,
+    115
+   ]
+  },
+  "diagnoses.1": {
+   "value": "Iron deficiency anaemia",
+   "bbox": [
+    56,
+    474,
+    206,
+    496
+   ]
+  },
+  "diagnoses.2": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.3": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.4": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.5": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.6": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.7": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.8": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.9": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses": {
+   "value": "Iron deficiency anaemia",
+   "bbox": null
+  },
+  "procedures.1": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.2": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.3": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.4": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.5": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.6": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.7": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.8": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.9": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.1": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.2": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.3": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.4": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.5": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.6": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.7": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.8": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.9": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.1": {
+   "value": "Penicillin",
+   "bbox": [
+    59,
+    769,
+    118,
+    784
+   ]
+  },
+  "allergies.2": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.3": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.4": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.5": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.6": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.7": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.8": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.9": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies": {
+   "value": "Penicillin",
+   "bbox": null
+  },
+  "prescriptions.1": {
+   "value": "Cetirizine 5mg OD x5d",
+   "bbox": [
+    60,
+    866,
+    208,
+    888
+   ]
+  },
+  "prescriptions.2": {
+   "value": "Paracetamol syrup 5ml SOS",
+   "bbox": [
+    448,
+    861,
+    630,
+    883
+   ]
+  },
+  "prescriptions.3": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.4": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.5": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.6": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.7": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.8": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.9": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions": {
+   "value": "Cetirizine 5mg OD x5d; Paracetamol syrup 5ml SOS",
+   "bbox": null
+  },
+  "followup_detail": {
+   "value": "Dental review in 2 weeks",
+   "bbox": [
+    66,
+    970,
+    223,
+    987
+   ]
+  },
+  "other_info": {
+   "value": "",
+   "bbox": null
+  },
+  "provider_signature": {
+   "value": "Dr. Priya Verma",
+   "bbox": [
+    219,
+    1100,
+    331,
+    1120
+   ]
+  },
+  "provider_name": {
+   "value": "Dr. Priya Verma",
+   "bbox": [
+    856,
+    1092,
+    968,
+    1113
+   ]
+  },
+  "facility": {
+   "value": "Stage Right Aid Station",
+   "bbox": [
+    139,
+    1133,
+    298,
+    1155
+   ]
+  },
+  "telephone": {
+   "value": "+91 88143 77744",
+   "bbox": [
+    830,
+    1127,
+    944,
+    1141
+   ]
+  }
+ },
+ "checkboxes": [
+  {
+   "group": "services_medical",
+   "option": "7 day Medical Screening",
+   "checked": false,
+   "bbox": [
+    57,
+    176,
+    71,
+    191
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "30 day Comprehensive Exam",
+   "checked": false,
+   "bbox": [
+    57,
+    210,
+    71,
+    225
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Emergency Room Visit",
+   "checked": false,
+   "bbox": [
+    57,
+    244,
+    71,
+    259
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Sick Visit",
+   "checked": false,
+   "bbox": [
+    58,
+    278,
+    72,
+    293
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Well Child Visit",
+   "checked": true,
+   "bbox": [
+    58,
+    312,
+    72,
+    327
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Immunization",
+   "checked": false,
+   "bbox": [
+    58,
+    346,
+    73,
+    361
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Follow-up (Describe below)",
+   "checked": false,
+   "bbox": [
+    59,
+    380,
+    73,
+    395
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Surgery",
+   "checked": true,
+   "bbox": [
+    59,
+    414,
+    73,
+    429
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Oral Exam/Cleaning",
+   "checked": false,
+   "bbox": [
+    289,
+    174,
+    303,
+    188
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Follow-Up",
+   "checked": true,
+   "bbox": [
+    289,
+    208,
+    303,
+    222
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Orthodontia (Braces)",
+   "checked": true,
+   "bbox": [
+    289,
+    242,
+    303,
+    256
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Surgery",
+   "checked": false,
+   "bbox": [
+    290,
+    276,
+    304,
+    290
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Psych Evaluation",
+   "checked": false,
+   "bbox": [
+    522,
+    171,
+    536,
+    185
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    522,
+    205,
+    536,
+    219
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Medication",
+   "checked": false,
+   "bbox": [
+    522,
+    239,
+    536,
+    253
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Crisis Evaluation",
+   "checked": false,
+   "bbox": [
+    523,
+    273,
+    537,
+    287
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Evaluation",
+   "checked": true,
+   "bbox": [
+    755,
+    168,
+    769,
+    183
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Follow-Up",
+   "checked": true,
+   "bbox": [
+    755,
+    202,
+    769,
+    217
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Evaluation",
+   "checked": false,
+   "bbox": [
+    987,
+    166,
+    1002,
+    180
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Follow-Up",
+   "checked": true,
+   "bbox": [
+    988,
+    200,
+    1002,
+    214
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "Yes",
+   "checked": true,
+   "bbox": [
+    616,
+    937,
+    630,
+    951
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "No",
+   "checked": false,
+   "bbox": [
+    706,
+    936,
+    720,
+    950
+   ]
+  }
+ ]
+}

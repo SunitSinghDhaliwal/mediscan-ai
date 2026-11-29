@@ -1,0 +1,627 @@
+{
+ "id": "emr_0028",
+ "template": "encounter_form_child",
+ "hand_font": "oblique",
+ "tick": "fill",
+ "rotation": 1.1,
+ "values": {
+  "child_name": "Asha Bansal",
+  "dob": "15/01/2010",
+  "date": "28/04/2024",
+  "diagnoses.1": "ADHD",
+  "diagnoses.2": "",
+  "diagnoses.3": "",
+  "diagnoses.4": "",
+  "diagnoses.5": "",
+  "diagnoses.6": "",
+  "diagnoses.7": "",
+  "diagnoses.8": "",
+  "diagnoses.9": "",
+  "diagnoses": "ADHD",
+  "procedures.1": "Ear wax removal",
+  "procedures.2": "",
+  "procedures.3": "",
+  "procedures.4": "",
+  "procedures.5": "",
+  "procedures.6": "",
+  "procedures.7": "",
+  "procedures.8": "",
+  "procedures.9": "",
+  "procedures": "Ear wax removal",
+  "immunizations.1": "MMR booster",
+  "immunizations.2": "",
+  "immunizations.3": "",
+  "immunizations.4": "",
+  "immunizations.5": "",
+  "immunizations.6": "",
+  "immunizations.7": "",
+  "immunizations.8": "",
+  "immunizations.9": "",
+  "immunizations": "MMR booster",
+  "allergies.1": "Peanuts",
+  "allergies.2": "",
+  "allergies.3": "",
+  "allergies.4": "",
+  "allergies.5": "",
+  "allergies.6": "",
+  "allergies.7": "",
+  "allergies.8": "",
+  "allergies.9": "",
+  "allergies": "Peanuts",
+  "prescriptions.1": "Methylphenidate 5mg OD",
+  "prescriptions.2": "Amoxicillin 250mg TID x10d",
+  "prescriptions.3": "",
+  "prescriptions.4": "",
+  "prescriptions.5": "",
+  "prescriptions.6": "",
+  "prescriptions.7": "",
+  "prescriptions.8": "",
+  "prescriptions.9": "",
+  "prescriptions": "Methylphenidate 5mg OD; Amoxicillin 250mg TID x10d",
+  "followup_detail": "",
+  "other_info": "",
+  "provider_signature": "Mohit Khan",
+  "provider_name": "Mohit Khan",
+  "facility": "Shivalik Health Centre",
+  "telephone": "+91 89223 85276",
+  "services_medical": [
+   "7 day Medical Screening"
+  ],
+  "services_dental": [],
+  "services_behavioral": [],
+  "services_vision": [
+   "Follow-Up"
+  ],
+  "services_hearing": [
+   "Follow-Up"
+  ],
+  "followup_needed": "No"
+ },
+ "fields": {
+  "child_name": {
+   "value": "Asha Bansal",
+   "bbox": [
+    171,
+    107,
+    277,
+    122
+   ]
+  },
+  "dob": {
+   "value": "15/01/2010",
+   "bbox": [
+    580,
+    100,
+    678,
+    116
+   ]
+  },
+  "date": {
+   "value": "28/04/2024",
+   "bbox": [
+    882,
+    94,
+    980,
+    110
+   ]
+  },
+  "diagnoses.1": {
+   "value": "ADHD",
+   "bbox": [
+    52,
+    477,
+    101,
+    490
+   ]
+  },
+  "diagnoses.2": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.3": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.4": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.5": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.6": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.7": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.8": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.9": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses": {
+   "value": "ADHD",
+   "bbox": null
+  },
+  "procedures.1": {
+   "value": "Ear wax removal",
+   "bbox": [
+    55,
+    574,
+    190,
+    588
+   ]
+  },
+  "procedures.2": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.3": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.4": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.5": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.6": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.7": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.8": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.9": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures": {
+   "value": "Ear wax removal",
+   "bbox": null
+  },
+  "immunizations.1": {
+   "value": "MMR booster",
+   "bbox": [
+    57,
+    672,
+    163,
+    686
+   ]
+  },
+  "immunizations.2": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.3": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.4": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.5": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.6": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.7": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.8": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.9": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations": {
+   "value": "MMR booster",
+   "bbox": null
+  },
+  "allergies.1": {
+   "value": "Peanuts",
+   "bbox": [
+    59,
+    771,
+    123,
+    784
+   ]
+  },
+  "allergies.2": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.3": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.4": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.5": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.6": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.7": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.8": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.9": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies": {
+   "value": "Peanuts",
+   "bbox": null
+  },
+  "prescriptions.1": {
+   "value": "Methylphenidate 5mg OD",
+   "bbox": [
+    61,
+    866,
+    267,
+    885
+   ]
+  },
+  "prescriptions.2": {
+   "value": "Amoxicillin 250mg TID x10d",
+   "bbox": [
+    448,
+    858,
+    675,
+    878
+   ]
+  },
+  "prescriptions.3": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.4": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.5": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.6": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.7": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.8": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.9": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions": {
+   "value": "Methylphenidate 5mg OD; Amoxicillin 250mg TID x10d",
+   "bbox": null
+  },
+  "followup_detail": {
+   "value": "",
+   "bbox": null
+  },
+  "other_info": {
+   "value": "",
+   "bbox": null
+  },
+  "provider_signature": {
+   "value": "Mohit Khan",
+   "bbox": [
+    221,
+    1098,
+    317,
+    1113
+   ]
+  },
+  "provider_name": {
+   "value": "Mohit Khan",
+   "bbox": [
+    858,
+    1086,
+    954,
+    1101
+   ]
+  },
+  "facility": {
+   "value": "Shivalik Health Centre",
+   "bbox": [
+    142,
+    1132,
+    332,
+    1149
+   ]
+  },
+  "telephone": {
+   "value": "+91 89223 85276",
+   "bbox": [
+    833,
+    1120,
+    988,
+    1135
+   ]
+  }
+ },
+ "checkboxes": [
+  {
+   "group": "services_medical",
+   "option": "7 day Medical Screening",
+   "checked": true,
+   "bbox": [
+    52,
+    181,
+    66,
+    195
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "30 day Comprehensive Exam",
+   "checked": false,
+   "bbox": [
+    52,
+    215,
+    66,
+    229
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Emergency Room Visit",
+   "checked": false,
+   "bbox": [
+    53,
+    249,
+    67,
+    263
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Sick Visit",
+   "checked": false,
+   "bbox": [
+    53,
+    283,
+    68,
+    297
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Well Child Visit",
+   "checked": false,
+   "bbox": [
+    54,
+    317,
+    68,
+    331
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Immunization",
+   "checked": false,
+   "bbox": [
+    55,
+    351,
+    69,
+    365
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Follow-up (Describe below)",
+   "checked": false,
+   "bbox": [
+    55,
+    385,
+    70,
+    399
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Surgery",
+   "checked": false,
+   "bbox": [
+    56,
+    419,
+    70,
+    433
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Oral Exam/Cleaning",
+   "checked": false,
+   "bbox": [
+    283,
+    176,
+    298,
+    191
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    284,
+    210,
+    298,
+    225
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Orthodontia (Braces)",
+   "checked": false,
+   "bbox": [
+    285,
+    244,
+    299,
+    259
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Surgery",
+   "checked": false,
+   "bbox": [
+    285,
+    278,
+    300,
+    293
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Psych Evaluation",
+   "checked": false,
+   "bbox": [
+    516,
+    172,
+    531,
+    186
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    517,
+    206,
+    531,
+    220
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Medication",
+   "checked": false,
+   "bbox": [
+    518,
+    240,
+    532,
+    254
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Crisis Evaluation",
+   "checked": false,
+   "bbox": [
+    518,
+    274,
+    533,
+    288
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Evaluation",
+   "checked": false,
+   "bbox": [
+    749,
+    167,
+    764,
+    182
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Follow-Up",
+   "checked": true,
+   "bbox": [
+    750,
+    201,
+    764,
+    216
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Evaluation",
+   "checked": false,
+   "bbox": [
+    982,
+    163,
+    997,
+    177
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Follow-Up",
+   "checked": true,
+   "bbox": [
+    983,
+    197,
+    997,
+    211
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "Yes",
+   "checked": false,
+   "bbox": [
+    617,
+    937,
+    631,
+    951
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "No",
+   "checked": true,
+   "bbox": [
+    707,
+    935,
+    721,
+    950
+   ]
+  }
+ ]
+}

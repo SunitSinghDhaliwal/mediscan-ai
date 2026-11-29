@@ -1,0 +1,625 @@
+{
+ "id": "emr_0016",
+ "template": "encounter_form_child",
+ "hand_font": "caveat",
+ "tick": "fill",
+ "rotation": 1.478,
+ "values": {
+  "child_name": "Sunil Verma",
+  "dob": "21/06/2018",
+  "date": "20/04/2025",
+  "diagnoses.1": "Asthma",
+  "diagnoses.2": "",
+  "diagnoses.3": "",
+  "diagnoses.4": "",
+  "diagnoses.5": "",
+  "diagnoses.6": "",
+  "diagnoses.7": "",
+  "diagnoses.8": "",
+  "diagnoses.9": "",
+  "diagnoses": "Asthma",
+  "procedures.1": "",
+  "procedures.2": "",
+  "procedures.3": "",
+  "procedures.4": "",
+  "procedures.5": "",
+  "procedures.6": "",
+  "procedures.7": "",
+  "procedures.8": "",
+  "procedures.9": "",
+  "procedures": "",
+  "immunizations.1": "DPT booster",
+  "immunizations.2": "",
+  "immunizations.3": "",
+  "immunizations.4": "",
+  "immunizations.5": "",
+  "immunizations.6": "",
+  "immunizations.7": "",
+  "immunizations.8": "",
+  "immunizations.9": "",
+  "immunizations": "DPT booster",
+  "allergies.1": "Egg",
+  "allergies.2": "",
+  "allergies.3": "",
+  "allergies.4": "",
+  "allergies.5": "",
+  "allergies.6": "",
+  "allergies.7": "",
+  "allergies.8": "",
+  "allergies.9": "",
+  "allergies": "Egg",
+  "prescriptions.1": "Iron syrup 5ml OD x30d",
+  "prescriptions.2": "Methylphenidate 5mg OD",
+  "prescriptions.3": "",
+  "prescriptions.4": "",
+  "prescriptions.5": "",
+  "prescriptions.6": "",
+  "prescriptions.7": "",
+  "prescriptions.8": "",
+  "prescriptions.9": "",
+  "prescriptions": "Iron syrup 5ml OD x30d; Methylphenidate 5mg OD",
+  "followup_detail": "",
+  "other_info": "",
+  "provider_signature": "Mohit Nair",
+  "provider_name": "Mohit Nair",
+  "facility": "Child Care Centre Mohali",
+  "telephone": "+91 92923 33930",
+  "services_medical": [
+   "Immunization"
+  ],
+  "services_dental": [
+   "Surgery"
+  ],
+  "services_behavioral": [
+   "Psych Evaluation",
+   "Medication"
+  ],
+  "services_vision": [
+   "Follow-Up"
+  ],
+  "services_hearing": [],
+  "followup_needed": "No"
+ },
+ "fields": {
+  "child_name": {
+   "value": "Sunil Verma",
+   "bbox": [
+    168,
+    113,
+    258,
+    132
+   ]
+  },
+  "dob": {
+   "value": "21/06/2018",
+   "bbox": [
+    575,
+    102,
+    672,
+    122
+   ]
+  },
+  "date": {
+   "value": "20/04/2025",
+   "bbox": [
+    877,
+    94,
+    973,
+    115
+   ]
+  },
+  "diagnoses.1": {
+   "value": "Asthma",
+   "bbox": [
+    51,
+    484,
+    108,
+    502
+   ]
+  },
+  "diagnoses.2": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.3": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.4": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.5": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.6": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.7": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.8": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.9": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses": {
+   "value": "Asthma",
+   "bbox": null
+  },
+  "procedures.1": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.2": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.3": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.4": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.5": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.6": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.7": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.8": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.9": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.1": {
+   "value": "DPT booster",
+   "bbox": [
+    56,
+    679,
+    147,
+    698
+   ]
+  },
+  "immunizations.2": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.3": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.4": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.5": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.6": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.7": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.8": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.9": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations": {
+   "value": "DPT booster",
+   "bbox": null
+  },
+  "allergies.1": {
+   "value": "Egg",
+   "bbox": [
+    59,
+    778,
+    87,
+    799
+   ]
+  },
+  "allergies.2": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.3": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.4": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.5": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.6": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.7": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.8": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.9": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies": {
+   "value": "Egg",
+   "bbox": null
+  },
+  "prescriptions.1": {
+   "value": "Iron syrup 5ml OD x30d",
+   "bbox": [
+    61,
+    872,
+    238,
+    898
+   ]
+  },
+  "prescriptions.2": {
+   "value": "Methylphenidate 5mg OD",
+   "bbox": [
+    449,
+    862,
+    630,
+    887
+   ]
+  },
+  "prescriptions.3": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.4": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.5": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.6": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.7": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.8": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.9": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions": {
+   "value": "Iron syrup 5ml OD x30d; Methylphenidate 5mg OD",
+   "bbox": null
+  },
+  "followup_detail": {
+   "value": "",
+   "bbox": null
+  },
+  "other_info": {
+   "value": "",
+   "bbox": null
+  },
+  "provider_signature": {
+   "value": "Mohit Nair",
+   "bbox": [
+    223,
+    1105,
+    309,
+    1124
+   ]
+  },
+  "provider_name": {
+   "value": "Mohit Nair",
+   "bbox": [
+    859,
+    1088,
+    946,
+    1107
+   ]
+  },
+  "facility": {
+   "value": "Child Care Centre Mohali",
+   "bbox": [
+    144,
+    1138,
+    336,
+    1160
+   ]
+  },
+  "telephone": {
+   "value": "+91 92923 33930",
+   "bbox": [
+    835,
+    1124,
+    975,
+    1141
+   ]
+  }
+ },
+ "checkboxes": [
+  {
+   "group": "services_medical",
+   "option": "7 day Medical Screening",
+   "checked": false,
+   "bbox": [
+    47,
+    185,
+    62,
+    199
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "30 day Comprehensive Exam",
+   "checked": false,
+   "bbox": [
+    48,
+    219,
+    63,
+    233
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Emergency Room Visit",
+   "checked": false,
+   "bbox": [
+    49,
+    253,
+    63,
+    267
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Sick Visit",
+   "checked": false,
+   "bbox": [
+    50,
+    287,
+    64,
+    301
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Well Child Visit",
+   "checked": false,
+   "bbox": [
+    51,
+    321,
+    65,
+    335
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Immunization",
+   "checked": true,
+   "bbox": [
+    52,
+    355,
+    66,
+    369
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Follow-up (Describe below)",
+   "checked": false,
+   "bbox": [
+    53,
+    389,
+    67,
+    403
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Surgery",
+   "checked": false,
+   "bbox": [
+    53,
+    423,
+    68,
+    437
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Oral Exam/Cleaning",
+   "checked": false,
+   "bbox": [
+    279,
+    179,
+    294,
+    193
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    280,
+    213,
+    294,
+    227
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Orthodontia (Braces)",
+   "checked": false,
+   "bbox": [
+    281,
+    247,
+    295,
+    261
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Surgery",
+   "checked": true,
+   "bbox": [
+    282,
+    281,
+    296,
+    295
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Psych Evaluation",
+   "checked": true,
+   "bbox": [
+    512,
+    173,
+    526,
+    187
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    513,
+    207,
+    527,
+    221
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Medication",
+   "checked": true,
+   "bbox": [
+    514,
+    241,
+    528,
+    255
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Crisis Evaluation",
+   "checked": false,
+   "bbox": [
+    515,
+    275,
+    529,
+    289
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Evaluation",
+   "checked": false,
+   "bbox": [
+    745,
+    167,
+    759,
+    181
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Follow-Up",
+   "checked": true,
+   "bbox": [
+    746,
+    201,
+    760,
+    215
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Evaluation",
+   "checked": false,
+   "bbox": [
+    978,
+    161,
+    992,
+    175
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    979,
+    195,
+    993,
+    209
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "Yes",
+   "checked": false,
+   "bbox": [
+    618,
+    937,
+    632,
+    952
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "No",
+   "checked": true,
+   "bbox": [
+    708,
+    935,
+    722,
+    949
+   ]
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+  "doc_type": "lab_report",
+  "date": "2026-01-06",
+  "patient_name": "Jaspreet Khan",
+  "age": 61,
+  "sex": "Female",
+  "lab": "Precision Path Labs",
+  "lab_id": "LB260110115",
+  "referred_by": "Dr. Sameer Bhalla",
+  "results": [
+    {
+      "panel": "COMPLETE BLOOD COUNT",
+      "test": "Haemoglobin",
+      "value": "14.3",
+      "unit": "g/dL",
+      "ref_range": "12 - 16.5",
+      "flag": "N"
+    },
+    {
+      "panel": "COMPLETE BLOOD COUNT",
+      "test": "Total Leucocyte Count",
+      "value": "8395",
+      "unit": "cells/cumm",
+      "ref_range": "4000 - 11000",
+      "flag": "N"
+    },
+    {
+      "panel": "COMPLETE BLOOD COUNT",
+      "test": "Platelet Count",
+      "value": "3.14",
+      "unit": "lakhs/cumm",
+      "ref_range": "1.5 - 4.5",
+      "flag": "N"
+    },
+    {
+      "panel": "LIPID PROFILE",
+      "test": "Total Cholesterol",
+      "value": "128",
+      "unit": "mg/dL",
+      "ref_range": "< 200",
+      "flag": "N"
+    },
+    {
+      "panel": "LIPID PROFILE",
+      "test": "Triglycerides",
+      "value": "133",
+      "unit": "mg/dL",
+      "ref_range": "< 150",
+      "flag": "N"
+    },
+    {
+      "panel": "LIPID PROFILE",
+      "test": "HDL Cholesterol",
+      "value": "50",
+      "unit": "mg/dL",
+      "ref_range": "> 40",
+      "flag": "N"
+    },
+    {
+      "panel": "LIPID PROFILE",
+      "test": "LDL Cholesterol",
+      "value": "80",
+      "unit": "mg/dL",
+      "ref_range": "< 100",
+      "flag": "N"
+    }
+  ],
+  "patient_ref": "P003"
+}

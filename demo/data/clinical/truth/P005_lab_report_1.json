@@ -1,0 +1,93 @@
+{
+  "doc_type": "lab_report",
+  "date": "2025-11-10",
+  "patient_name": "Lakshmi Reddy",
+  "age": 72,
+  "sex": "Female",
+  "lab": "Lifeline Diagnostics & Pathology Lab",
+  "lab_id": "LB251160441",
+  "referred_by": "Dr. Anil K. Sharma",
+  "results": [
+    {
+      "panel": "COMPLETE BLOOD COUNT",
+      "test": "Haemoglobin",
+      "value": "14.7",
+      "unit": "g/dL",
+      "ref_range": "12 - 16.5",
+      "flag": "N"
+    },
+    {
+      "panel": "COMPLETE BLOOD COUNT",
+      "test": "Total Leucocyte Count",
+      "value": "8514",
+      "unit": "cells/cumm",
+      "ref_range": "4000 - 11000",
+      "flag": "N"
+    },
+    {
+      "panel": "COMPLETE BLOOD COUNT",
+      "test": "Platelet Count",
+      "value": "3.79",
+      "unit": "lakhs/cumm",
+      "ref_range": "1.5 - 4.5",
+      "flag": "N"
+    },
+    {
+      "panel": "LIPID PROFILE",
+      "test": "Total Cholesterol",
+      "value": "247",
+      "unit": "mg/dL",
+      "ref_range": "< 200",
+      "flag": "H"
+    },
+    {
+      "panel": "LIPID PROFILE",
+      "test": "Triglycerides",
+      "value": "215",
+      "unit": "mg/dL",
+      "ref_range": "< 150",
+      "flag": "H"
+    },
+    {
+      "panel": "LIPID PROFILE",
+      "test": "HDL Cholesterol",
+      "value": "48",
+      "unit": "mg/dL",
+      "ref_range": "> 40",
+      "flag": "N"
+    },
+    {
+      "panel": "LIPID PROFILE",
+      "test": "LDL Cholesterol",
+      "value": "169",
+      "unit": "mg/dL",
+      "ref_range": "< 100",
+      "flag": "H"
+    },
+    {
+      "panel": "LIVER FUNCTION TEST",
+      "test": "SGOT (AST)",
+      "value": "27",
+      "unit": "U/L",
+      "ref_range": "5 - 40",
+      "flag": "N"
+    },
+    {
+      "panel": "LIVER FUNCTION TEST",
+      "test": "SGPT (ALT)",
+      "value": "46",
+      "unit": "U/L",
+      "ref_range": "7 - 56",
+      "flag": "N"
+    },
+    {
+      "panel": "LIVER FUNCTION TEST",
+      "test": "Total Bilirubin",
+      "value": "0.7",
+      "unit": "mg/dL",
+      "ref_range": "0.3 - 1.2",
+      "flag": "N"
+    }
+  ],
+  "patient_ref": "P005"
+}

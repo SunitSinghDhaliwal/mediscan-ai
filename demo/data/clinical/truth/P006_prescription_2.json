@@ -1,0 +1,53 @@
+{
+  "doc_type": "prescription",
+  "date": "2026-03-09",
+  "patient_name": "Joseph Verma",
+  "age": 63,
+  "sex": "Male",
+  "doctor": "Dr. R. Venkatesh",
+  "clinic": "Healwell Multispeciality Clinic",
+  "opd_no": "OPD/2026/6208",
+  "vitals": {
+    "bp": "121/77",
+    "pulse": 67,
+    "temp": "100.2",
+    "spo2": 98,
+    "weight": 87
+  },
+  "complaint": "Burning micturition for 4 days",
+  "diagnoses": [
+    {
+      "description": "Urinary Tract Infection",
+      "icd10": "N39.0"
+    },
+    {
+      "description": "Hypothyroidism",
+      "icd10": "E03.9"
+    }
+  ],
+  "medications": [
+    {
+      "name": "Tab. Septran DS",
+      "brand": "Septran DS",
+      "generic": "sulfamethoxazole + trimethoprim",
+      "strength": "800 mg / 160 mg",
+      "dose": "1 tab",
+      "frequency": "1-0-1",
+      "timing": "after food",
+      "duration": "5 days"
+    },
+    {
+      "name": "Tab. Thyronorm 50",
+      "brand": "Thyronorm 50",
+      "generic": "levothyroxine",
+      "strength": "50 mcg",
+      "dose": "1 tab",
+      "frequency": "1-0-0",
+      "timing": "empty stomach",
+      "duration": "30 days"
+    }
+  ],
+  "follow_up": "2026-03-23",
+  "generic_printed": false,
+  "patient_ref": "P006"
+}

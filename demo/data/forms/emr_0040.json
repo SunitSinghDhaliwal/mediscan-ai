@@ -1,0 +1,626 @@
+{
+ "id": "emr_0040",
+ "template": "encounter_form_child",
+ "hand_font": "oblique",
+ "tick": "fill",
+ "rotation": -0.542,
+ "values": {
+  "child_name": "Divya Chopra",
+  "dob": "04/08/2018",
+  "date": "01/07/2025",
+  "diagnoses.1": "Viral fever",
+  "diagnoses.2": "",
+  "diagnoses.3": "",
+  "diagnoses.4": "",
+  "diagnoses.5": "",
+  "diagnoses.6": "",
+  "diagnoses.7": "",
+  "diagnoses.8": "",
+  "diagnoses.9": "",
+  "diagnoses": "Viral fever",
+  "procedures.1": "Nebulisation given",
+  "procedures.2": "",
+  "procedures.3": "",
+  "procedures.4": "",
+  "procedures.5": "",
+  "procedures.6": "",
+  "procedures.7": "",
+  "procedures.8": "",
+  "procedures.9": "",
+  "procedures": "Nebulisation given",
+  "immunizations.1": "DPT booster",
+  "immunizations.2": "",
+  "immunizations.3": "",
+  "immunizations.4": "",
+  "immunizations.5": "",
+  "immunizations.6": "",
+  "immunizations.7": "",
+  "immunizations.8": "",
+  "immunizations.9": "",
+  "immunizations": "DPT booster",
+  "allergies.1": "Penicillin",
+  "allergies.2": "",
+  "allergies.3": "",
+  "allergies.4": "",
+  "allergies.5": "",
+  "allergies.6": "",
+  "allergies.7": "",
+  "allergies.8": "",
+  "allergies.9": "",
+  "allergies": "Penicillin",
+  "prescriptions.1": "",
+  "prescriptions.2": "",
+  "prescriptions.3": "",
+  "prescriptions.4": "",
+  "prescriptions.5": "",
+  "prescriptions.6": "",
+  "prescriptions.7": "",
+  "prescriptions.8": "",
+  "prescriptions.9": "",
+  "prescriptions": "",
+  "followup_detail": "Paediatrician review in 1 month",
+  "other_info": "",
+  "provider_signature": "Dr. Naveen Sharma",
+  "provider_name": "Dr. Naveen Sharma",
+  "facility": "Child Care Centre Mohali",
+  "telephone": "+91 62062 41068",
+  "services_medical": [
+   "30 day Comprehensive Exam",
+   "Surgery"
+  ],
+  "services_dental": [
+   "Oral Exam/Cleaning",
+   "Surgery"
+  ],
+  "services_behavioral": [
+   "Medication"
+  ],
+  "services_vision": [
+   "Evaluation"
+  ],
+  "services_hearing": [],
+  "followup_needed": "Yes"
+ },
+ "fields": {
+  "child_name": {
+   "value": "Divya Chopra",
+   "bbox": [
+    193,
+    96,
+    308,
+    114
+   ]
+  },
+  "dob": {
+   "value": "04/08/2018",
+   "bbox": [
+    600,
+    101,
+    699,
+    116
+   ]
+  },
+  "date": {
+   "value": "01/07/2025",
+   "bbox": [
+    903,
+    103,
+    1001,
+    118
+   ]
+  },
+  "diagnoses.1": {
+   "value": "Viral fever",
+   "bbox": [
+    63,
+    462,
+    147,
+    474
+   ]
+  },
+  "diagnoses.2": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.3": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.4": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.5": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.6": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.7": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.8": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.9": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses": {
+   "value": "Viral fever",
+   "bbox": null
+  },
+  "procedures.1": {
+   "value": "Nebulisation given",
+   "bbox": [
+    62,
+    560,
+    211,
+    576
+   ]
+  },
+  "procedures.2": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.3": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.4": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.5": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.6": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.7": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.8": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.9": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures": {
+   "value": "Nebulisation given",
+   "bbox": null
+  },
+  "immunizations.1": {
+   "value": "DPT booster",
+   "bbox": [
+    61,
+    658,
+    161,
+    670
+   ]
+  },
+  "immunizations.2": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.3": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.4": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.5": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.6": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.7": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.8": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.9": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations": {
+   "value": "DPT booster",
+   "bbox": null
+  },
+  "allergies.1": {
+   "value": "Penicillin",
+   "bbox": [
+    61,
+    756,
+    132,
+    768
+   ]
+  },
+  "allergies.2": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.3": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.4": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.5": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.6": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.7": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.8": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.9": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies": {
+   "value": "Penicillin",
+   "bbox": null
+  },
+  "prescriptions.1": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.2": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.3": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.4": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.5": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.6": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.7": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.8": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.9": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions": {
+   "value": "",
+   "bbox": null
+  },
+  "followup_detail": {
+   "value": "Paediatrician review in 1 month",
+   "bbox": [
+    63,
+    958,
+    318,
+    972
+   ]
+  },
+  "other_info": {
+   "value": "",
+   "bbox": null
+  },
+  "provider_signature": {
+   "value": "Dr. Naveen Sharma",
+   "bbox": [
+    213,
+    1088,
+    379,
+    1103
+   ]
+  },
+  "provider_name": {
+   "value": "Dr. Naveen Sharma",
+   "bbox": [
+    850,
+    1094,
+    1016,
+    1109
+   ]
+  },
+  "facility": {
+   "value": "Child Care Centre Mohali",
+   "bbox": [
+    133,
+    1121,
+    345,
+    1136
+   ]
+  },
+  "telephone": {
+   "value": "+91 62062 41068",
+   "bbox": [
+    824,
+    1129,
+    979,
+    1142
+   ]
+  }
+ },
+ "checkboxes": [
+  {
+   "group": "services_medical",
+   "option": "7 day Medical Screening",
+   "checked": false,
+   "bbox": [
+    70,
+    165,
+    84,
+    179
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "30 day Comprehensive Exam",
+   "checked": true,
+   "bbox": [
+    70,
+    199,
+    84,
+    213
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Emergency Room Visit",
+   "checked": false,
+   "bbox": [
+    69,
+    233,
+    84,
+    247
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Sick Visit",
+   "checked": false,
+   "bbox": [
+    69,
+    267,
+    83,
+    281
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Well Child Visit",
+   "checked": false,
+   "bbox": [
+    69,
+    301,
+    83,
+    315
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Immunization",
+   "checked": false,
+   "bbox": [
+    68,
+    335,
+    83,
+    349
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Follow-up (Describe below)",
+   "checked": false,
+   "bbox": [
+    68,
+    369,
+    82,
+    383
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Surgery",
+   "checked": true,
+   "bbox": [
+    68,
+    403,
+    82,
+    417
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Oral Exam/Cleaning",
+   "checked": true,
+   "bbox": [
+    302,
+    167,
+    316,
+    181
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    302,
+    201,
+    316,
+    215
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Orthodontia (Braces)",
+   "checked": false,
+   "bbox": [
+    301,
+    235,
+    316,
+    249
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Surgery",
+   "checked": true,
+   "bbox": [
+    301,
+    269,
+    315,
+    283
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Psych Evaluation",
+   "checked": false,
+   "bbox": [
+    535,
+    169,
+    549,
+    183
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    535,
+    203,
+    549,
+    217
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Medication",
+   "checked": true,
+   "bbox": [
+    534,
+    237,
+    549,
+    251
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Crisis Evaluation",
+   "checked": false,
+   "bbox": [
+    534,
+    271,
+    548,
+    285
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Evaluation",
+   "checked": true,
+   "bbox": [
+    768,
+    171,
+    782,
+    185
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    768,
+    205,
+    782,
+    219
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Evaluation",
+   "checked": false,
+   "bbox": [
+    1001,
+    173,
+    1015,
+    188
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    1001,
+    207,
+    1015,
+    222
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "Yes",
+   "checked": true,
+   "bbox": [
+    614,
+    937,
+    628,
+    951
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "No",
+   "checked": false,
+   "bbox": [
+    704,
+    938,
+    718,
+    952
+   ]
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+  "doc_type": "intake",
+  "date": "2026-01-08",
+  "fields": {
+    "name": "Jaspreet Khan",
+    "dob": "15/01/1964",
+    "gender": "Female",
+    "address": "140, Shastri Nagar",
+    "city": "Ambala",
+    "state": "Haryana",
+    "zip": "133001",
+    "email": "",
+    "phone": "+91 757925 72087",
+    "preferred_contact": "WhatsApp",
+    "emergency_contact_name": "Harjit Khan",
+    "emergency_contact_phone": "+91 878015 41133",
+    "relationship_to_patient": "Spouse",
+    "insurance_provider": "ICICI Lombard",
+    "policy_number": "IL10511516",
+    "group_number": "GRP-4319",
+    "policyholder_name": "Jaspreet Khan",
+    "insurance_relationship": "Self",
+    "reason_for_visit": "Routine check-up and follow-up of atrial fibrillation",
+    "duration": "6 months",
+    "treated_before": "Yes",
+    "conditions": [
+      "Heart Disease"
+    ],
+    "has_meds": "Yes",
+    "medications": "Warf 5, Metpure XL 25, Ecosprin 75, Clopilet 75, Atorva 40",
+    "has_allergies": "No",
+    "allergies": "",
+    "has_surgery": "Yes",
+    "surgeries": "PTCA with stent 2022",
+    "smoker": "Yes",
+    "alcohol": "Yes",
+    "drugs": "No",
+    "occupation": "Student",
+    "pharmacy_name": "Wellness Forever",
+    "pharmacy_phone": "+91 948349 96803",
+    "pharmacy_address": "29, Main Bazaar, Ambala",
+    "signature": "Jaspreet Khan",
+    "signature_date": "08/01/2026"
+  },
+  "blank_fields": [
+    "email"
+  ],
+  "patient_ref": "P003"
+}

@@ -1,6 +1,6 @@
 # secrets & local data
 .env
-data/
+/data/
 *.log
 
 # python
@@ -17,7 +17,7 @@ dist/
 
 # node
 node_modules/
-frontend/dist/
+# frontend/dist/ is committed so the demo machine needs no Node.js
 
 # downloaded third-party datasets (fetched by scripts/fetch_datasets.py)
 datasets/raw/

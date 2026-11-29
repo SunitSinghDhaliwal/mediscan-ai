@@ -203,6 +203,20 @@ def check_claim(documents: list[dict], claim_type: str = "reimbursement", other_
         total = round(sum(i.get("amount") or 0 for i in items), 2)
         bad_rows = [i for i in items if i.get("maths_ok") is False]
         diff = (gross or 0) - total
+        if bad_rows and abs(diff) >= 1:
+            # a row whose qty x rate != amount is usually an OCR misread of one of the three numbers:
+            # if using qty x rate for those rows makes the total add up, the bill itself is fine
+            alt = round(sum((i["qty"] * i["rate"]) if i in bad_rows and i.get("rate") else (i.get("amount") or 0)
+                            for i in items), 2)
+            if abs((gross or 0) - alt) < 1:
+                total, diff = alt, 0.0
+                checks.append(Check("bill_rows_misread", "extraction", "warn",
+                                    f"{len(bad_rows)} bill row(s) misread and repaired",
+                                    "Qty x rate gave the amount that makes the bill total add up: " +
+                                    ", ".join(i["item"] for i in bad_rows) + ". Check on the scan.",
+                                    [{"document_id": bill.get("id"), "doc_type": "hospital_bill", "field": "item",
+                                      "value": i["item"], "box": i.get("box")} for i in bad_rows]))
+                bad_rows = []
         st = "pass" if abs(diff) < 1 and not bad_rows else "fail" if abs(diff) >= 1 else "warn"
         detail = f"Line items add up to {inr(total)}; bill total {inr(gross or 0)}."
         if abs(diff) >= 1:

@@ -1,0 +1,546 @@
+{
+ "claim_id": "C103",
+ "admission": "nstemi",
+ "patient": {
+  "name": "Meera Gupta",
+  "dob": "1973-09-14",
+  "sex": "Female",
+  "phone": "+91 674065 28881",
+  "policy_no": "SH27448561"
+ },
+ "insurer": "HDFC ERGO",
+ "plan": "Optima Secure",
+ "sum_insured": 1000000,
+ "room": "General Ward",
+ "admitted": "2026-04-27",
+ "discharged": "2026-05-02",
+ "claimed": 171170,
+ "billed": 171170,
+ "bill_no": "IPB/2026/35019",
+ "problems": [
+  "diagnosis_mismatch"
+ ],
+ "missing_document": null,
+ "documents": [
+  {
+   "file": "C103_claim_form.jpg",
+   "kind": "claim_form",
+   "truth": {
+    "doc_type": "claim_form",
+    "policy_no": "SH27448561",
+    "insured_name": "Meera Gupta",
+    "patient_name": "Meera Gupta",
+    "relationship": "Self",
+    "sex": "Female",
+    "dob": "1973-09-14",
+    "hospital": "CityCare Multispeciality Hospital",
+    "room": "General Ward",
+    "admission_date": "2026-04-27",
+    "discharge_date": "2026-05-02",
+    "diagnosis": "Dengue Fever with Thrombocytopenia",
+    "icd10": "A90",
+    "claim_type": "Reimbursement",
+    "claimed_amount": 171170,
+    "billed_amount": 171170,
+    "ip_no": "IPD/2026/6837",
+    "procedure": "Coronary angiography; PTCA with drug-eluting stent to LAD",
+    "doctor": "Dr. Anil K. Sharma",
+    "bank": "State Bank of India",
+    "ifsc": "SBIN0001460"
+   }
+  },
+  {
+   "file": "C103_policy_schedule.jpg",
+   "kind": "policy_schedule",
+   "truth": {
+    "doc_type": "policy_schedule",
+    "policy_no": "SH27448561",
+    "insurer": "HDFC ERGO",
+    "product": "Optima Secure",
+    "insured_name": "Meera Gupta",
+    "dob": "1973-09-14",
+    "sex": "Female",
+    "policy_start": "2026-02-28",
+    "policy_end": "2027-02-27",
+    "inception": "2024-02-29",
+    "sum_insured": 1000000,
+    "copay_pct": 0,
+    "room_rent": "Single Private AC",
+    "tpa": "In-house claims",
+    "ped": [
+     "Coronary Artery Disease",
+     "Essential Hypertension"
+    ]
+   }
+  },
+  {
+   "file": "C103_discharge_summary.jpg",
+   "kind": "discharge_summary",
+   "truth": {
+    "doc_type": "discharge_summary",
+    "date": "2026-05-02",
+    "admission_date": "2026-04-27",
+    "discharge_date": "2026-05-02",
+    "patient_name": "Meera Gupta",
+    "age": 52,
+    "sex": "Female",
+    "uhid": "CC496159",
+    "ipd_no": "IPD/2026/6837",
+    "consultant": "Dr. Anil K. Sharma",
+    "diagnoses": [
+     {
+      "description": "Non-ST Elevation Myocardial Infarction (NSTEMI)",
+      "icd10": "I21.4"
+     },
+     {
+      "description": "Coronary Artery Disease",
+      "icd10": "I25.10"
+     },
+     {
+      "description": "Essential Hypertension",
+      "icd10": "I10"
+     }
+    ],
+    "allergies": [],
+    "procedures": "Coronary angiography; PTCA with drug-eluting stent to LAD",
+    "medications": [
+     {
+      "name": "Tab. Ecosprin 75",
+      "brand": "Ecosprin 75",
+      "generic": "aspirin",
+      "strength": "75 mg",
+      "dose": "1 tab",
+      "frequency": "0-1-0",
+      "timing": "after lunch",
+      "duration": "continue"
+     },
+     {
+      "name": "Tab. Clopilet 75",
+      "brand": "Clopilet 75",
+      "generic": "clopidogrel",
+      "strength": "75 mg",
+      "dose": "1 tab",
+      "frequency": "0-1-0",
+      "timing": "after lunch",
+      "duration": "1 year"
+     },
+     {
+      "name": "Tab. Atorva 40",
+      "brand": "Atorva 40",
+      "generic": "atorvastatin",
+      "strength": "40 mg",
+      "dose": "1 tab",
+      "frequency": "0-0-1",
+      "timing": "after dinner",
+      "duration": "continue"
+     },
+     {
+      "name": "Tab. Metpure XL 25",
+      "brand": "Metpure XL 25",
+      "generic": "metoprolol",
+      "strength": "25 mg",
+      "dose": "1 tab",
+      "frequency": "1-0-0",
+      "timing": "after breakfast",
+      "duration": "continue"
+     },
+     {
+      "name": "Tab. Sorbitrate 5",
+      "brand": "Sorbitrate 5",
+      "generic": "isosorbide dinitrate",
+      "strength": "5 mg",
+      "dose": "1 tab",
+      "frequency": "SOS",
+      "timing": "sublingual for chest pain",
+      "duration": "as needed"
+     },
+     {
+      "name": "Tab. Telma 40",
+      "brand": "Telma 40",
+      "generic": "telmisartan",
+      "strength": "40 mg",
+      "dose": "1 tab",
+      "frequency": "1-0-0",
+      "timing": "after breakfast",
+      "duration": "30 days"
+     }
+    ]
+   }
+  },
+  {
+   "file": "C103_hospital_bill.jpg",
+   "kind": "hospital_bill",
+   "truth": {
+    "doc_type": "hospital_bill",
+    "bill_no": "IPB/2026/35019",
+    "bill_date": "2026-05-02",
+    "patient_name": "Meera Gupta",
+    "uhid": "CC496159",
+    "ipd_no": "IPD/2026/6837",
+    "room": "General Ward",
+    "admission_date": "2026-04-27",
+    "discharge_date": "2026-05-02",
+    "items": [
+     {
+      "head": "Room Charges",
+      "item": "General Ward (5 days x 1500)",
+      "qty": 5,
+      "rate": 1500,
+      "amount": 7500
+     },
+     {
+      "head": "Nursing",
+      "item": "Nursing charges",
+      "qty": 5,
+      "rate": 600,
+      "amount": 3000
+     },
+     {
+      "head": "Consultation",
+      "item": "Consultant visits",
+      "qty": 10,
+      "rate": 800,
+      "amount": 8000
+     },
+     {
+      "head": "Pharmacy",
+      "item": "Inj. Enoxaparin 60 mg",
+      "qty": 6,
+      "rate": 520,
+      "amount": 3120
+     },
+     {
+      "head": "Pharmacy",
+      "item": "Inj. Pantoprazole 40 mg",
+      "qty": 8,
+      "rate": 65,
+      "amount": 520
+     },
+     {
+      "head": "Pharmacy",
+      "item": "DES Stent (Xience)",
+      "qty": 1,
+      "rate": 29600,
+      "amount": 29600
+     },
+     {
+      "head": "Pharmacy",
+      "item": "Tab. Ecosprin 75",
+      "qty": 10,
+      "rate": 18,
+      "amount": 180
+     },
+     {
+      "head": "Pharmacy",
+      "item": "Tab. Clopilet 75",
+      "qty": 10,
+      "rate": 18,
+      "amount": 180
+     },
+     {
+      "head": "Pharmacy",
+      "item": "Tab. Atorva 40",
+      "qty": 10,
+      "rate": 18,
+      "amount": 180
+     },
+     {
+      "head": "Pharmacy",
+      "item": "Tab. Metpure XL 25",
+      "qty": 10,
+      "rate": 18,
+      "amount": 180
+     },
+     {
+      "head": "Investigations",
+      "item": "ECG",
+      "qty": 3,
+      "rate": 250,
+      "amount": 750
+     },
+     {
+      "head": "Investigations",
+      "item": "Troponin I",
+      "qty": 2,
+      "rate": 1100,
+      "amount": 2200
+     },
+     {
+      "head": "Investigations",
+      "item": "2D Echocardiography",
+      "qty": 1,
+      "rate": 2500,
+      "amount": 2500
+     },
+     {
+      "head": "Investigations",
+      "item": "Coronary Angiography",
+      "qty": 1,
+      "rate": 15000,
+      "amount": 15000
+     },
+     {
+      "head": "Investigations",
+      "item": "Complete Blood Count",
+      "qty": 1,
+      "rate": 350,
+      "amount": 350
+     },
+     {
+      "head": "Investigations",
+      "item": "Lipid Profile",
+      "qty": 1,
+      "rate": 700,
+      "amount": 700
+     },
+     {
+      "head": "Investigations",
+      "item": "Kidney Function Test",
+      "qty": 1,
+      "rate": 650,
+      "amount": 650
+     },
+     {
+      "head": "Investigations",
+      "item": "Electrolytes",
+      "qty": 1,
+      "rate": 500,
+      "amount": 500
+     },
+     {
+      "head": "Procedure",
+      "item": "PTCA with stent - procedure charges",
+      "qty": 1,
+      "rate": 95000,
+      "amount": 95000
+     },
+     {
+      "head": "Consumables",
+      "item": "Cotton and gauze",
+      "qty": 1,
+      "rate": 240,
+      "amount": 240
+     },
+     {
+      "head": "Consumables",
+      "item": "Gloves (box)",
+      "qty": 1,
+      "rate": 320,
+      "amount": 320
+     },
+     {
+      "head": "Consumables",
+      "item": "Registration charges",
+      "qty": 1,
+      "rate": 500,
+      "amount": 500
+     }
+    ],
+    "items_total": 171170,
+    "stated_total": 171170,
+    "advance": 25000
+   }
+  },
+  {
+   "file": "C103_payment_receipt.jpg",
+   "kind": "payment_receipt",
+   "truth": {
+    "doc_type": "payment_receipt",
+    "receipt_no": "RCPT/2026/55773",
+    "date": "2026-05-02",
+    "received_from": "Meera Gupta",
+    "bill_no": "IPB/2026/35019",
+    "amount": 146170,
+    "mode": "Cash"
+   }
+  },
+  {
+   "file": "C103_lab_report.jpg",
+   "kind": "lab_report",
+   "truth": {
+    "doc_type": "lab_report",
+    "date": "2026-04-27",
+    "patient_name": "Meera Gupta",
+    "age": 52,
+    "sex": "Female",
+    "lab": "Precision Path Labs",
+    "lab_id": "LB260458297",
+    "referred_by": "Dr. R. Venkatesh",
+    "results": [
+     {
+      "panel": "COMPLETE BLOOD COUNT",
+      "test": "Haemoglobin",
+      "value": "13.7",
+      "unit": "g/dL",
+      "ref_range": "12 - 16.5",
+      "flag": "N"
+     },
+     {
+      "panel": "COMPLETE BLOOD COUNT",
+      "test": "Total Leucocyte Count",
+      "value": "6934",
+      "unit": "cells/cumm",
+      "ref_range": "4000 - 11000",
+      "flag": "N"
+     },
+     {
+      "panel": "COMPLETE BLOOD COUNT",
+      "test": "Platelet Count",
+      "value": "3.28",
+      "unit": "lakhs/cumm",
+      "ref_range": "1.5 - 4.5",
+      "flag": "N"
+     },
+     {
+      "panel": "LIPID PROFILE",
+      "test": "Total Cholesterol",
+      "value": "154",
+      "unit": "mg/dL",
+      "ref_range": "< 200",
+      "flag": "N"
+     },
+     {
+      "panel": "LIPID PROFILE",
+      "test": "Triglycerides",
+      "value": "135",
+      "unit": "mg/dL",
+      "ref_range": "< 150",
+      "flag": "N"
+     },
+     {
+      "panel": "LIPID PROFILE",
+      "test": "HDL Cholesterol",
+      "value": "52",
+      "unit": "mg/dL",
+      "ref_range": "> 40",
+      "flag": "N"
+     },
+     {
+      "panel": "LIPID PROFILE",
+      "test": "LDL Cholesterol",
+      "value": "86",
+      "unit": "mg/dL",
+      "ref_range": "< 100",
+      "flag": "N"
+     },
+     {
+      "panel": "KIDNEY FUNCTION TEST",
+      "test": "Blood Urea",
+      "value": "30",
+      "unit": "mg/dL",
+      "ref_range": "15 - 40",
+      "flag": "N"
+     },
+     {
+      "panel": "KIDNEY FUNCTION TEST",
+      "test": "Serum Creatinine",
+      "value": "1.08",
+      "unit": "mg/dL",
+      "ref_range": "0.6 - 1.3",
+      "flag": "N"
+     },
+     {
+      "panel": "KIDNEY FUNCTION TEST",
+      "test": "Serum Uric Acid",
+      "value": "4.3",
+      "unit": "mg/dL",
+      "ref_range": "3.5 - 7.2",
+      "flag": "N"
+     },
+     {
+      "panel": "ELECTROLYTES",
+      "test": "Serum Sodium",
+      "value": "142",
+      "unit": "mmol/L",
+      "ref_range": "135 - 145",
+      "flag": "N"
+     },
+     {
+      "panel": "ELECTROLYTES",
+      "test": "Serum Potassium",
+      "value": "4.6",
+      "unit": "mmol/L",
+      "ref_range": "3.5 - 5.1",
+      "flag": "N"
+     }
+    ]
+   }
+  },
+  {
+   "file": "C103_prescription.jpg",
+   "kind": "prescription",
+   "truth": {
+    "doc_type": "prescription",
+    "date": "2026-05-08",
+    "patient_name": "Meera Gupta",
+    "age": 52,
+    "sex": "Female",
+    "doctor": "Dr. Sameer Bhalla",
+    "clinic": "Healwell Multispeciality Clinic",
+    "opd_no": "OPD/2026/8572",
+    "vitals": {
+     "bp": "139/84",
+     "pulse": 78,
+     "temp": "98.6",
+     "spo2": 96,
+     "weight": 69
+    },
+    "complaint": "Routine follow-up, no fresh complaints",
+    "diagnoses": [
+     {
+      "description": "Coronary Artery Disease",
+      "icd10": "I25.10"
+     },
+     {
+      "description": "Essential Hypertension",
+      "icd10": "I10"
+     }
+    ],
+    "medications": [
+     {
+      "name": "Tab. Ecosprin 75",
+      "brand": "Ecosprin 75",
+      "generic": "aspirin",
+      "strength": "75 mg",
+      "dose": "1 tab",
+      "frequency": "0-1-0",
+      "timing": "after lunch",
+      "duration": "continue"
+     },
+     {
+      "name": "Tab. Clopilet 75",
+      "brand": "Clopilet 75",
+      "generic": "clopidogrel",
+      "strength": "75 mg",
+      "dose": "1 tab",
+      "frequency": "0-1-0",
+      "timing": "after lunch",
+      "duration": "continue"
+     },
+     {
+      "name": "Tab. Atorva 40",
+      "brand": "Atorva 40",
+      "generic": "atorvastatin",
+      "strength": "40 mg",
+      "dose": "1 tab",
+      "frequency": "0-0-1",
+      "timing": "after dinner",
+      "duration": "continue"
+     },
+     {
+      "name": "Tab. Telma 40",
+      "brand": "Telma 40",
+      "generic": "telmisartan",
+      "strength": "40 mg",
+      "dose": "1 tab",
+      "frequency": "1-0-0",
+      "timing": "after breakfast",
+      "duration": "30 days"
+     }
+    ],
+    "follow_up": "2026-05-22",
+    "generic_printed": false
+   }
+  }
+ ]
+}

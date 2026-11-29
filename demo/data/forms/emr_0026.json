@@ -1,0 +1,619 @@
+{
+ "id": "emr_0026",
+ "template": "encounter_form_child",
+ "hand_font": "kalam",
+ "tick": "tick",
+ "rotation": 1.057,
+ "values": {
+  "child_name": "Manpreet Malhotra",
+  "dob": "19/07/2018",
+  "date": "23/10/2024",
+  "diagnoses.1": "Eczema",
+  "diagnoses.2": "",
+  "diagnoses.3": "",
+  "diagnoses.4": "",
+  "diagnoses.5": "",
+  "diagnoses.6": "",
+  "diagnoses.7": "",
+  "diagnoses.8": "",
+  "diagnoses.9": "",
+  "diagnoses": "Eczema",
+  "procedures.1": "",
+  "procedures.2": "",
+  "procedures.3": "",
+  "procedures.4": "",
+  "procedures.5": "",
+  "procedures.6": "",
+  "procedures.7": "",
+  "procedures.8": "",
+  "procedures.9": "",
+  "procedures": "",
+  "immunizations.1": "Influenza",
+  "immunizations.2": "",
+  "immunizations.3": "",
+  "immunizations.4": "",
+  "immunizations.5": "",
+  "immunizations.6": "",
+  "immunizations.7": "",
+  "immunizations.8": "",
+  "immunizations.9": "",
+  "immunizations": "Influenza",
+  "allergies.1": "None known",
+  "allergies.2": "",
+  "allergies.3": "",
+  "allergies.4": "",
+  "allergies.5": "",
+  "allergies.6": "",
+  "allergies.7": "",
+  "allergies.8": "",
+  "allergies.9": "",
+  "allergies": "None known",
+  "prescriptions.1": "",
+  "prescriptions.2": "",
+  "prescriptions.3": "",
+  "prescriptions.4": "",
+  "prescriptions.5": "",
+  "prescriptions.6": "",
+  "prescriptions.7": "",
+  "prescriptions.8": "",
+  "prescriptions.9": "",
+  "prescriptions": "",
+  "followup_detail": "",
+  "other_info": "Parent reports poor sleep for 2 weeks.",
+  "provider_signature": "Dr. Divya Gill",
+  "provider_name": "Dr. Divya Gill",
+  "facility": "Arogya Family Clinic",
+  "telephone": "+91 85387 56483",
+  "services_medical": [
+   "30 day Comprehensive Exam",
+   "Immunization"
+  ],
+  "services_dental": [
+   "Surgery"
+  ],
+  "services_behavioral": [],
+  "services_vision": [],
+  "services_hearing": [
+   "Evaluation",
+   "Follow-Up"
+  ],
+  "followup_needed": "No"
+ },
+ "fields": {
+  "child_name": {
+   "value": "Manpreet Malhotra",
+   "bbox": [
+    173,
+    108,
+    308,
+    128
+   ]
+  },
+  "dob": {
+   "value": "19/07/2018",
+   "bbox": [
+    580,
+    102,
+    658,
+    118
+   ]
+  },
+  "date": {
+   "value": "23/10/2024",
+   "bbox": [
+    883,
+    96,
+    966,
+    112
+   ]
+  },
+  "diagnoses.1": {
+   "value": "Eczema",
+   "bbox": [
+    54,
+    481,
+    105,
+    493
+   ]
+  },
+  "diagnoses.2": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.3": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.4": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.5": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.6": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.7": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.8": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.9": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses": {
+   "value": "Eczema",
+   "bbox": null
+  },
+  "procedures.1": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.2": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.3": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.4": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.5": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.6": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.7": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.8": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.9": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.1": {
+   "value": "Influenza",
+   "bbox": [
+    57,
+    676,
+    117,
+    689
+   ]
+  },
+  "immunizations.2": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.3": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.4": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.5": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.6": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.7": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.8": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.9": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations": {
+   "value": "Influenza",
+   "bbox": null
+  },
+  "allergies.1": {
+   "value": "None known",
+   "bbox": [
+    59,
+    773,
+    142,
+    787
+   ]
+  },
+  "allergies.2": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.3": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.4": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.5": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.6": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.7": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.8": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.9": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies": {
+   "value": "None known",
+   "bbox": null
+  },
+  "prescriptions.1": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.2": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.3": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.4": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.5": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.6": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.7": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.8": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.9": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions": {
+   "value": "",
+   "bbox": null
+  },
+  "followup_detail": {
+   "value": "",
+   "bbox": null
+  },
+  "other_info": {
+   "value": "Parent reports poor sleep for 2 weeks.",
+   "bbox": [
+    68,
+    1046,
+    327,
+    1067
+   ]
+  },
+  "provider_signature": {
+   "value": "Dr. Divya Gill",
+   "bbox": [
+    221,
+    1100,
+    316,
+    1120
+   ]
+  },
+  "provider_name": {
+   "value": "Dr. Divya Gill",
+   "bbox": [
+    858,
+    1088,
+    953,
+    1108
+   ]
+  },
+  "facility": {
+   "value": "Arogya Family Clinic",
+   "bbox": [
+    142,
+    1134,
+    289,
+    1155
+   ]
+  },
+  "telephone": {
+   "value": "+91 85387 56483",
+   "bbox": [
+    833,
+    1123,
+    966,
+    1139
+   ]
+  }
+ },
+ "checkboxes": [
+  {
+   "group": "services_medical",
+   "option": "7 day Medical Screening",
+   "checked": false,
+   "bbox": [
+    52,
+    180,
+    66,
+    195
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "30 day Comprehensive Exam",
+   "checked": true,
+   "bbox": [
+    53,
+    214,
+    67,
+    229
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Emergency Room Visit",
+   "checked": false,
+   "bbox": [
+    53,
+    248,
+    68,
+    263
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Sick Visit",
+   "checked": false,
+   "bbox": [
+    54,
+    282,
+    68,
+    297
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Well Child Visit",
+   "checked": false,
+   "bbox": [
+    55,
+    316,
+    69,
+    331
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Immunization",
+   "checked": true,
+   "bbox": [
+    55,
+    350,
+    69,
+    365
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Follow-up (Describe below)",
+   "checked": false,
+   "bbox": [
+    56,
+    384,
+    70,
+    399
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Surgery",
+   "checked": false,
+   "bbox": [
+    56,
+    418,
+    71,
+    433
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Oral Exam/Cleaning",
+   "checked": false,
+   "bbox": [
+    284,
+    176,
+    298,
+    190
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    285,
+    210,
+    299,
+    224
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Orthodontia (Braces)",
+   "checked": false,
+   "bbox": [
+    285,
+    244,
+    299,
+    258
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Surgery",
+   "checked": true,
+   "bbox": [
+    286,
+    278,
+    300,
+    292
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Psych Evaluation",
+   "checked": false,
+   "bbox": [
+    517,
+    172,
+    531,
+    186
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    518,
+    206,
+    532,
+    220
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Medication",
+   "checked": false,
+   "bbox": [
+    518,
+    240,
+    532,
+    254
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Crisis Evaluation",
+   "checked": false,
+   "bbox": [
+    519,
+    274,
+    533,
+    288
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Evaluation",
+   "checked": false,
+   "bbox": [
+    750,
+    168,
+    764,
+    182
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    751,
+    202,
+    765,
+    216
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Evaluation",
+   "checked": true,
+   "bbox": [
+    983,
+    163,
+    997,
+    178
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Follow-Up",
+   "checked": true,
+   "bbox": [
+    983,
+    197,
+    998,
+    212
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "Yes",
+   "checked": false,
+   "bbox": [
+    617,
+    937,
+    631,
+    951
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "No",
+   "checked": true,
+   "bbox": [
+    707,
+    935,
+    721,
+    950
+   ]
+  }
+ ]
+}

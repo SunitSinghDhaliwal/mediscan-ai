@@ -1,0 +1,622 @@
+{
+ "id": "emr_0036",
+ "template": "encounter_form_child",
+ "hand_font": "oblique",
+ "tick": "fill",
+ "rotation": 0.546,
+ "values": {
+  "child_name": "Mohit Sandhu",
+  "dob": "07/03/2019",
+  "date": "15/07/2025",
+  "diagnoses.1": "Iron deficiency anaemia",
+  "diagnoses.2": "",
+  "diagnoses.3": "",
+  "diagnoses.4": "",
+  "diagnoses.5": "",
+  "diagnoses.6": "",
+  "diagnoses.7": "",
+  "diagnoses.8": "",
+  "diagnoses.9": "",
+  "diagnoses": "Iron deficiency anaemia",
+  "procedures.1": "",
+  "procedures.2": "",
+  "procedures.3": "",
+  "procedures.4": "",
+  "procedures.5": "",
+  "procedures.6": "",
+  "procedures.7": "",
+  "procedures.8": "",
+  "procedures.9": "",
+  "procedures": "",
+  "immunizations.1": "",
+  "immunizations.2": "",
+  "immunizations.3": "",
+  "immunizations.4": "",
+  "immunizations.5": "",
+  "immunizations.6": "",
+  "immunizations.7": "",
+  "immunizations.8": "",
+  "immunizations.9": "",
+  "immunizations": "",
+  "allergies.1": "None known",
+  "allergies.2": "",
+  "allergies.3": "",
+  "allergies.4": "",
+  "allergies.5": "",
+  "allergies.6": "",
+  "allergies.7": "",
+  "allergies.8": "",
+  "allergies.9": "",
+  "allergies": "None known",
+  "prescriptions.1": "Amoxicillin 250mg TID x10d",
+  "prescriptions.2": "",
+  "prescriptions.3": "",
+  "prescriptions.4": "",
+  "prescriptions.5": "",
+  "prescriptions.6": "",
+  "prescriptions.7": "",
+  "prescriptions.8": "",
+  "prescriptions.9": "",
+  "prescriptions": "Amoxicillin 250mg TID x10d",
+  "followup_detail": "",
+  "other_info": "Attends government school, class 3.",
+  "provider_signature": "Dr. Arjun Dhillon",
+  "provider_name": "Dr. Arjun Dhillon",
+  "facility": "Stage Right Aid Station",
+  "telephone": "+91 95458 38631",
+  "services_medical": [
+   "Emergency Room Visit",
+   "Surgery"
+  ],
+  "services_dental": [],
+  "services_behavioral": [
+   "Psych Evaluation",
+   "Medication"
+  ],
+  "services_vision": [
+   "Evaluation",
+   "Follow-Up"
+  ],
+  "services_hearing": [
+   "Evaluation"
+  ],
+  "followup_needed": "No"
+ },
+ "fields": {
+  "child_name": {
+   "value": "Mohit Sandhu",
+   "bbox": [
+    179,
+    103,
+    296,
+    117
+   ]
+  },
+  "dob": {
+   "value": "07/03/2019",
+   "bbox": [
+    587,
+    101,
+    685,
+    115
+   ]
+  },
+  "date": {
+   "value": "15/07/2025",
+   "bbox": [
+    889,
+    98,
+    987,
+    113
+   ]
+  },
+  "diagnoses.1": {
+   "value": "Iron deficiency anaemia",
+   "bbox": [
+    57,
+    471,
+    250,
+    488
+   ]
+  },
+  "diagnoses.2": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.3": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.4": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.5": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.6": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.7": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.8": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.9": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses": {
+   "value": "Iron deficiency anaemia",
+   "bbox": null
+  },
+  "procedures.1": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.2": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.3": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.4": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.5": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.6": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.7": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.8": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.9": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.1": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.2": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.3": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.4": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.5": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.6": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.7": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.8": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.9": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.1": {
+   "value": "None known",
+   "bbox": [
+    59,
+    766,
+    159,
+    779
+   ]
+  },
+  "allergies.2": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.3": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.4": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.5": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.6": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.7": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.8": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.9": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies": {
+   "value": "None known",
+   "bbox": null
+  },
+  "prescriptions.1": {
+   "value": "Amoxicillin 250mg TID x10d",
+   "bbox": [
+    59,
+    862,
+    286,
+    880
+   ]
+  },
+  "prescriptions.2": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.3": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.4": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.5": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.6": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.7": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.8": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.9": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions": {
+   "value": "Amoxicillin 250mg TID x10d",
+   "bbox": null
+  },
+  "followup_detail": {
+   "value": "",
+   "bbox": null
+  },
+  "other_info": {
+   "value": "Attends government school, class 3.",
+   "bbox": [
+    65,
+    1040,
+    358,
+    1057
+   ]
+  },
+  "provider_signature": {
+   "value": "Dr. Arjun Dhillon",
+   "bbox": [
+    218,
+    1095,
+    358,
+    1113
+   ]
+  },
+  "provider_name": {
+   "value": "Dr. Arjun Dhillon",
+   "bbox": [
+    855,
+    1089,
+    994,
+    1107
+   ]
+  },
+  "facility": {
+   "value": "Stage Right Aid Station",
+   "bbox": [
+    139,
+    1129,
+    337,
+    1148
+   ]
+  },
+  "telephone": {
+   "value": "+91 95458 38631",
+   "bbox": [
+    830,
+    1124,
+    985,
+    1137
+   ]
+  }
+ },
+ "checkboxes": [
+  {
+   "group": "services_medical",
+   "option": "7 day Medical Screening",
+   "checked": false,
+   "bbox": [
+    58,
+    175,
+    72,
+    189
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "30 day Comprehensive Exam",
+   "checked": false,
+   "bbox": [
+    58,
+    209,
+    72,
+    223
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Emergency Room Visit",
+   "checked": true,
+   "bbox": [
+    58,
+    243,
+    73,
+    257
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Sick Visit",
+   "checked": false,
+   "bbox": [
+    59,
+    277,
+    73,
+    291
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Well Child Visit",
+   "checked": false,
+   "bbox": [
+    59,
+    311,
+    73,
+    325
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Immunization",
+   "checked": false,
+   "bbox": [
+    59,
+    345,
+    74,
+    359
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Follow-up (Describe below)",
+   "checked": false,
+   "bbox": [
+    60,
+    379,
+    74,
+    393
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Surgery",
+   "checked": true,
+   "bbox": [
+    60,
+    413,
+    74,
+    427
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Oral Exam/Cleaning",
+   "checked": false,
+   "bbox": [
+    290,
+    173,
+    304,
+    187
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    290,
+    207,
+    304,
+    221
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Orthodontia (Braces)",
+   "checked": false,
+   "bbox": [
+    290,
+    241,
+    305,
+    255
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Surgery",
+   "checked": false,
+   "bbox": [
+    291,
+    275,
+    305,
+    289
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Psych Evaluation",
+   "checked": true,
+   "bbox": [
+    523,
+    171,
+    537,
+    185
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    523,
+    205,
+    537,
+    219
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Medication",
+   "checked": true,
+   "bbox": [
+    523,
+    239,
+    538,
+    253
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Crisis Evaluation",
+   "checked": false,
+   "bbox": [
+    524,
+    273,
+    538,
+    287
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Evaluation",
+   "checked": true,
+   "bbox": [
+    756,
+    169,
+    770,
+    183
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Follow-Up",
+   "checked": true,
+   "bbox": [
+    756,
+    203,
+    770,
+    217
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Evaluation",
+   "checked": true,
+   "bbox": [
+    989,
+    166,
+    1003,
+    181
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    989,
+    200,
+    1003,
+    215
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "Yes",
+   "checked": false,
+   "bbox": [
+    616,
+    937,
+    630,
+    951
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "No",
+   "checked": true,
+   "bbox": [
+    706,
+    936,
+    720,
+    950
+   ]
+  }
+ ]
+}

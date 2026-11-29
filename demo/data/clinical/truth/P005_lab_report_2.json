@@ -1,0 +1,93 @@
+{
+  "doc_type": "lab_report",
+  "date": "2026-02-08",
+  "patient_name": "Lakshmi Reddy",
+  "age": 72,
+  "sex": "Female",
+  "lab": "Precision Path Labs",
+  "lab_id": "LB260271391",
+  "referred_by": "Dr. Sameer Bhalla",
+  "results": [
+    {
+      "panel": "COMPLETE BLOOD COUNT",
+      "test": "Haemoglobin",
+      "value": "14.4",
+      "unit": "g/dL",
+      "ref_range": "12 - 16.5",
+      "flag": "N"
+    },
+    {
+      "panel": "COMPLETE BLOOD COUNT",
+      "test": "Total Leucocyte Count",
+      "value": "8522",
+      "unit": "cells/cumm",
+      "ref_range": "4000 - 11000",
+      "flag": "N"
+    },
+    {
+      "panel": "COMPLETE BLOOD COUNT",
+      "test": "Platelet Count",
+      "value": "2.72",
+      "unit": "lakhs/cumm",
+      "ref_range": "1.5 - 4.5",
+      "flag": "N"
+    },
+    {
+      "panel": "LIPID PROFILE",
+      "test": "Total Cholesterol",
+      "value": "219",
+      "unit": "mg/dL",
+      "ref_range": "< 200",
+      "flag": "H"
+    },
+    {
+      "panel": "LIPID PROFILE",
+      "test": "Triglycerides",
+      "value": "186",
+      "unit": "mg/dL",
+      "ref_range": "< 150",
+      "flag": "H"
+    },
+    {
+      "panel": "LIPID PROFILE",
+      "test": "HDL Cholesterol",
+      "value": "54",
+      "unit": "mg/dL",
+      "ref_range": "> 40",
+      "flag": "N"
+    },
+    {
+      "panel": "LIPID PROFILE",
+      "test": "LDL Cholesterol",
+      "value": "132",
+      "unit": "mg/dL",
+      "ref_range": "< 100",
+      "flag": "H"
+    },
+    {
+      "panel": "LIVER FUNCTION TEST",
+      "test": "SGOT (AST)",
+      "value": "26",
+      "unit": "U/L",
+      "ref_range": "5 - 40",
+      "flag": "N"
+    },
+    {
+      "panel": "LIVER FUNCTION TEST",
+      "test": "SGPT (ALT)",
+      "value": "34",
+      "unit": "U/L",
+      "ref_range": "7 - 56",
+      "flag": "N"
+    },
+    {
+      "panel": "LIVER FUNCTION TEST",
+      "test": "Total Bilirubin",
+      "value": "1.0",
+      "unit": "mg/dL",
+      "ref_range": "0.3 - 1.2",
+      "flag": "N"
+    }
+  ],
+  "patient_ref": "P005"
+}

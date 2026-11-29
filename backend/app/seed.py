@@ -73,8 +73,8 @@ def approve(db, doc: Document, reviewer: User) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--data", type=Path, default=Path(__file__).resolve().parents[2] / "data" / "synthetic")
-    ap.add_argument("--patients", type=int, default=10)
+    ap.add_argument("--data", type=Path, default=Path(__file__).resolve().parents[2] / "demo" / "data")
+    ap.add_argument("--patients", type=int, default=6)
     ap.add_argument("--claims", type=int, default=12)
     ap.add_argument("--forms", type=int, default=6)
     ap.add_argument("--reset", action="store_true", help="drop all tables first")

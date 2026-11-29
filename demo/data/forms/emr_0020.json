@@ -1,0 +1,637 @@
+{
+ "id": "emr_0020",
+ "template": "encounter_form_child",
+ "hand_font": "patrick",
+ "tick": "tick",
+ "rotation": 0.018,
+ "values": {
+  "child_name": "Suresh Verma",
+  "dob": "20/11/2022",
+  "date": "10/07/2024",
+  "diagnoses.1": "Eczema",
+  "diagnoses.2": "",
+  "diagnoses.3": "",
+  "diagnoses.4": "",
+  "diagnoses.5": "",
+  "diagnoses.6": "",
+  "diagnoses.7": "",
+  "diagnoses.8": "",
+  "diagnoses.9": "",
+  "diagnoses": "Eczema",
+  "procedures.1": "Nebulisation given",
+  "procedures.2": "Dental X-ray",
+  "procedures.3": "",
+  "procedures.4": "",
+  "procedures.5": "",
+  "procedures.6": "",
+  "procedures.7": "",
+  "procedures.8": "",
+  "procedures.9": "",
+  "procedures": "Nebulisation given; Dental X-ray",
+  "immunizations.1": "Influenza",
+  "immunizations.2": "",
+  "immunizations.3": "",
+  "immunizations.4": "",
+  "immunizations.5": "",
+  "immunizations.6": "",
+  "immunizations.7": "",
+  "immunizations.8": "",
+  "immunizations.9": "",
+  "immunizations": "Influenza",
+  "allergies.1": "Egg",
+  "allergies.2": "",
+  "allergies.3": "",
+  "allergies.4": "",
+  "allergies.5": "",
+  "allergies.6": "",
+  "allergies.7": "",
+  "allergies.8": "",
+  "allergies.9": "",
+  "allergies": "Egg",
+  "prescriptions.1": "",
+  "prescriptions.2": "",
+  "prescriptions.3": "",
+  "prescriptions.4": "",
+  "prescriptions.5": "",
+  "prescriptions.6": "",
+  "prescriptions.7": "",
+  "prescriptions.8": "",
+  "prescriptions.9": "",
+  "prescriptions": "",
+  "followup_detail": "Dental review in 2 weeks",
+  "other_info": "Attends government school, class 3.",
+  "provider_signature": "Asha Chopra",
+  "provider_name": "Asha Chopra",
+  "facility": "Arogya Family Clinic",
+  "telephone": "+91 94212 99017",
+  "services_medical": [
+   "Well Child Visit"
+  ],
+  "services_dental": [
+   "Orthodontia (Braces)"
+  ],
+  "services_behavioral": [
+   "Follow-Up"
+  ],
+  "services_vision": [
+   "Evaluation",
+   "Follow-Up"
+  ],
+  "services_hearing": [
+   "Follow-Up"
+  ],
+  "followup_needed": "Yes"
+ },
+ "fields": {
+  "child_name": {
+   "value": "Suresh Verma",
+   "bbox": [
+    186,
+    103,
+    283,
+    117
+   ]
+  },
+  "dob": {
+   "value": "20/11/2022",
+   "bbox": [
+    593,
+    103,
+    676,
+    118
+   ]
+  },
+  "date": {
+   "value": "10/07/2024",
+   "bbox": [
+    896,
+    103,
+    979,
+    118
+   ]
+  },
+  "diagnoses.1": {
+   "value": "Eczema",
+   "bbox": [
+    60,
+    470,
+    109,
+    483
+   ]
+  },
+  "diagnoses.2": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.3": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.4": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.5": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.6": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.7": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.8": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.9": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses": {
+   "value": "Eczema",
+   "bbox": null
+  },
+  "procedures.1": {
+   "value": "Nebulisation given",
+   "bbox": [
+    60,
+    567,
+    178,
+    587
+   ]
+  },
+  "procedures.2": {
+   "value": "Dental X-ray",
+   "bbox": [
+    448,
+    567,
+    534,
+    587
+   ]
+  },
+  "procedures.3": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.4": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.5": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.6": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.7": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.8": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.9": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures": {
+   "value": "Nebulisation given; Dental X-ray",
+   "bbox": null
+  },
+  "immunizations.1": {
+   "value": "Influenza",
+   "bbox": [
+    60,
+    665,
+    119,
+    679
+   ]
+  },
+  "immunizations.2": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.3": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.4": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.5": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.6": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.7": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.8": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.9": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations": {
+   "value": "Influenza",
+   "bbox": null
+  },
+  "allergies.1": {
+   "value": "Egg",
+   "bbox": [
+    60,
+    764,
+    84,
+    783
+   ]
+  },
+  "allergies.2": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.3": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.4": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.5": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.6": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.7": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.8": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.9": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies": {
+   "value": "Egg",
+   "bbox": null
+  },
+  "prescriptions.1": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.2": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.3": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.4": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.5": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.6": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.7": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.8": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.9": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions": {
+   "value": "",
+   "bbox": null
+  },
+  "followup_detail": {
+   "value": "Dental review in 2 weeks",
+   "bbox": [
+    64,
+    965,
+    221,
+    980
+   ]
+  },
+  "other_info": {
+   "value": "Attends government school, class 3.",
+   "bbox": [
+    64,
+    1039,
+    298,
+    1059
+   ]
+  },
+  "provider_signature": {
+   "value": "Asha Chopra",
+   "bbox": [
+    216,
+    1095,
+    302,
+    1115
+   ]
+  },
+  "provider_name": {
+   "value": "Asha Chopra",
+   "bbox": [
+    853,
+    1095,
+    939,
+    1115
+   ]
+  },
+  "facility": {
+   "value": "Arogya Family Clinic",
+   "bbox": [
+    136,
+    1129,
+    278,
+    1149
+   ]
+  },
+  "telephone": {
+   "value": "+91 94212 99017",
+   "bbox": [
+    827,
+    1130,
+    936,
+    1143
+   ]
+  }
+ },
+ "checkboxes": [
+  {
+   "group": "services_medical",
+   "option": "7 day Medical Screening",
+   "checked": false,
+   "bbox": [
+    64,
+    170,
+    78,
+    184
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "30 day Comprehensive Exam",
+   "checked": false,
+   "bbox": [
+    64,
+    204,
+    78,
+    218
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Emergency Room Visit",
+   "checked": false,
+   "bbox": [
+    64,
+    238,
+    78,
+    252
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Sick Visit",
+   "checked": false,
+   "bbox": [
+    64,
+    272,
+    78,
+    286
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Well Child Visit",
+   "checked": true,
+   "bbox": [
+    64,
+    306,
+    78,
+    320
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Immunization",
+   "checked": false,
+   "bbox": [
+    64,
+    340,
+    78,
+    354
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Follow-up (Describe below)",
+   "checked": false,
+   "bbox": [
+    64,
+    374,
+    78,
+    388
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Surgery",
+   "checked": false,
+   "bbox": [
+    64,
+    408,
+    78,
+    422
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Oral Exam/Cleaning",
+   "checked": false,
+   "bbox": [
+    296,
+    170,
+    310,
+    184
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    296,
+    204,
+    310,
+    218
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Orthodontia (Braces)",
+   "checked": true,
+   "bbox": [
+    296,
+    238,
+    310,
+    252
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Surgery",
+   "checked": false,
+   "bbox": [
+    296,
+    272,
+    310,
+    286
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Psych Evaluation",
+   "checked": false,
+   "bbox": [
+    529,
+    170,
+    543,
+    184
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Follow-Up",
+   "checked": true,
+   "bbox": [
+    529,
+    204,
+    543,
+    218
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Medication",
+   "checked": false,
+   "bbox": [
+    529,
+    238,
+    543,
+    252
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Crisis Evaluation",
+   "checked": false,
+   "bbox": [
+    529,
+    272,
+    543,
+    286
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Evaluation",
+   "checked": true,
+   "bbox": [
+    762,
+    170,
+    776,
+    184
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Follow-Up",
+   "checked": true,
+   "bbox": [
+    762,
+    204,
+    776,
+    218
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Evaluation",
+   "checked": false,
+   "bbox": [
+    995,
+    170,
+    1009,
+    184
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Follow-Up",
+   "checked": true,
+   "bbox": [
+    995,
+    204,
+    1009,
+    218
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "Yes",
+   "checked": true,
+   "bbox": [
+    615,
+    937,
+    629,
+    951
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "No",
+   "checked": false,
+   "bbox": [
+    705,
+    937,
+    719,
+    951
+   ]
+  }
+ ]
+}

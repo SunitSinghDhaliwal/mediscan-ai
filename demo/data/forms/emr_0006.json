@@ -1,0 +1,637 @@
+{
+ "id": "emr_0006",
+ "template": "encounter_form_child",
+ "hand_font": "kalam",
+ "tick": "x",
+ "rotation": -0.246,
+ "values": {
+  "child_name": "Rahul Khan",
+  "dob": "08/08/2012",
+  "date": "27/12/2025",
+  "diagnoses.1": "Dental caries",
+  "diagnoses.2": "Iron deficiency anaemia",
+  "diagnoses.3": "",
+  "diagnoses.4": "",
+  "diagnoses.5": "",
+  "diagnoses.6": "",
+  "diagnoses.7": "",
+  "diagnoses.8": "",
+  "diagnoses.9": "",
+  "diagnoses": "Dental caries; Iron deficiency anaemia",
+  "procedures.1": "Dental X-ray",
+  "procedures.2": "",
+  "procedures.3": "",
+  "procedures.4": "",
+  "procedures.5": "",
+  "procedures.6": "",
+  "procedures.7": "",
+  "procedures.8": "",
+  "procedures.9": "",
+  "procedures": "Dental X-ray",
+  "immunizations.1": "MMR booster",
+  "immunizations.2": "",
+  "immunizations.3": "",
+  "immunizations.4": "",
+  "immunizations.5": "",
+  "immunizations.6": "",
+  "immunizations.7": "",
+  "immunizations.8": "",
+  "immunizations.9": "",
+  "immunizations": "MMR booster",
+  "allergies.1": "Dust mites",
+  "allergies.2": "",
+  "allergies.3": "",
+  "allergies.4": "",
+  "allergies.5": "",
+  "allergies.6": "",
+  "allergies.7": "",
+  "allergies.8": "",
+  "allergies.9": "",
+  "allergies": "Dust mites",
+  "prescriptions.1": "Iron syrup 5ml OD x30d",
+  "prescriptions.2": "Amoxicillin 250mg TID x10d",
+  "prescriptions.3": "",
+  "prescriptions.4": "",
+  "prescriptions.5": "",
+  "prescriptions.6": "",
+  "prescriptions.7": "",
+  "prescriptions.8": "",
+  "prescriptions.9": "",
+  "prescriptions": "Iron syrup 5ml OD x30d; Amoxicillin 250mg TID x10d",
+  "followup_detail": "",
+  "other_info": "Attends government school, class 3.",
+  "provider_signature": "Dr. Arjun Malhotra",
+  "provider_name": "Dr. Arjun Malhotra",
+  "facility": "Civil Hospital Patiala",
+  "telephone": "+91 97478 77938",
+  "services_medical": [
+   "Surgery"
+  ],
+  "services_dental": [],
+  "services_behavioral": [],
+  "services_vision": [
+   "Follow-Up"
+  ],
+  "services_hearing": [
+   "Follow-Up"
+  ],
+  "followup_needed": "No"
+ },
+ "fields": {
+  "child_name": {
+   "value": "Rahul Khan",
+   "bbox": [
+    189,
+    100,
+    271,
+    114
+   ]
+  },
+  "dob": {
+   "value": "08/08/2012",
+   "bbox": [
+    597,
+    102,
+    680,
+    117
+   ]
+  },
+  "date": {
+   "value": "27/12/2025",
+   "bbox": [
+    899,
+    103,
+    983,
+    118
+   ]
+  },
+  "diagnoses.1": {
+   "value": "Dental caries",
+   "bbox": [
+    61,
+    468,
+    150,
+    480
+   ]
+  },
+  "diagnoses.2": {
+   "value": "Iron deficiency anaemia",
+   "bbox": [
+    449,
+    469,
+    609,
+    486
+   ]
+  },
+  "diagnoses.3": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.4": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.5": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.6": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.7": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.8": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.9": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses": {
+   "value": "Dental caries; Iron deficiency anaemia",
+   "bbox": null
+  },
+  "procedures.1": {
+   "value": "Dental X-ray",
+   "bbox": [
+    61,
+    566,
+    149,
+    582
+   ]
+  },
+  "procedures.2": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.3": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.4": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.5": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.6": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.7": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.8": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.9": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures": {
+   "value": "Dental X-ray",
+   "bbox": null
+  },
+  "immunizations.1": {
+   "value": "MMR booster",
+   "bbox": [
+    61,
+    664,
+    152,
+    676
+   ]
+  },
+  "immunizations.2": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.3": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.4": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.5": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.6": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.7": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.8": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.9": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations": {
+   "value": "MMR booster",
+   "bbox": null
+  },
+  "allergies.1": {
+   "value": "Dust mites",
+   "bbox": [
+    60,
+    763,
+    134,
+    774
+   ]
+  },
+  "allergies.2": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.3": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.4": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.5": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.6": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.7": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.8": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.9": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies": {
+   "value": "Dust mites",
+   "bbox": null
+  },
+  "prescriptions.1": {
+   "value": "Iron syrup 5ml OD x30d",
+   "bbox": [
+    60,
+    860,
+    225,
+    876
+   ]
+  },
+  "prescriptions.2": {
+   "value": "Amoxicillin 250mg TID x10d",
+   "bbox": [
+    448,
+    861,
+    638,
+    878
+   ]
+  },
+  "prescriptions.3": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.4": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.5": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.6": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.7": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.8": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.9": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions": {
+   "value": "Iron syrup 5ml OD x30d; Amoxicillin 250mg TID x10d",
+   "bbox": null
+  },
+  "followup_detail": {
+   "value": "",
+   "bbox": null
+  },
+  "other_info": {
+   "value": "Attends government school, class 3.",
+   "bbox": [
+    63,
+    1038,
+    308,
+    1055
+   ]
+  },
+  "provider_signature": {
+   "value": "Dr. Arjun Malhotra",
+   "bbox": [
+    215,
+    1092,
+    349,
+    1111
+   ]
+  },
+  "provider_name": {
+   "value": "Dr. Arjun Malhotra",
+   "bbox": [
+    851,
+    1095,
+    985,
+    1113
+   ]
+  },
+  "facility": {
+   "value": "Civil Hospital Patiala",
+   "bbox": [
+    135,
+    1126,
+    283,
+    1144
+   ]
+  },
+  "telephone": {
+   "value": "+91 97478 77938",
+   "bbox": [
+    826,
+    1130,
+    952,
+    1144
+   ]
+  }
+ },
+ "checkboxes": [
+  {
+   "group": "services_medical",
+   "option": "7 day Medical Screening",
+   "checked": false,
+   "bbox": [
+    67,
+    168,
+    81,
+    182
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "30 day Comprehensive Exam",
+   "checked": false,
+   "bbox": [
+    67,
+    202,
+    81,
+    216
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Emergency Room Visit",
+   "checked": false,
+   "bbox": [
+    66,
+    236,
+    81,
+    250
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Sick Visit",
+   "checked": false,
+   "bbox": [
+    66,
+    270,
+    80,
+    284
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Well Child Visit",
+   "checked": false,
+   "bbox": [
+    66,
+    304,
+    80,
+    318
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Immunization",
+   "checked": false,
+   "bbox": [
+    66,
+    338,
+    80,
+    352
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Follow-up (Describe below)",
+   "checked": false,
+   "bbox": [
+    66,
+    372,
+    80,
+    386
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Surgery",
+   "checked": true,
+   "bbox": [
+    66,
+    406,
+    80,
+    420
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Oral Exam/Cleaning",
+   "checked": false,
+   "bbox": [
+    299,
+    169,
+    313,
+    183
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    299,
+    203,
+    313,
+    217
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Orthodontia (Braces)",
+   "checked": false,
+   "bbox": [
+    298,
+    237,
+    313,
+    251
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Surgery",
+   "checked": false,
+   "bbox": [
+    298,
+    271,
+    312,
+    285
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Psych Evaluation",
+   "checked": false,
+   "bbox": [
+    532,
+    170,
+    546,
+    184
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    532,
+    204,
+    546,
+    218
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Medication",
+   "checked": false,
+   "bbox": [
+    531,
+    238,
+    546,
+    252
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Crisis Evaluation",
+   "checked": false,
+   "bbox": [
+    531,
+    272,
+    545,
+    286
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Evaluation",
+   "checked": false,
+   "bbox": [
+    765,
+    171,
+    779,
+    185
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Follow-Up",
+   "checked": true,
+   "bbox": [
+    765,
+    205,
+    779,
+    219
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Evaluation",
+   "checked": false,
+   "bbox": [
+    998,
+    172,
+    1012,
+    186
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Follow-Up",
+   "checked": true,
+   "bbox": [
+    998,
+    206,
+    1012,
+    220
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "Yes",
+   "checked": false,
+   "bbox": [
+    614,
+    937,
+    629,
+    951
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "No",
+   "checked": true,
+   "bbox": [
+    704,
+    937,
+    719,
+    951
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1118 @@
+{
+ "id": "emr_0021",
+ "template": "patient_encounter_form",
+ "hand_font": "kalam",
+ "tick": "x",
+ "rotation": 0.347,
+ "values": {
+  "event": "Diwali Carnival",
+  "date_time": "16-02-2024 22:03",
+  "last": "Dhillon",
+  "first": "Karan",
+  "phone": "+91 94078 98214",
+  "age": "6",
+  "dob": "19/03/2017",
+  "phn": "",
+  "physician": "",
+  "category": "A",
+  "participant_id": "4627",
+  "complaint": "Minor burn",
+  "history": "Bee sting on left forearm with local swelling.",
+  "past_history": "Hypertension",
+  "medications": "Salbutamol inhaler",
+  "allergies": "Penicillin",
+  "avpu": "V",
+  "vitals.time.1": "09:23",
+  "vitals.time.2": "09:47",
+  "vitals.time.3": "",
+  "vitals.temp.1": "36.8",
+  "vitals.temp.2": "",
+  "vitals.temp.3": "",
+  "vitals.pulse.1": "72",
+  "vitals.pulse.2": "",
+  "vitals.pulse.3": "",
+  "vitals.bp.1": "106/63",
+  "vitals.bp.2": "102/62",
+  "vitals.bp.3": "",
+  "vitals.rr.1": "19",
+  "vitals.rr.2": "14",
+  "vitals.rr.3": "",
+  "vitals.sao2.1": "92",
+  "vitals.sao2.2": "91",
+  "vitals.sao2.3": "",
+  "vitals.glucose.1": "97",
+  "vitals.glucose.2": "240",
+  "vitals.glucose.3": "",
+  "vitals.gcs.1": "13",
+  "vitals.gcs.2": "13",
+  "vitals.gcs.3": "",
+  "physical_findings": "Superficial burn 3 cm on right forearm.",
+  "impression_other": "",
+  "iv.1.time": "16:19",
+  "iv.1.medication": "Ondansetron 4 mg",
+  "iv.1.provider": "Deepak Saini",
+  "iv.2.time": "",
+  "iv.2.medication": "",
+  "iv.2.provider": "",
+  "discharge_instructions": "Continue meds as directed",
+  "additional_notes": "",
+  "provider_level": "PCP",
+  "location": "Main Medical Tent",
+  "discharge_time": "23:24",
+  "attendant": "Deepak Saini",
+  "signature": "D. Saini",
+  "mgm_pt_id": "38722",
+  "ra_id": "4122",
+  "gender": "Male",
+  "triage": "Red",
+  "impression": [
+   "Dizziness",
+   "Fracture"
+  ],
+  "treatment": [
+   "Ibuprofen",
+   "Vaseline"
+  ],
+  "discharge_acuity": "Green",
+  "follow_up": [
+   "Event Medical Team"
+  ],
+  "disposition": "Left Event (taxi)",
+  "prevented_visit": "Yes"
+ },
+ "fields": {
+  "event": {
+   "value": "Diwali Carnival",
+   "bbox": [
+    552,
+    94,
+    658,
+    109
+   ]
+  },
+  "date_time": {
+   "value": "16-02-2024 22:03",
+   "bbox": [
+    262,
+    141,
+    389,
+    154
+   ]
+  },
+  "last": {
+   "value": "Dhillon",
+   "bbox": [
+    165,
+    171,
+    214,
+    185
+   ]
+  },
+  "first": {
+   "value": "Karan",
+   "bbox": [
+    166,
+    200,
+    207,
+    213
+   ]
+  },
+  "phone": {
+   "value": "+91 94078 98214",
+   "bbox": [
+    148,
+    227,
+    273,
+    242
+   ]
+  },
+  "age": {
+   "value": "6",
+   "bbox": [
+    111,
+    256,
+    120,
+    269
+   ]
+  },
+  "dob": {
+   "value": "19/03/2017",
+   "bbox": [
+    124,
+    285,
+    201,
+    300
+   ]
+  },
+  "phn": {
+   "value": "",
+   "bbox": null
+  },
+  "physician": {
+   "value": "",
+   "bbox": null
+  },
+  "category": {
+   "value": "A",
+   "bbox": [
+    260,
+    355,
+    270,
+    368
+   ]
+  },
+  "participant_id": {
+   "value": "4627",
+   "bbox": [
+    225,
+    399,
+    263,
+    413
+   ]
+  },
+  "complaint": {
+   "value": "Minor burn",
+   "bbox": [
+    316,
+    507,
+    394,
+    522
+   ]
+  },
+  "history": {
+   "value": "Bee sting on left forearm with local swelling.",
+   "bbox": [
+    68,
+    572,
+    377,
+    589
+   ]
+  },
+  "past_history": {
+   "value": "Hypertension",
+   "bbox": [
+    187,
+    685,
+    279,
+    703
+   ]
+  },
+  "medications": {
+   "value": "Salbutamol inhaler",
+   "bbox": [
+    187,
+    714,
+    321,
+    729
+   ]
+  },
+  "allergies": {
+   "value": "Penicillin",
+   "bbox": [
+    160,
+    745,
+    223,
+    759
+   ]
+  },
+  "avpu": {
+   "value": "V",
+   "bbox": [
+    150,
+    831,
+    161,
+    844
+   ]
+  },
+  "vitals.time.1": {
+   "value": "09:23",
+   "bbox": [
+    372,
+    848,
+    410,
+    860
+   ]
+  },
+  "vitals.time.2": {
+   "value": "09:47",
+   "bbox": [
+    484,
+    848,
+    521,
+    860
+   ]
+  },
+  "vitals.time.3": {
+   "value": "",
+   "bbox": null
+  },
+  "vitals.temp.1": {
+   "value": "36.8",
+   "bbox": [
+    372,
+    872,
+    404,
+    884
+   ]
+  },
+  "vitals.temp.2": {
+   "value": "",
+   "bbox": null
+  },
+  "vitals.temp.3": {
+   "value": "",
+   "bbox": null
+  },
+  "vitals.pulse.1": {
+   "value": "72",
+   "bbox": [
+    372,
+    897,
+    389,
+    908
+   ]
+  },
+  "vitals.pulse.2": {
+   "value": "",
+   "bbox": null
+  },
+  "vitals.pulse.3": {
+   "value": "",
+   "bbox": null
+  },
+  "vitals.bp.1": {
+   "value": "106/63",
+   "bbox": [
+    373,
+    918,
+    419,
+    933
+   ]
+  },
+  "vitals.bp.2": {
+   "value": "102/62",
+   "bbox": [
+    485,
+    918,
+    531,
+    932
+   ]
+  },
+  "vitals.bp.3": {
+   "value": "",
+   "bbox": null
+  },
+  "vitals.rr.1": {
+   "value": "19",
+   "bbox": [
+    373,
+    945,
+    386,
+    956
+   ]
+  },
+  "vitals.rr.2": {
+   "value": "14",
+   "bbox": [
+    485,
+    944,
+    499,
+    956
+   ]
+  },
+  "vitals.rr.3": {
+   "value": "",
+   "bbox": null
+  },
+  "vitals.sao2.1": {
+   "value": "92",
+   "bbox": [
+    373,
+    969,
+    390,
+    980
+   ]
+  },
+  "vitals.sao2.2": {
+   "value": "91",
+   "bbox": [
+    485,
+    968,
+    498,
+    979
+   ]
+  },
+  "vitals.sao2.3": {
+   "value": "",
+   "bbox": null
+  },
+  "vitals.glucose.1": {
+   "value": "97",
+   "bbox": [
+    373,
+    993,
+    389,
+    1004
+   ]
+  },
+  "vitals.glucose.2": {
+   "value": "240",
+   "bbox": [
+    485,
+    992,
+    511,
+    1004
+   ]
+  },
+  "vitals.glucose.3": {
+   "value": "",
+   "bbox": null
+  },
+  "vitals.gcs.1": {
+   "value": "13",
+   "bbox": [
+    373,
+    1017,
+    387,
+    1028
+   ]
+  },
+  "vitals.gcs.2": {
+   "value": "13",
+   "bbox": [
+    485,
+    1016,
+    499,
+    1027
+   ]
+  },
+  "vitals.gcs.3": {
+   "value": "",
+   "bbox": null
+  },
+  "physical_findings": {
+   "value": "Superficial burn 3 cm on right forearm.",
+   "bbox": [
+    64,
+    1074,
+    331,
+    1091
+   ]
+  },
+  "impression_other": {
+   "value": "",
+   "bbox": null
+  },
+  "iv.1.time": {
+   "value": "16:19",
+   "bbox": [
+    667,
+    375,
+    698,
+    386
+   ]
+  },
+  "iv.1.medication": {
+   "value": "Ondansetron 4 mg",
+   "bbox": [
+    757,
+    373,
+    883,
+    389
+   ]
+  },
+  "iv.1.provider": {
+   "value": "Deepak Saini",
+   "bbox": [
+    957,
+    372,
+    1044,
+    388
+   ]
+  },
+  "iv.2.time": {
+   "value": "",
+   "bbox": null
+  },
+  "iv.2.medication": {
+   "value": "",
+   "bbox": null
+  },
+  "iv.2.provider": {
+   "value": "",
+   "bbox": null
+  },
+  "discharge_instructions": {
+   "value": "Continue meds as directed",
+   "bbox": [
+    917,
+    910,
+    1098,
+    923
+   ]
+  },
+  "additional_notes": {
+   "value": "",
+   "bbox": null
+  },
+  "provider_level": {
+   "value": "PCP",
+   "bbox": [
+    1053,
+    1101,
+    1081,
+    1112
+   ]
+  },
+  "location": {
+   "value": "Main Medical Tent",
+   "bbox": [
+    958,
+    1130,
+    1085,
+    1143
+   ]
+  },
+  "discharge_time": {
+   "value": "23:24",
+   "bbox": [
+    824,
+    1163,
+    865,
+    1175
+   ]
+  },
+  "attendant": {
+   "value": "Deepak Saini",
+   "bbox": [
+    981,
+    1194,
+    1069,
+    1211
+   ]
+  },
+  "signature": {
+   "value": "D. Saini",
+   "bbox": [
+    879,
+    1230,
+    939,
+    1244
+   ]
+  },
+  "mgm_pt_id": {
+   "value": "38722",
+   "bbox": [
+    516,
+    1465,
+    561,
+    1477
+   ]
+  },
+  "ra_id": {
+   "value": "4122",
+   "bbox": [
+    516,
+    1548,
+    548,
+    1560
+   ]
+  }
+ },
+ "checkboxes": [
+  {
+   "group": "gender",
+   "option": "Female",
+   "checked": false,
+   "bbox": [
+    265,
+    253,
+    280,
+    268
+   ]
+  },
+  {
+   "group": "gender",
+   "option": "Male",
+   "checked": true,
+   "bbox": [
+    349,
+    253,
+    364,
+    268
+   ]
+  },
+  {
+   "group": "gender",
+   "option": "Transgender",
+   "checked": false,
+   "bbox": [
+    416,
+    252,
+    431,
+    267
+   ]
+  },
+  {
+   "group": "triage",
+   "option": "Black",
+   "checked": false,
+   "bbox": [
+    64,
+    466,
+    79,
+    481
+   ]
+  },
+  {
+   "group": "triage",
+   "option": "Red",
+   "checked": true,
+   "bbox": [
+    146,
+    466,
+    161,
+    481
+   ]
+  },
+  {
+   "group": "triage",
+   "option": "Yellow",
+   "checked": false,
+   "bbox": [
+    218,
+    465,
+    233,
+    481
+   ]
+  },
+  {
+   "group": "triage",
+   "option": "Green",
+   "checked": false,
+   "bbox": [
+    305,
+    465,
+    320,
+    480
+   ]
+  },
+  {
+   "group": "triage",
+   "option": "White",
+   "checked": false,
+   "bbox": [
+    391,
+    464,
+    406,
+    479
+   ]
+  },
+  {
+   "group": "impression",
+   "option": "Abrasion",
+   "checked": false,
+   "bbox": [
+    664,
+    170,
+    678,
+    184
+   ]
+  },
+  {
+   "group": "impression",
+   "option": "Concussion",
+   "checked": false,
+   "bbox": [
+    664,
+    194,
+    678,
+    208
+   ]
+  },
+  {
+   "group": "impression",
+   "option": "Dislocation",
+   "checked": false,
+   "bbox": [
+    664,
+    218,
+    678,
+    232
+   ]
+  },
+  {
+   "group": "impression",
+   "option": "Hyperthermia",
+   "checked": false,
+   "bbox": [
+    664,
+    242,
+    679,
+    256
+   ]
+  },
+  {
+   "group": "impression",
+   "option": "Blister",
+   "checked": false,
+   "bbox": [
+    849,
+    169,
+    863,
+    183
+   ]
+  },
+  {
+   "group": "impression",
+   "option": "Contusion",
+   "checked": false,
+   "bbox": [
+    849,
+    193,
+    863,
+    207
+   ]
+  },
+  {
+   "group": "impression",
+   "option": "Dizziness",
+   "checked": true,
+   "bbox": [
+    849,
+    217,
+    863,
+    231
+   ]
+  },
+  {
+   "group": "impression",
+   "option": "Hypothermia",
+   "checked": false,
+   "bbox": [
+    849,
+    241,
+    864,
+    255
+   ]
+  },
+  {
+   "group": "impression",
+   "option": "Chest Pain",
+   "checked": false,
+   "bbox": [
+    1034,
+    167,
+    1048,
+    182
+   ]
+  },
+  {
+   "group": "impression",
+   "option": "Dental",
+   "checked": false,
+   "bbox": [
+    1034,
+    191,
+    1048,
+    206
+   ]
+  },
+  {
+   "group": "impression",
+   "option": "Fracture",
+   "checked": true,
+   "bbox": [
+    1034,
+    215,
+    1048,
+    230
+   ]
+  },
+  {
+   "group": "impression",
+   "option": "Intoxication",
+   "checked": false,
+   "bbox": [
+    1034,
+    239,
+    1049,
+    254
+   ]
+  },
+  {
+   "group": "impression",
+   "option": "Other",
+   "checked": false,
+   "bbox": [
+    665,
+    266,
+    679,
+    280
+   ]
+  },
+  {
+   "group": "treatment",
+   "option": "Antacid",
+   "checked": false,
+   "bbox": [
+    662,
+    467,
+    675,
+    480
+   ]
+  },
+  {
+   "group": "treatment",
+   "option": "Counselling",
+   "checked": false,
+   "bbox": [
+    662,
+    489,
+    675,
+    502
+   ]
+  },
+  {
+   "group": "treatment",
+   "option": "Ibuprofen",
+   "checked": true,
+   "bbox": [
+    662,
+    511,
+    675,
+    524
+   ]
+  },
+  {
+   "group": "treatment",
+   "option": "Immobilization",
+   "checked": false,
+   "bbox": [
+    662,
+    533,
+    675,
+    546
+   ]
+  },
+  {
+   "group": "treatment",
+   "option": "R.I.C.E",
+   "checked": false,
+   "bbox": [
+    662,
+    555,
+    675,
+    568
+   ]
+  },
+  {
+   "group": "treatment",
+   "option": "Sling",
+   "checked": false,
+   "bbox": [
+    662,
+    577,
+    676,
+    590
+   ]
+  },
+  {
+   "group": "treatment",
+   "option": "Other",
+   "checked": false,
+   "bbox": [
+    663,
+    599,
+    676,
+    612
+   ]
+  },
+  {
+   "group": "treatment",
+   "option": "Splint/Taping/Tensor",
+   "checked": false,
+   "bbox": [
+    942,
+    467,
+    955,
+    480
+   ]
+  },
+  {
+   "group": "treatment",
+   "option": "Stretching",
+   "checked": false,
+   "bbox": [
+    942,
+    489,
+    955,
+    502
+   ]
+  },
+  {
+   "group": "treatment",
+   "option": "Tylenol",
+   "checked": false,
+   "bbox": [
+    942,
+    511,
+    955,
+    524
+   ]
+  },
+  {
+   "group": "treatment",
+   "option": "Vaseline",
+   "checked": true,
+   "bbox": [
+    942,
+    533,
+    955,
+    546
+   ]
+  },
+  {
+   "group": "treatment",
+   "option": "Wound Management",
+   "checked": false,
+   "bbox": [
+    942,
+    555,
+    955,
+    568
+   ]
+  },
+  {
+   "group": "treatment",
+   "option": "Other",
+   "checked": false,
+   "bbox": [
+    943,
+    577,
+    956,
+    590
+   ]
+  },
+  {
+   "group": "treatment",
+   "option": "Other",
+   "checked": false,
+   "bbox": [
+    943,
+    599,
+    956,
+    612
+   ]
+  },
+  {
+   "group": "discharge_acuity",
+   "option": "Black",
+   "checked": false,
+   "bbox": [
+    661,
+    657,
+    674,
+    670
+   ]
+  },
+  {
+   "group": "discharge_acuity",
+   "option": "Red",
+   "checked": false,
+   "bbox": [
+    735,
+    656,
+    748,
+    669
+   ]
+  },
+  {
+   "group": "discharge_acuity",
+   "option": "Yellow",
+   "checked": false,
+   "bbox": [
+    799,
+    656,
+    812,
+    669
+   ]
+  },
+  {
+   "group": "discharge_acuity",
+   "option": "Green",
+   "checked": true,
+   "bbox": [
+    878,
+    655,
+    891,
+    669
+   ]
+  },
+  {
+   "group": "discharge_acuity",
+   "option": "White",
+   "checked": false,
+   "bbox": [
+    956,
+    655,
+    969,
+    668
+   ]
+  },
+  {
+   "group": "follow_up",
+   "option": "Event Medical Team",
+   "checked": true,
+   "bbox": [
+    661,
+    717,
+    674,
+    730
+   ]
+  },
+  {
+   "group": "follow_up",
+   "option": "ER",
+   "checked": false,
+   "bbox": [
+    661,
+    739,
+    675,
+    752
+   ]
+  },
+  {
+   "group": "follow_up",
+   "option": "Family Physician/Clinic",
+   "checked": false,
+   "bbox": [
+    662,
+    761,
+    675,
+    774
+   ]
+  },
+  {
+   "group": "follow_up",
+   "option": "Other",
+   "checked": false,
+   "bbox": [
+    662,
+    783,
+    675,
+    796
+   ]
+  },
+  {
+   "group": "disposition",
+   "option": "Returned to Event/work",
+   "checked": false,
+   "bbox": [
+    939,
+    717,
+    952,
+    730
+   ]
+  },
+  {
+   "group": "disposition",
+   "option": "Left Event (private vehicle)",
+   "checked": false,
+   "bbox": [
+    939,
+    739,
+    953,
+    752
+   ]
+  },
+  {
+   "group": "disposition",
+   "option": "Left Event (taxi)",
+   "checked": true,
+   "bbox": [
+    940,
+    761,
+    953,
+    774
+   ]
+  },
+  {
+   "group": "disposition",
+   "option": "Left Event (event staff)",
+   "checked": false,
+   "bbox": [
+    940,
+    783,
+    953,
+    796
+   ]
+  },
+  {
+   "group": "disposition",
+   "option": "Ambulance Transport",
+   "checked": false,
+   "bbox": [
+    940,
+    805,
+    953,
+    818
+   ]
+  },
+  {
+   "group": "disposition",
+   "option": "Air Evacuation",
+   "checked": false,
+   "bbox": [
+    940,
+    827,
+    953,
+    840
+   ]
+  },
+  {
+   "group": "disposition",
+   "option": "AMA",
+   "checked": false,
+   "bbox": [
+    940,
+    849,
+    953,
+    862
+   ]
+  },
+  {
+   "group": "disposition",
+   "option": "Other",
+   "checked": false,
+   "bbox": [
+    940,
+    871,
+    953,
+    884
+   ]
+  },
+  {
+   "group": "prevented_visit",
+   "option": "Yes",
+   "checked": true,
+   "bbox": [
+    1001,
+    1068,
+    1015,
+    1081
+   ]
+  },
+  {
+   "group": "prevented_visit",
+   "option": "No",
+   "checked": false,
+   "bbox": [
+    1079,
+    1067,
+    1093,
+    1080
+   ]
+  }
+ ]
+}

@@ -1,0 +1,616 @@
+{
+ "id": "emr_0008",
+ "template": "encounter_form_child",
+ "hand_font": "caveat",
+ "tick": "fill",
+ "rotation": -0.978,
+ "values": {
+  "child_name": "Karan Kapoor",
+  "dob": "06/10/2017",
+  "date": "24/09/2025",
+  "diagnoses.1": "Viral fever",
+  "diagnoses.2": "",
+  "diagnoses.3": "",
+  "diagnoses.4": "",
+  "diagnoses.5": "",
+  "diagnoses.6": "",
+  "diagnoses.7": "",
+  "diagnoses.8": "",
+  "diagnoses.9": "",
+  "diagnoses": "Viral fever",
+  "procedures.1": "",
+  "procedures.2": "",
+  "procedures.3": "",
+  "procedures.4": "",
+  "procedures.5": "",
+  "procedures.6": "",
+  "procedures.7": "",
+  "procedures.8": "",
+  "procedures.9": "",
+  "procedures": "",
+  "immunizations.1": "Hepatitis B",
+  "immunizations.2": "",
+  "immunizations.3": "",
+  "immunizations.4": "",
+  "immunizations.5": "",
+  "immunizations.6": "",
+  "immunizations.7": "",
+  "immunizations.8": "",
+  "immunizations.9": "",
+  "immunizations": "Hepatitis B",
+  "allergies.1": "Penicillin",
+  "allergies.2": "",
+  "allergies.3": "",
+  "allergies.4": "",
+  "allergies.5": "",
+  "allergies.6": "",
+  "allergies.7": "",
+  "allergies.8": "",
+  "allergies.9": "",
+  "allergies": "Penicillin",
+  "prescriptions.1": "",
+  "prescriptions.2": "",
+  "prescriptions.3": "",
+  "prescriptions.4": "",
+  "prescriptions.5": "",
+  "prescriptions.6": "",
+  "prescriptions.7": "",
+  "prescriptions.8": "",
+  "prescriptions.9": "",
+  "prescriptions": "",
+  "followup_detail": "",
+  "other_info": "",
+  "provider_signature": "Mohit Verma",
+  "provider_name": "Mohit Verma",
+  "facility": "Arogya Family Clinic",
+  "telephone": "+91 92961 86791",
+  "services_medical": [
+   "Immunization"
+  ],
+  "services_dental": [],
+  "services_behavioral": [
+   "Psych Evaluation",
+   "Follow-Up"
+  ],
+  "services_vision": [
+   "Evaluation",
+   "Follow-Up"
+  ],
+  "services_hearing": [
+   "Evaluation"
+  ],
+  "followup_needed": "No"
+ },
+ "fields": {
+  "child_name": {
+   "value": "Karan Kapoor",
+   "bbox": [
+    198,
+    96,
+    303,
+    119
+   ]
+  },
+  "dob": {
+   "value": "06/10/2017",
+   "bbox": [
+    606,
+    102,
+    701,
+    122
+   ]
+  },
+  "date": {
+   "value": "24/09/2025",
+   "bbox": [
+    908,
+    108,
+    1003,
+    127
+   ]
+  },
+  "diagnoses.1": {
+   "value": "Viral fever",
+   "bbox": [
+    66,
+    460,
+    141,
+    479
+   ]
+  },
+  "diagnoses.2": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.3": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.4": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.5": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.6": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.7": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.8": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.9": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses": {
+   "value": "Viral fever",
+   "bbox": null
+  },
+  "procedures.1": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.2": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.3": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.4": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.5": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.6": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.7": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.8": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.9": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.1": {
+   "value": "Hepatitis B",
+   "bbox": [
+    62,
+    656,
+    144,
+    678
+   ]
+  },
+  "immunizations.2": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.3": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.4": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.5": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.6": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.7": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.8": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.9": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations": {
+   "value": "Hepatitis B",
+   "bbox": null
+  },
+  "allergies.1": {
+   "value": "Penicillin",
+   "bbox": [
+    61,
+    755,
+    123,
+    771
+   ]
+  },
+  "allergies.2": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.3": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.4": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.5": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.6": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.7": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.8": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.9": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies": {
+   "value": "Penicillin",
+   "bbox": null
+  },
+  "prescriptions.1": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.2": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.3": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.4": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.5": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.6": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.7": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.8": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.9": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions": {
+   "value": "",
+   "bbox": null
+  },
+  "followup_detail": {
+   "value": "",
+   "bbox": null
+  },
+  "other_info": {
+   "value": "",
+   "bbox": null
+  },
+  "provider_signature": {
+   "value": "Mohit Verma",
+   "bbox": [
+    211,
+    1089,
+    310,
+    1106
+   ]
+  },
+  "provider_name": {
+   "value": "Mohit Verma",
+   "bbox": [
+    848,
+    1100,
+    947,
+    1117
+   ]
+  },
+  "facility": {
+   "value": "Arogya Family Clinic",
+   "bbox": [
+    130,
+    1121,
+    280,
+    1144
+   ]
+  },
+  "telephone": {
+   "value": "+91 92961 86791",
+   "bbox": [
+    821,
+    1136,
+    962,
+    1152
+   ]
+  }
+ },
+ "checkboxes": [
+  {
+   "group": "services_medical",
+   "option": "7 day Medical Screening",
+   "checked": false,
+   "bbox": [
+    75,
+    160,
+    89,
+    175
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "30 day Comprehensive Exam",
+   "checked": false,
+   "bbox": [
+    74,
+    194,
+    89,
+    209
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Emergency Room Visit",
+   "checked": false,
+   "bbox": [
+    74,
+    228,
+    88,
+    243
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Sick Visit",
+   "checked": false,
+   "bbox": [
+    73,
+    262,
+    88,
+    277
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Well Child Visit",
+   "checked": false,
+   "bbox": [
+    73,
+    296,
+    87,
+    311
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Immunization",
+   "checked": true,
+   "bbox": [
+    72,
+    330,
+    86,
+    345
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Follow-up (Describe below)",
+   "checked": false,
+   "bbox": [
+    72,
+    364,
+    86,
+    379
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Surgery",
+   "checked": false,
+   "bbox": [
+    71,
+    398,
+    85,
+    413
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Oral Exam/Cleaning",
+   "checked": false,
+   "bbox": [
+    307,
+    164,
+    321,
+    179
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    306,
+    198,
+    321,
+    212
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Orthodontia (Braces)",
+   "checked": false,
+   "bbox": [
+    306,
+    232,
+    320,
+    246
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Surgery",
+   "checked": false,
+   "bbox": [
+    305,
+    266,
+    319,
+    280
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Psych Evaluation",
+   "checked": true,
+   "bbox": [
+    540,
+    168,
+    554,
+    182
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Follow-Up",
+   "checked": true,
+   "bbox": [
+    539,
+    202,
+    554,
+    216
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Medication",
+   "checked": false,
+   "bbox": [
+    539,
+    236,
+    553,
+    250
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Crisis Evaluation",
+   "checked": false,
+   "bbox": [
+    538,
+    270,
+    552,
+    284
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Evaluation",
+   "checked": true,
+   "bbox": [
+    773,
+    172,
+    787,
+    186
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Follow-Up",
+   "checked": true,
+   "bbox": [
+    772,
+    206,
+    787,
+    220
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Evaluation",
+   "checked": true,
+   "bbox": [
+    1006,
+    176,
+    1020,
+    190
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    1005,
+    210,
+    1020,
+    224
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "Yes",
+   "checked": false,
+   "bbox": [
+    613,
+    937,
+    627,
+    951
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "No",
+   "checked": true,
+   "bbox": [
+    703,
+    938,
+    717,
+    952
+   ]
+  }
+ ]
+}

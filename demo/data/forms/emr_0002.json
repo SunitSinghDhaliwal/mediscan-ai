@@ -1,0 +1,628 @@
+{
+ "id": "emr_0002",
+ "template": "encounter_form_child",
+ "hand_font": "kalam",
+ "tick": "tick",
+ "rotation": 1.163,
+ "values": {
+  "child_name": "Anjali Dhillon",
+  "dob": "18/05/2014",
+  "date": "15/03/2024",
+  "diagnoses.1": "Iron deficiency anaemia",
+  "diagnoses.2": "",
+  "diagnoses.3": "",
+  "diagnoses.4": "",
+  "diagnoses.5": "",
+  "diagnoses.6": "",
+  "diagnoses.7": "",
+  "diagnoses.8": "",
+  "diagnoses.9": "",
+  "diagnoses": "Iron deficiency anaemia",
+  "procedures.1": "Strep test - negative",
+  "procedures.2": "",
+  "procedures.3": "",
+  "procedures.4": "",
+  "procedures.5": "",
+  "procedures.6": "",
+  "procedures.7": "",
+  "procedures.8": "",
+  "procedures.9": "",
+  "procedures": "Strep test - negative",
+  "immunizations.1": "DPT booster",
+  "immunizations.2": "",
+  "immunizations.3": "",
+  "immunizations.4": "",
+  "immunizations.5": "",
+  "immunizations.6": "",
+  "immunizations.7": "",
+  "immunizations.8": "",
+  "immunizations.9": "",
+  "immunizations": "DPT booster",
+  "allergies.1": "Penicillin",
+  "allergies.2": "",
+  "allergies.3": "",
+  "allergies.4": "",
+  "allergies.5": "",
+  "allergies.6": "",
+  "allergies.7": "",
+  "allergies.8": "",
+  "allergies.9": "",
+  "allergies": "Penicillin",
+  "prescriptions.1": "Salbutamol inhaler 2 puffs SOS",
+  "prescriptions.2": "",
+  "prescriptions.3": "",
+  "prescriptions.4": "",
+  "prescriptions.5": "",
+  "prescriptions.6": "",
+  "prescriptions.7": "",
+  "prescriptions.8": "",
+  "prescriptions.9": "",
+  "prescriptions": "Salbutamol inhaler 2 puffs SOS",
+  "followup_detail": "",
+  "other_info": "Lives with grandparents, mother abroad.",
+  "provider_signature": "Pooja Bansal",
+  "provider_name": "Pooja Bansal",
+  "facility": "Civil Hospital Patiala",
+  "telephone": "+91 63561 76985",
+  "services_medical": [
+   "7 day Medical Screening",
+   "Well Child Visit"
+  ],
+  "services_dental": [
+   "Surgery"
+  ],
+  "services_behavioral": [],
+  "services_vision": [],
+  "services_hearing": [
+   "Evaluation"
+  ],
+  "followup_needed": "No"
+ },
+ "fields": {
+  "child_name": {
+   "value": "Anjali Dhillon",
+   "bbox": [
+    172,
+    109,
+    268,
+    129
+   ]
+  },
+  "dob": {
+   "value": "18/05/2014",
+   "bbox": [
+    579,
+    101,
+    657,
+    118
+   ]
+  },
+  "date": {
+   "value": "15/03/2024",
+   "bbox": [
+    881,
+    95,
+    963,
+    112
+   ]
+  },
+  "diagnoses.1": {
+   "value": "Iron deficiency anaemia",
+   "bbox": [
+    53,
+    479,
+    212,
+    498
+   ]
+  },
+  "diagnoses.2": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.3": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.4": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.5": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.6": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.7": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.8": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.9": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses": {
+   "value": "Iron deficiency anaemia",
+   "bbox": null
+  },
+  "procedures.1": {
+   "value": "Strep test - negative",
+   "bbox": [
+    55,
+    578,
+    198,
+    596
+   ]
+  },
+  "procedures.2": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.3": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.4": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.5": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.6": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.7": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.8": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.9": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures": {
+   "value": "Strep test - negative",
+   "bbox": null
+  },
+  "immunizations.1": {
+   "value": "DPT booster",
+   "bbox": [
+    57,
+    676,
+    141,
+    690
+   ]
+  },
+  "immunizations.2": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.3": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.4": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.5": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.6": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.7": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.8": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.9": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations": {
+   "value": "DPT booster",
+   "bbox": null
+  },
+  "allergies.1": {
+   "value": "Penicillin",
+   "bbox": [
+    59,
+    775,
+    118,
+    788
+   ]
+  },
+  "allergies.2": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.3": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.4": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.5": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.6": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.7": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.8": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.9": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies": {
+   "value": "Penicillin",
+   "bbox": null
+  },
+  "prescriptions.1": {
+   "value": "Salbutamol inhaler 2 puffs SOS",
+   "bbox": [
+    61,
+    869,
+    276,
+    890
+   ]
+  },
+  "prescriptions.2": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.3": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.4": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.5": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.6": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.7": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.8": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.9": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions": {
+   "value": "Salbutamol inhaler 2 puffs SOS",
+   "bbox": null
+  },
+  "followup_detail": {
+   "value": "",
+   "bbox": null
+  },
+  "other_info": {
+   "value": "Lives with grandparents, mother abroad.",
+   "bbox": [
+    68,
+    1046,
+    342,
+    1068
+   ]
+  },
+  "provider_signature": {
+   "value": "Pooja Bansal",
+   "bbox": [
+    221,
+    1101,
+    313,
+    1120
+   ]
+  },
+  "provider_name": {
+   "value": "Pooja Bansal",
+   "bbox": [
+    858,
+    1088,
+    949,
+    1108
+   ]
+  },
+  "facility": {
+   "value": "Civil Hospital Patiala",
+   "bbox": [
+    142,
+    1135,
+    290,
+    1156
+   ]
+  },
+  "telephone": {
+   "value": "+91 63561 76985",
+   "bbox": [
+    833,
+    1123,
+    960,
+    1138
+   ]
+  }
+ },
+ "checkboxes": [
+  {
+   "group": "services_medical",
+   "option": "7 day Medical Screening",
+   "checked": true,
+   "bbox": [
+    51,
+    181,
+    65,
+    196
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "30 day Comprehensive Exam",
+   "checked": false,
+   "bbox": [
+    52,
+    215,
+    66,
+    230
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Emergency Room Visit",
+   "checked": false,
+   "bbox": [
+    52,
+    249,
+    66,
+    264
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Sick Visit",
+   "checked": false,
+   "bbox": [
+    53,
+    283,
+    67,
+    298
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Well Child Visit",
+   "checked": true,
+   "bbox": [
+    54,
+    317,
+    68,
+    332
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Immunization",
+   "checked": false,
+   "bbox": [
+    54,
+    351,
+    69,
+    366
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Follow-up (Describe below)",
+   "checked": false,
+   "bbox": [
+    55,
+    385,
+    69,
+    400
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Surgery",
+   "checked": false,
+   "bbox": [
+    56,
+    419,
+    70,
+    434
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Oral Exam/Cleaning",
+   "checked": false,
+   "bbox": [
+    283,
+    177,
+    297,
+    191
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    283,
+    211,
+    298,
+    225
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Orthodontia (Braces)",
+   "checked": false,
+   "bbox": [
+    284,
+    245,
+    298,
+    259
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Surgery",
+   "checked": true,
+   "bbox": [
+    285,
+    279,
+    299,
+    293
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Psych Evaluation",
+   "checked": false,
+   "bbox": [
+    516,
+    172,
+    530,
+    186
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    516,
+    206,
+    531,
+    220
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Medication",
+   "checked": false,
+   "bbox": [
+    517,
+    240,
+    531,
+    254
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Crisis Evaluation",
+   "checked": false,
+   "bbox": [
+    518,
+    274,
+    532,
+    288
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Evaluation",
+   "checked": false,
+   "bbox": [
+    749,
+    167,
+    763,
+    182
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    749,
+    201,
+    764,
+    216
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Evaluation",
+   "checked": true,
+   "bbox": [
+    982,
+    163,
+    996,
+    177
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    982,
+    197,
+    997,
+    211
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "Yes",
+   "checked": false,
+   "bbox": [
+    617,
+    937,
+    632,
+    951
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "No",
+   "checked": true,
+   "bbox": [
+    707,
+    935,
+    722,
+    950
+   ]
+  }
+ ]
+}

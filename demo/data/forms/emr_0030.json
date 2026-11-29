@@ -1,0 +1,640 @@
+{
+ "id": "emr_0030",
+ "template": "encounter_form_child",
+ "hand_font": "patrick",
+ "tick": "x",
+ "rotation": -0.223,
+ "values": {
+  "child_name": "Simran Sharma",
+  "dob": "11/08/2023",
+  "date": "07/07/2026",
+  "diagnoses.1": "Speech delay",
+  "diagnoses.2": "ADHD",
+  "diagnoses.3": "",
+  "diagnoses.4": "",
+  "diagnoses.5": "",
+  "diagnoses.6": "",
+  "diagnoses.7": "",
+  "diagnoses.8": "",
+  "diagnoses.9": "",
+  "diagnoses": "Speech delay; ADHD",
+  "procedures.1": "Hearing screen - pass",
+  "procedures.2": "",
+  "procedures.3": "",
+  "procedures.4": "",
+  "procedures.5": "",
+  "procedures.6": "",
+  "procedures.7": "",
+  "procedures.8": "",
+  "procedures.9": "",
+  "procedures": "Hearing screen - pass",
+  "immunizations.1": "Hepatitis B",
+  "immunizations.2": "",
+  "immunizations.3": "",
+  "immunizations.4": "",
+  "immunizations.5": "",
+  "immunizations.6": "",
+  "immunizations.7": "",
+  "immunizations.8": "",
+  "immunizations.9": "",
+  "immunizations": "Hepatitis B",
+  "allergies.1": "Egg",
+  "allergies.2": "",
+  "allergies.3": "",
+  "allergies.4": "",
+  "allergies.5": "",
+  "allergies.6": "",
+  "allergies.7": "",
+  "allergies.8": "",
+  "allergies.9": "",
+  "allergies": "Egg",
+  "prescriptions.1": "Salbutamol inhaler 2 puffs SOS",
+  "prescriptions.2": "",
+  "prescriptions.3": "",
+  "prescriptions.4": "",
+  "prescriptions.5": "",
+  "prescriptions.6": "",
+  "prescriptions.7": "",
+  "prescriptions.8": "",
+  "prescriptions.9": "",
+  "prescriptions": "Salbutamol inhaler 2 puffs SOS",
+  "followup_detail": "Paediatrician review in 1 month",
+  "other_info": "Attends government school, class 3.",
+  "provider_signature": "Priya Malhotra",
+  "provider_name": "Priya Malhotra",
+  "facility": "Stage Right Aid Station",
+  "telephone": "+91 95737 40736",
+  "services_medical": [
+   "7 day Medical Screening"
+  ],
+  "services_dental": [
+   "Surgery"
+  ],
+  "services_behavioral": [
+   "Psych Evaluation",
+   "Follow-Up"
+  ],
+  "services_vision": [
+   "Evaluation"
+  ],
+  "services_hearing": [],
+  "followup_needed": "Yes"
+ },
+ "fields": {
+  "child_name": {
+   "value": "Simran Sharma",
+   "bbox": [
+    189,
+    101,
+    295,
+    116
+   ]
+  },
+  "dob": {
+   "value": "11/08/2023",
+   "bbox": [
+    596,
+    103,
+    678,
+    118
+   ]
+  },
+  "date": {
+   "value": "07/07/2026",
+   "bbox": [
+    899,
+    104,
+    985,
+    119
+   ]
+  },
+  "diagnoses.1": {
+   "value": "Speech delay",
+   "bbox": [
+    61,
+    467,
+    144,
+    487
+   ]
+  },
+  "diagnoses.2": {
+   "value": "ADHD",
+   "bbox": [
+    449,
+    469,
+    484,
+    483
+   ]
+  },
+  "diagnoses.3": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.4": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.5": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.6": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.7": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.8": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.9": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses": {
+   "value": "Speech delay; ADHD",
+   "bbox": null
+  },
+  "procedures.1": {
+   "value": "Hearing screen - pass",
+   "bbox": [
+    61,
+    566,
+    202,
+    585
+   ]
+  },
+  "procedures.2": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.3": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.4": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.5": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.6": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.7": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.8": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.9": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures": {
+   "value": "Hearing screen - pass",
+   "bbox": null
+  },
+  "immunizations.1": {
+   "value": "Hepatitis B",
+   "bbox": [
+    61,
+    663,
+    132,
+    683
+   ]
+  },
+  "immunizations.2": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.3": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.4": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.5": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.6": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.7": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.8": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.9": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations": {
+   "value": "Hepatitis B",
+   "bbox": null
+  },
+  "allergies.1": {
+   "value": "Egg",
+   "bbox": [
+    60,
+    762,
+    84,
+    781
+   ]
+  },
+  "allergies.2": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.3": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.4": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.5": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.6": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.7": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.8": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.9": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies": {
+   "value": "Egg",
+   "bbox": null
+  },
+  "prescriptions.1": {
+   "value": "Salbutamol inhaler 2 puffs SOS",
+   "bbox": [
+    60,
+    859,
+    261,
+    880
+   ]
+  },
+  "prescriptions.2": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.3": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.4": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.5": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.6": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.7": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.8": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.9": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions": {
+   "value": "Salbutamol inhaler 2 puffs SOS",
+   "bbox": null
+  },
+  "followup_detail": {
+   "value": "Paediatrician review in 1 month",
+   "bbox": [
+    63,
+    963,
+    265,
+    978
+   ]
+  },
+  "other_info": {
+   "value": "Attends government school, class 3.",
+   "bbox": [
+    63,
+    1037,
+    297,
+    1058
+   ]
+  },
+  "provider_signature": {
+   "value": "Priya Malhotra",
+   "bbox": [
+    215,
+    1093,
+    317,
+    1114
+   ]
+  },
+  "provider_name": {
+   "value": "Priya Malhotra",
+   "bbox": [
+    851,
+    1096,
+    954,
+    1116
+   ]
+  },
+  "facility": {
+   "value": "Stage Right Aid Station",
+   "bbox": [
+    135,
+    1127,
+    293,
+    1148
+   ]
+  },
+  "telephone": {
+   "value": "+91 95737 40736",
+   "bbox": [
+    826,
+    1131,
+    941,
+    1144
+   ]
+  }
+ },
+ "checkboxes": [
+  {
+   "group": "services_medical",
+   "option": "7 day Medical Screening",
+   "checked": true,
+   "bbox": [
+    66,
+    168,
+    81,
+    182
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "30 day Comprehensive Exam",
+   "checked": false,
+   "bbox": [
+    66,
+    202,
+    80,
+    216
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Emergency Room Visit",
+   "checked": false,
+   "bbox": [
+    66,
+    236,
+    80,
+    250
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Sick Visit",
+   "checked": false,
+   "bbox": [
+    66,
+    270,
+    80,
+    284
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Well Child Visit",
+   "checked": false,
+   "bbox": [
+    66,
+    304,
+    80,
+    318
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Immunization",
+   "checked": false,
+   "bbox": [
+    66,
+    338,
+    80,
+    352
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Follow-up (Describe below)",
+   "checked": false,
+   "bbox": [
+    66,
+    372,
+    80,
+    386
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Surgery",
+   "checked": false,
+   "bbox": [
+    66,
+    406,
+    80,
+    420
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Oral Exam/Cleaning",
+   "checked": false,
+   "bbox": [
+    298,
+    169,
+    313,
+    183
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    298,
+    203,
+    312,
+    217
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Orthodontia (Braces)",
+   "checked": false,
+   "bbox": [
+    298,
+    237,
+    312,
+    251
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Surgery",
+   "checked": true,
+   "bbox": [
+    298,
+    271,
+    312,
+    285
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Psych Evaluation",
+   "checked": true,
+   "bbox": [
+    531,
+    170,
+    546,
+    184
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Follow-Up",
+   "checked": true,
+   "bbox": [
+    531,
+    204,
+    545,
+    218
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Medication",
+   "checked": false,
+   "bbox": [
+    531,
+    238,
+    545,
+    252
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Crisis Evaluation",
+   "checked": false,
+   "bbox": [
+    531,
+    272,
+    545,
+    286
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Evaluation",
+   "checked": true,
+   "bbox": [
+    764,
+    170,
+    779,
+    185
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    764,
+    204,
+    778,
+    219
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Evaluation",
+   "checked": false,
+   "bbox": [
+    997,
+    171,
+    1012,
+    185
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    997,
+    205,
+    1011,
+    219
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "Yes",
+   "checked": true,
+   "bbox": [
+    615,
+    937,
+    629,
+    951
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "No",
+   "checked": false,
+   "bbox": [
+    705,
+    937,
+    719,
+    951
+   ]
+  }
+ ]
+}

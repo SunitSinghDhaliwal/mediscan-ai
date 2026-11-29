@@ -1,0 +1,635 @@
+{
+ "id": "emr_0034",
+ "template": "encounter_form_child",
+ "hand_font": "kalam",
+ "tick": "fill",
+ "rotation": 0.941,
+ "values": {
+  "child_name": "Manpreet Chopra",
+  "dob": "06/05/2016",
+  "date": "03/12/2026",
+  "diagnoses.1": "Allergic rhinitis",
+  "diagnoses.2": "Dental caries",
+  "diagnoses.3": "",
+  "diagnoses.4": "",
+  "diagnoses.5": "",
+  "diagnoses.6": "",
+  "diagnoses.7": "",
+  "diagnoses.8": "",
+  "diagnoses.9": "",
+  "diagnoses": "Allergic rhinitis; Dental caries",
+  "procedures.1": "Hearing screen - pass",
+  "procedures.2": "",
+  "procedures.3": "",
+  "procedures.4": "",
+  "procedures.5": "",
+  "procedures.6": "",
+  "procedures.7": "",
+  "procedures.8": "",
+  "procedures.9": "",
+  "procedures": "Hearing screen - pass",
+  "immunizations.1": "Varicella",
+  "immunizations.2": "",
+  "immunizations.3": "",
+  "immunizations.4": "",
+  "immunizations.5": "",
+  "immunizations.6": "",
+  "immunizations.7": "",
+  "immunizations.8": "",
+  "immunizations.9": "",
+  "immunizations": "Varicella",
+  "allergies.1": "Peanuts",
+  "allergies.2": "",
+  "allergies.3": "",
+  "allergies.4": "",
+  "allergies.5": "",
+  "allergies.6": "",
+  "allergies.7": "",
+  "allergies.8": "",
+  "allergies.9": "",
+  "allergies": "Peanuts",
+  "prescriptions.1": "Paracetamol syrup 5ml SOS",
+  "prescriptions.2": "",
+  "prescriptions.3": "",
+  "prescriptions.4": "",
+  "prescriptions.5": "",
+  "prescriptions.6": "",
+  "prescriptions.7": "",
+  "prescriptions.8": "",
+  "prescriptions.9": "",
+  "prescriptions": "Paracetamol syrup 5ml SOS",
+  "followup_detail": "",
+  "other_info": "Parent reports poor sleep for 2 weeks.",
+  "provider_signature": "Dr. Sunita Kapoor",
+  "provider_name": "Dr. Sunita Kapoor",
+  "facility": "Stage Right Aid Station",
+  "telephone": "+91 99470 91679",
+  "services_medical": [
+   "Well Child Visit"
+  ],
+  "services_dental": [],
+  "services_behavioral": [
+   "Follow-Up",
+   "Medication"
+  ],
+  "services_vision": [
+   "Follow-Up"
+  ],
+  "services_hearing": [
+   "Follow-Up"
+  ],
+  "followup_needed": "No"
+ },
+ "fields": {
+  "child_name": {
+   "value": "Manpreet Chopra",
+   "bbox": [
+    174,
+    108,
+    297,
+    128
+   ]
+  },
+  "dob": {
+   "value": "06/05/2016",
+   "bbox": [
+    582,
+    101,
+    663,
+    118
+   ]
+  },
+  "date": {
+   "value": "03/12/2026",
+   "bbox": [
+    884,
+    96,
+    967,
+    113
+   ]
+  },
+  "diagnoses.1": {
+   "value": "Allergic rhinitis",
+   "bbox": [
+    54,
+    478,
+    156,
+    496
+   ]
+  },
+  "diagnoses.2": {
+   "value": "Dental caries",
+   "bbox": [
+    442,
+    472,
+    530,
+    485
+   ]
+  },
+  "diagnoses.3": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.4": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.5": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.6": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.7": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.8": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.9": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses": {
+   "value": "Allergic rhinitis; Dental caries",
+   "bbox": null
+  },
+  "procedures.1": {
+   "value": "Hearing screen - pass",
+   "bbox": [
+    56,
+    576,
+    204,
+    594
+   ]
+  },
+  "procedures.2": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.3": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.4": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.5": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.6": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.7": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.8": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.9": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures": {
+   "value": "Hearing screen - pass",
+   "bbox": null
+  },
+  "immunizations.1": {
+   "value": "Varicella",
+   "bbox": [
+    57,
+    675,
+    113,
+    688
+   ]
+  },
+  "immunizations.2": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.3": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.4": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.5": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.6": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.7": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.8": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.9": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations": {
+   "value": "Varicella",
+   "bbox": null
+  },
+  "allergies.1": {
+   "value": "Peanuts",
+   "bbox": [
+    59,
+    774,
+    112,
+    785
+   ]
+  },
+  "allergies.2": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.3": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.4": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.5": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.6": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.7": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.8": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.9": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies": {
+   "value": "Peanuts",
+   "bbox": null
+  },
+  "prescriptions.1": {
+   "value": "Paracetamol syrup 5ml SOS",
+   "bbox": [
+    61,
+    868,
+    249,
+    887
+   ]
+  },
+  "prescriptions.2": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.3": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.4": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.5": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.6": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.7": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.8": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.9": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions": {
+   "value": "Paracetamol syrup 5ml SOS",
+   "bbox": null
+  },
+  "followup_detail": {
+   "value": "",
+   "bbox": null
+  },
+  "other_info": {
+   "value": "Parent reports poor sleep for 2 weeks.",
+   "bbox": [
+    68,
+    1045,
+    327,
+    1065
+   ]
+  },
+  "provider_signature": {
+   "value": "Dr. Sunita Kapoor",
+   "bbox": [
+    220,
+    1100,
+    349,
+    1119
+   ]
+  },
+  "provider_name": {
+   "value": "Dr. Sunita Kapoor",
+   "bbox": [
+    857,
+    1089,
+    985,
+    1108
+   ]
+  },
+  "facility": {
+   "value": "Stage Right Aid Station",
+   "bbox": [
+    141,
+    1133,
+    312,
+    1154
+   ]
+  },
+  "telephone": {
+   "value": "+91 99470 91679",
+   "bbox": [
+    832,
+    1124,
+    951,
+    1140
+   ]
+  }
+ },
+ "checkboxes": [
+  {
+   "group": "services_medical",
+   "option": "7 day Medical Screening",
+   "checked": false,
+   "bbox": [
+    53,
+    179,
+    68,
+    194
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "30 day Comprehensive Exam",
+   "checked": false,
+   "bbox": [
+    54,
+    213,
+    68,
+    227
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Emergency Room Visit",
+   "checked": false,
+   "bbox": [
+    54,
+    247,
+    69,
+    261
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Sick Visit",
+   "checked": false,
+   "bbox": [
+    55,
+    281,
+    69,
+    295
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Well Child Visit",
+   "checked": true,
+   "bbox": [
+    56,
+    315,
+    70,
+    329
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Immunization",
+   "checked": false,
+   "bbox": [
+    56,
+    349,
+    70,
+    363
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Follow-up (Describe below)",
+   "checked": false,
+   "bbox": [
+    57,
+    383,
+    71,
+    397
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Surgery",
+   "checked": false,
+   "bbox": [
+    57,
+    417,
+    71,
+    431
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Oral Exam/Cleaning",
+   "checked": false,
+   "bbox": [
+    285,
+    175,
+    300,
+    190
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    286,
+    209,
+    300,
+    224
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Orthodontia (Braces)",
+   "checked": false,
+   "bbox": [
+    286,
+    243,
+    301,
+    258
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Surgery",
+   "checked": false,
+   "bbox": [
+    287,
+    277,
+    301,
+    292
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Psych Evaluation",
+   "checked": false,
+   "bbox": [
+    518,
+    172,
+    532,
+    186
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Follow-Up",
+   "checked": true,
+   "bbox": [
+    519,
+    206,
+    533,
+    220
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Medication",
+   "checked": true,
+   "bbox": [
+    519,
+    240,
+    534,
+    254
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Crisis Evaluation",
+   "checked": false,
+   "bbox": [
+    520,
+    274,
+    534,
+    288
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Evaluation",
+   "checked": false,
+   "bbox": [
+    751,
+    168,
+    765,
+    182
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Follow-Up",
+   "checked": true,
+   "bbox": [
+    752,
+    202,
+    766,
+    216
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Evaluation",
+   "checked": false,
+   "bbox": [
+    984,
+    164,
+    998,
+    178
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Follow-Up",
+   "checked": true,
+   "bbox": [
+    985,
+    198,
+    999,
+    212
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "Yes",
+   "checked": false,
+   "bbox": [
+    617,
+    937,
+    631,
+    951
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "No",
+   "checked": true,
+   "bbox": [
+    707,
+    936,
+    721,
+    950
+   ]
+  }
+ ]
+}

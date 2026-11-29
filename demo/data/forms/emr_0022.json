@@ -1,0 +1,636 @@
+{
+ "id": "emr_0022",
+ "template": "encounter_form_child",
+ "hand_font": "kalam",
+ "tick": "tick",
+ "rotation": -1.263,
+ "values": {
+  "child_name": "Harleen Mehta",
+  "dob": "23/01/2014",
+  "date": "22/03/2024",
+  "diagnoses.1": "Speech delay",
+  "diagnoses.2": "",
+  "diagnoses.3": "",
+  "diagnoses.4": "",
+  "diagnoses.5": "",
+  "diagnoses.6": "",
+  "diagnoses.7": "",
+  "diagnoses.8": "",
+  "diagnoses.9": "",
+  "diagnoses": "Speech delay",
+  "procedures.1": "CBC done - Hb 10.2",
+  "procedures.2": "",
+  "procedures.3": "",
+  "procedures.4": "",
+  "procedures.5": "",
+  "procedures.6": "",
+  "procedures.7": "",
+  "procedures.8": "",
+  "procedures.9": "",
+  "procedures": "CBC done - Hb 10.2",
+  "immunizations.1": "DPT booster",
+  "immunizations.2": "",
+  "immunizations.3": "",
+  "immunizations.4": "",
+  "immunizations.5": "",
+  "immunizations.6": "",
+  "immunizations.7": "",
+  "immunizations.8": "",
+  "immunizations.9": "",
+  "immunizations": "DPT booster",
+  "allergies.1": "None known",
+  "allergies.2": "",
+  "allergies.3": "",
+  "allergies.4": "",
+  "allergies.5": "",
+  "allergies.6": "",
+  "allergies.7": "",
+  "allergies.8": "",
+  "allergies.9": "",
+  "allergies": "None known",
+  "prescriptions.1": "Paracetamol syrup 5ml SOS",
+  "prescriptions.2": "Iron syrup 5ml OD x30d",
+  "prescriptions.3": "",
+  "prescriptions.4": "",
+  "prescriptions.5": "",
+  "prescriptions.6": "",
+  "prescriptions.7": "",
+  "prescriptions.8": "",
+  "prescriptions.9": "",
+  "prescriptions": "Paracetamol syrup 5ml SOS; Iron syrup 5ml OD x30d",
+  "followup_detail": "",
+  "other_info": "Parent reports poor sleep for 2 weeks.",
+  "provider_signature": "Dr. Imran Patel",
+  "provider_name": "Dr. Imran Patel",
+  "facility": "Shivalik Health Centre",
+  "telephone": "+91 87289 18564",
+  "services_medical": [
+   "30 day Comprehensive Exam",
+   "Surgery"
+  ],
+  "services_dental": [],
+  "services_behavioral": [
+   "Follow-Up",
+   "Medication"
+  ],
+  "services_vision": [
+   "Follow-Up"
+  ],
+  "services_hearing": [
+   "Evaluation"
+  ],
+  "followup_needed": "No"
+ },
+ "fields": {
+  "child_name": {
+   "value": "Harleen Mehta",
+   "bbox": [
+    202,
+    92,
+    307,
+    109
+   ]
+  },
+  "dob": {
+   "value": "23/01/2014",
+   "bbox": [
+    609,
+    101,
+    689,
+    118
+   ]
+  },
+  "date": {
+   "value": "22/03/2024",
+   "bbox": [
+    911,
+    108,
+    1000,
+    125
+   ]
+  },
+  "diagnoses.1": {
+   "value": "Speech delay",
+   "bbox": [
+    68,
+    457,
+    155,
+    475
+   ]
+  },
+  "diagnoses.2": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.3": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.4": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.5": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.6": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.7": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.8": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.9": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses": {
+   "value": "Speech delay",
+   "bbox": null
+  },
+  "procedures.1": {
+   "value": "CBC done - Hb 10.2",
+   "bbox": [
+    66,
+    555,
+    205,
+    570
+   ]
+  },
+  "procedures.2": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.3": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.4": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.5": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.6": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.7": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.8": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.9": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures": {
+   "value": "CBC done - Hb 10.2",
+   "bbox": null
+  },
+  "immunizations.1": {
+   "value": "DPT booster",
+   "bbox": [
+    63,
+    653,
+    148,
+    667
+   ]
+  },
+  "immunizations.2": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.3": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.4": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.5": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.6": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.7": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.8": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.9": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations": {
+   "value": "DPT booster",
+   "bbox": null
+  },
+  "allergies.1": {
+   "value": "None known",
+   "bbox": [
+    61,
+    751,
+    144,
+    765
+   ]
+  },
+  "allergies.2": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.3": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.4": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.5": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.6": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.7": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.8": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.9": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies": {
+   "value": "None known",
+   "bbox": null
+  },
+  "prescriptions.1": {
+   "value": "Paracetamol syrup 5ml SOS",
+   "bbox": [
+    59,
+    849,
+    247,
+    869
+   ]
+  },
+  "prescriptions.2": {
+   "value": "Iron syrup 5ml OD x30d",
+   "bbox": [
+    447,
+    858,
+    612,
+    877
+   ]
+  },
+  "prescriptions.3": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.4": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.5": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.6": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.7": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.8": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.9": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions": {
+   "value": "Paracetamol syrup 5ml SOS; Iron syrup 5ml OD x30d",
+   "bbox": null
+  },
+  "followup_detail": {
+   "value": "",
+   "bbox": null
+  },
+  "other_info": {
+   "value": "Parent reports poor sleep for 2 weeks.",
+   "bbox": [
+    59,
+    1027,
+    318,
+    1049
+   ]
+  },
+  "provider_signature": {
+   "value": "Dr. Imran Patel",
+   "bbox": [
+    210,
+    1085,
+    321,
+    1101
+   ]
+  },
+  "provider_name": {
+   "value": "Dr. Imran Patel",
+   "bbox": [
+    846,
+    1099,
+    958,
+    1115
+   ]
+  },
+  "facility": {
+   "value": "Shivalik Health Centre",
+   "bbox": [
+    129,
+    1117,
+    290,
+    1134
+   ]
+  },
+  "telephone": {
+   "value": "+91 87289 18564",
+   "bbox": [
+    820,
+    1133,
+    947,
+    1150
+   ]
+  }
+ },
+ "checkboxes": [
+  {
+   "group": "services_medical",
+   "option": "7 day Medical Screening",
+   "checked": false,
+   "bbox": [
+    78,
+    158,
+    93,
+    172
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "30 day Comprehensive Exam",
+   "checked": true,
+   "bbox": [
+    78,
+    192,
+    92,
+    206
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Emergency Room Visit",
+   "checked": false,
+   "bbox": [
+    77,
+    226,
+    91,
+    240
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Sick Visit",
+   "checked": false,
+   "bbox": [
+    76,
+    259,
+    90,
+    274
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Well Child Visit",
+   "checked": false,
+   "bbox": [
+    75,
+    293,
+    90,
+    308
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Immunization",
+   "checked": false,
+   "bbox": [
+    75,
+    327,
+    89,
+    342
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Follow-up (Describe below)",
+   "checked": false,
+   "bbox": [
+    74,
+    361,
+    88,
+    376
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Surgery",
+   "checked": true,
+   "bbox": [
+    73,
+    395,
+    87,
+    410
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Oral Exam/Cleaning",
+   "checked": false,
+   "bbox": [
+    310,
+    163,
+    325,
+    177
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    309,
+    197,
+    324,
+    211
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Orthodontia (Braces)",
+   "checked": false,
+   "bbox": [
+    309,
+    231,
+    323,
+    245
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Surgery",
+   "checked": false,
+   "bbox": [
+    308,
+    265,
+    322,
+    279
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Psych Evaluation",
+   "checked": false,
+   "bbox": [
+    543,
+    168,
+    557,
+    182
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Follow-Up",
+   "checked": true,
+   "bbox": [
+    542,
+    202,
+    557,
+    216
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Medication",
+   "checked": true,
+   "bbox": [
+    542,
+    236,
+    556,
+    250
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Crisis Evaluation",
+   "checked": false,
+   "bbox": [
+    541,
+    270,
+    555,
+    284
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Evaluation",
+   "checked": false,
+   "bbox": [
+    776,
+    173,
+    790,
+    187
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Follow-Up",
+   "checked": true,
+   "bbox": [
+    775,
+    207,
+    790,
+    221
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Evaluation",
+   "checked": true,
+   "bbox": [
+    1009,
+    178,
+    1023,
+    192
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    1008,
+    212,
+    1023,
+    226
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "Yes",
+   "checked": false,
+   "bbox": [
+    612,
+    936,
+    627,
+    951
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "No",
+   "checked": true,
+   "bbox": [
+    702,
+    938,
+    717,
+    953
+   ]
+  }
+ ]
+}

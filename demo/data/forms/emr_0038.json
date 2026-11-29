@@ -1,0 +1,633 @@
+{
+ "id": "emr_0038",
+ "template": "encounter_form_child",
+ "hand_font": "kalam",
+ "tick": "fill",
+ "rotation": 0.095,
+ "values": {
+  "child_name": "Amit Patel",
+  "dob": "05/06/2023",
+  "date": "21/09/2024",
+  "diagnoses.1": "Otitis media",
+  "diagnoses.2": "",
+  "diagnoses.3": "",
+  "diagnoses.4": "",
+  "diagnoses.5": "",
+  "diagnoses.6": "",
+  "diagnoses.7": "",
+  "diagnoses.8": "",
+  "diagnoses.9": "",
+  "diagnoses": "Otitis media",
+  "procedures.1": "Hearing screen - pass",
+  "procedures.2": "",
+  "procedures.3": "",
+  "procedures.4": "",
+  "procedures.5": "",
+  "procedures.6": "",
+  "procedures.7": "",
+  "procedures.8": "",
+  "procedures.9": "",
+  "procedures": "Hearing screen - pass",
+  "immunizations.1": "DPT booster",
+  "immunizations.2": "",
+  "immunizations.3": "",
+  "immunizations.4": "",
+  "immunizations.5": "",
+  "immunizations.6": "",
+  "immunizations.7": "",
+  "immunizations.8": "",
+  "immunizations.9": "",
+  "immunizations": "DPT booster",
+  "allergies.1": "Penicillin",
+  "allergies.2": "",
+  "allergies.3": "",
+  "allergies.4": "",
+  "allergies.5": "",
+  "allergies.6": "",
+  "allergies.7": "",
+  "allergies.8": "",
+  "allergies.9": "",
+  "allergies": "Penicillin",
+  "prescriptions.1": "Cetirizine 5mg OD x5d",
+  "prescriptions.2": "",
+  "prescriptions.3": "",
+  "prescriptions.4": "",
+  "prescriptions.5": "",
+  "prescriptions.6": "",
+  "prescriptions.7": "",
+  "prescriptions.8": "",
+  "prescriptions.9": "",
+  "prescriptions": "Cetirizine 5mg OD x5d",
+  "followup_detail": "Paediatrician review in 1 month",
+  "other_info": "",
+  "provider_signature": "Sneha Malhotra",
+  "provider_name": "Sneha Malhotra",
+  "facility": "Child Care Centre Mohali",
+  "telephone": "+91 94364 64602",
+  "services_medical": [
+   "Well Child Visit"
+  ],
+  "services_dental": [
+   "Oral Exam/Cleaning",
+   "Follow-Up"
+  ],
+  "services_behavioral": [
+   "Medication",
+   "Crisis Evaluation"
+  ],
+  "services_vision": [
+   "Evaluation"
+  ],
+  "services_hearing": [
+   "Evaluation"
+  ],
+  "followup_needed": "Yes"
+ },
+ "fields": {
+  "child_name": {
+   "value": "Amit Patel",
+   "bbox": [
+    185,
+    103,
+    262,
+    117
+   ]
+  },
+  "dob": {
+   "value": "05/06/2023",
+   "bbox": [
+    593,
+    102,
+    679,
+    117
+   ]
+  },
+  "date": {
+   "value": "21/09/2024",
+   "bbox": [
+    895,
+    101,
+    977,
+    117
+   ]
+  },
+  "diagnoses.1": {
+   "value": "Otitis media",
+   "bbox": [
+    59,
+    471,
+    141,
+    483
+   ]
+  },
+  "diagnoses.2": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.3": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.4": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.5": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.6": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.7": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.8": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.9": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses": {
+   "value": "Otitis media",
+   "bbox": null
+  },
+  "procedures.1": {
+   "value": "Hearing screen - pass",
+   "bbox": [
+    60,
+    570,
+    208,
+    585
+   ]
+  },
+  "procedures.2": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.3": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.4": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.5": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.6": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.7": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.8": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.9": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures": {
+   "value": "Hearing screen - pass",
+   "bbox": null
+  },
+  "immunizations.1": {
+   "value": "DPT booster",
+   "bbox": [
+    60,
+    667,
+    144,
+    679
+   ]
+  },
+  "immunizations.2": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.3": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.4": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.5": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.6": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.7": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.8": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.9": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations": {
+   "value": "DPT booster",
+   "bbox": null
+  },
+  "allergies.1": {
+   "value": "Penicillin",
+   "bbox": [
+    60,
+    765,
+    119,
+    777
+   ]
+  },
+  "allergies.2": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.3": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.4": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.5": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.6": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.7": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.8": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.9": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies": {
+   "value": "Penicillin",
+   "bbox": null
+  },
+  "prescriptions.1": {
+   "value": "Cetirizine 5mg OD x5d",
+   "bbox": [
+    60,
+    863,
+    215,
+    879
+   ]
+  },
+  "prescriptions.2": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.3": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.4": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.5": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.6": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.7": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.8": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.9": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions": {
+   "value": "Cetirizine 5mg OD x5d",
+   "bbox": null
+  },
+  "followup_detail": {
+   "value": "Paediatrician review in 1 month",
+   "bbox": [
+    64,
+    967,
+    276,
+    979
+   ]
+  },
+  "other_info": {
+   "value": "",
+   "bbox": null
+  },
+  "provider_signature": {
+   "value": "Sneha Malhotra",
+   "bbox": [
+    216,
+    1095,
+    328,
+    1109
+   ]
+  },
+  "provider_name": {
+   "value": "Sneha Malhotra",
+   "bbox": [
+    853,
+    1093,
+    965,
+    1108
+   ]
+  },
+  "facility": {
+   "value": "Child Care Centre Mohali",
+   "bbox": [
+    136,
+    1129,
+    318,
+    1143
+   ]
+  },
+  "telephone": {
+   "value": "+91 94364 64602",
+   "bbox": [
+    827,
+    1128,
+    957,
+    1143
+   ]
+  }
+ },
+ "checkboxes": [
+  {
+   "group": "services_medical",
+   "option": "7 day Medical Screening",
+   "checked": false,
+   "bbox": [
+    63,
+    171,
+    77,
+    185
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "30 day Comprehensive Exam",
+   "checked": false,
+   "bbox": [
+    63,
+    205,
+    77,
+    219
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Emergency Room Visit",
+   "checked": false,
+   "bbox": [
+    63,
+    239,
+    77,
+    253
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Sick Visit",
+   "checked": false,
+   "bbox": [
+    63,
+    273,
+    77,
+    287
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Well Child Visit",
+   "checked": true,
+   "bbox": [
+    63,
+    307,
+    77,
+    321
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Immunization",
+   "checked": false,
+   "bbox": [
+    63,
+    341,
+    77,
+    355
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Follow-up (Describe below)",
+   "checked": false,
+   "bbox": [
+    63,
+    375,
+    77,
+    389
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Surgery",
+   "checked": false,
+   "bbox": [
+    63,
+    409,
+    77,
+    423
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Oral Exam/Cleaning",
+   "checked": true,
+   "bbox": [
+    295,
+    171,
+    309,
+    185
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Follow-Up",
+   "checked": true,
+   "bbox": [
+    295,
+    205,
+    309,
+    219
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Orthodontia (Braces)",
+   "checked": false,
+   "bbox": [
+    295,
+    239,
+    309,
+    253
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Surgery",
+   "checked": false,
+   "bbox": [
+    295,
+    273,
+    309,
+    287
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Psych Evaluation",
+   "checked": false,
+   "bbox": [
+    528,
+    170,
+    542,
+    184
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    528,
+    204,
+    542,
+    218
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Medication",
+   "checked": true,
+   "bbox": [
+    528,
+    238,
+    542,
+    252
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Crisis Evaluation",
+   "checked": true,
+   "bbox": [
+    528,
+    272,
+    542,
+    286
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Evaluation",
+   "checked": true,
+   "bbox": [
+    761,
+    170,
+    775,
+    184
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    761,
+    204,
+    775,
+    218
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Evaluation",
+   "checked": true,
+   "bbox": [
+    994,
+    169,
+    1008,
+    183
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    994,
+    203,
+    1008,
+    217
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "Yes",
+   "checked": true,
+   "bbox": [
+    615,
+    937,
+    629,
+    951
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "No",
+   "checked": false,
+   "bbox": [
+    705,
+    937,
+    719,
+    951
+   ]
+  }
+ ]
+}

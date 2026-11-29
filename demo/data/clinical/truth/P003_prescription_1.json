@@ -1,0 +1,83 @@
+{
+  "doc_type": "prescription",
+  "date": "2026-01-08",
+  "patient_name": "Jaspreet Khan",
+  "age": 61,
+  "sex": "Female",
+  "doctor": "Dr. Sameer Bhalla",
+  "clinic": "Healwell Multispeciality Clinic",
+  "opd_no": "OPD/2026/9505",
+  "vitals": {
+    "bp": "145/83",
+    "pulse": 77,
+    "temp": "98.6",
+    "spo2": 95,
+    "weight": 89
+  },
+  "complaint": "Routine follow-up, no fresh complaints",
+  "diagnoses": [
+    {
+      "description": "Atrial Fibrillation",
+      "icd10": "I48.91"
+    },
+    {
+      "description": "Coronary Artery Disease",
+      "icd10": "I25.10"
+    }
+  ],
+  "medications": [
+    {
+      "name": "Tab. Warf 5",
+      "brand": "Warf 5",
+      "generic": "warfarin",
+      "strength": "5 mg",
+      "dose": "1 tab",
+      "frequency": "0-0-1",
+      "timing": "same time daily",
+      "duration": "continue"
+    },
+    {
+      "name": "Tab. Metpure XL 25",
+      "brand": "Metpure XL 25",
+      "generic": "metoprolol",
+      "strength": "25 mg",
+      "dose": "1 tab",
+      "frequency": "1-0-0",
+      "timing": "after breakfast",
+      "duration": "continue"
+    },
+    {
+      "name": "Tab. Ecosprin 75",
+      "brand": "Ecosprin 75",
+      "generic": "aspirin",
+      "strength": "75 mg",
+      "dose": "1 tab",
+      "frequency": "0-1-0",
+      "timing": "after lunch",
+      "duration": "continue"
+    },
+    {
+      "name": "Tab. Clopilet 75",
+      "brand": "Clopilet 75",
+      "generic": "clopidogrel",
+      "strength": "75 mg",
+      "dose": "1 tab",
+      "frequency": "0-1-0",
+      "timing": "after lunch",
+      "duration": "continue"
+    },
+    {
+      "name": "Tab. Atorva 40",
+      "brand": "Atorva 40",
+      "generic": "atorvastatin",
+      "strength": "40 mg",
+      "dose": "1 tab",
+      "frequency": "0-0-1",
+      "timing": "after dinner",
+      "duration": "continue"
+    }
+  ],
+  "follow_up": "2026-01-15",
+  "generic_printed": false,
+  "patient_ref": "P003"
+}

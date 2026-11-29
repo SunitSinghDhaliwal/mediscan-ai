@@ -1,0 +1,444 @@
+{
+ "note": "Fixed demo set: the same images that were OCR'd with Unlimited-OCR on Kaggle (ocr_cache/unlimited).",
+ "forms": [
+  {
+   "id": "emr_0001",
+   "template": "patient_encounter_form",
+   "hand_font": "patrick"
+  },
+  {
+   "id": "emr_0002",
+   "template": "encounter_form_child",
+   "hand_font": "kalam"
+  },
+  {
+   "id": "emr_0003",
+   "template": "patient_encounter_form",
+   "hand_font": "architect"
+  },
+  {
+   "id": "emr_0004",
+   "template": "encounter_form_child",
+   "hand_font": "architect"
+  },
+  {
+   "id": "emr_0005",
+   "template": "patient_encounter_form",
+   "hand_font": "kalam"
+  },
+  {
+   "id": "emr_0006",
+   "template": "encounter_form_child",
+   "hand_font": "kalam"
+  },
+  {
+   "id": "emr_0007",
+   "template": "patient_encounter_form",
+   "hand_font": "kalam"
+  },
+  {
+   "id": "emr_0008",
+   "template": "encounter_form_child",
+   "hand_font": "caveat"
+  },
+  {
+   "id": "emr_0009",
+   "template": "patient_encounter_form",
+   "hand_font": "patrick"
+  },
+  {
+   "id": "emr_0010",
+   "template": "encounter_form_child",
+   "hand_font": "caveat"
+  },
+  {
+   "id": "emr_0011",
+   "template": "patient_encounter_form",
+   "hand_font": "kalam"
+  },
+  {
+   "id": "emr_0012",
+   "template": "encounter_form_child",
+   "hand_font": "caveat"
+  },
+  {
+   "id": "emr_0013",
+   "template": "patient_encounter_form",
+   "hand_font": "kalam"
+  },
+  {
+   "id": "emr_0014",
+   "template": "encounter_form_child",
+   "hand_font": "architect"
+  },
+  {
+   "id": "emr_0015",
+   "template": "patient_encounter_form",
+   "hand_font": "patrick"
+  },
+  {
+   "id": "emr_0016",
+   "template": "encounter_form_child",
+   "hand_font": "caveat"
+  },
+  {
+   "id": "emr_0017",
+   "template": "patient_encounter_form",
+   "hand_font": "oblique"
+  },
+  {
+   "id": "emr_0018",
+   "template": "encounter_form_child",
+   "hand_font": "patrick"
+  },
+  {
+   "id": "emr_0019",
+   "template": "patient_encounter_form",
+   "hand_font": "patrick"
+  },
+  {
+   "id": "emr_0020",
+   "template": "encounter_form_child",
+   "hand_font": "patrick"
+  },
+  {
+   "id": "emr_0021",
+   "template": "patient_encounter_form",
+   "hand_font": "kalam"
+  },
+  {
+   "id": "emr_0022",
+   "template": "encounter_form_child",
+   "hand_font": "kalam"
+  },
+  {
+   "id": "emr_0023",
+   "template": "patient_encounter_form",
+   "hand_font": "kalam"
+  },
+  {
+   "id": "emr_0024",
+   "template": "encounter_form_child",
+   "hand_font": "architect"
+  },
+  {
+   "id": "emr_0025",
+   "template": "patient_encounter_form",
+   "hand_font": "oblique"
+  },
+  {
+   "id": "emr_0026",
+   "template": "encounter_form_child",
+   "hand_font": "kalam"
+  },
+  {
+   "id": "emr_0027",
+   "template": "patient_encounter_form",
+   "hand_font": "kalam"
+  },
+  {
+   "id": "emr_0028",
+   "template": "encounter_form_child",
+   "hand_font": "oblique"
+  },
+  {
+   "id": "emr_0029",
+   "template": "patient_encounter_form",
+   "hand_font": "caveat"
+  },
+  {
+   "id": "emr_0030",
+   "template": "encounter_form_child",
+   "hand_font": "patrick"
+  },
+  {
+   "id": "emr_0031",
+   "template": "patient_encounter_form",
+   "hand_font": "architect"
+  },
+  {
+   "id": "emr_0032",
+   "template": "encounter_form_child",
+   "hand_font": "caveat"
+  },
+  {
+   "id": "emr_0033",
+   "template": "patient_encounter_form",
+   "hand_font": "kalam"
+  },
+  {
+   "id": "emr_0034",
+   "template": "encounter_form_child",
+   "hand_font": "kalam"
+  },
+  {
+   "id": "emr_0035",
+   "template": "patient_encounter_form",
+   "hand_font": "patrick"
+  },
+  {
+   "id": "emr_0036",
+   "template": "encounter_form_child",
+   "hand_font": "oblique"
+  },
+  {
+   "id": "emr_0037",
+   "template": "patient_encounter_form",
+   "hand_font": "caveat"
+  },
+  {
+   "id": "emr_0038",
+   "template": "encounter_form_child",
+   "hand_font": "kalam"
+  },
+  {
+   "id": "emr_0039",
+   "template": "patient_encounter_form",
+   "hand_font": "patrick"
+  },
+  {
+   "id": "emr_0040",
+   "template": "encounter_form_child",
+   "hand_font": "oblique"
+  }
+ ],
+ "clinical": [
+  {
+   "pid": "P001",
+   "name": "Simran Sharma",
+   "sex": "Female",
+   "dob": "1955-01-17",
+   "phone": "+91 865519 85518",
+   "conditions": [
+    "Type 2 Diabetes Mellitus",
+    "Essential Hypertension"
+   ],
+   "allergies": [
+    "Penicillin"
+   ],
+   "admission": null,
+   "blank_intake_fields": [],
+   "expected_alerts": [
+    "allergy: Penicillin vs Augmentin 625 Duo (amoxicillin)"
+   ],
+   "documents": [
+    "P001_intake_1.jpg",
+    "P001_lab_report_1.jpg",
+    "P001_prescription_1.jpg",
+    "P001_lab_report_2.jpg",
+    "P001_prescription_2.jpg",
+    "P001_lab_report_3.jpg"
+   ]
+  },
+  {
+   "pid": "P002",
+   "name": "Harjit Arora",
+   "sex": "Male",
+   "dob": "1981-09-17",
+   "phone": "+91 967793 95435",
+   "conditions": [
+    "Coronary Artery Disease",
+    "Gastro-oesophageal Reflux Disease"
+   ],
+   "allergies": [],
+   "admission": "Non-ST Elevation Myocardial Infarction (NSTEMI)",
+   "blank_intake_fields": [
+    "emergency_contact_phone",
+    "email"
+   ],
+   "expected_alerts": [
+    "interaction: clopidogrel + omeprazole"
+   ],
+   "documents": [
+    "P002_intake_1.jpg",
+    "P002_lab_report_1.jpg",
+    "P002_prescription_1.jpg",
+    "P002_lab_report_2.jpg",
+    "P002_prescription_2.jpg",
+    "P002_discharge_summary_1.jpg"
+   ]
+  },
+  {
+   "pid": "P003",
+   "name": "Jaspreet Khan",
+   "sex": "Female",
+   "dob": "1964-01-15",
+   "phone": "+91 757925 72087",
+   "conditions": [
+    "Atrial Fibrillation",
+    "Coronary Artery Disease"
+   ],
+   "allergies": [],
+   "admission": null,
+   "blank_intake_fields": [
+    "email"
+   ],
+   "expected_alerts": [
+    "interaction: warfarin + aspirin"
+   ],
+   "documents": [
+    "P003_intake_1.jpg",
+    "P003_lab_report_1.jpg",
+    "P003_prescription_1.jpg",
+    "P003_lab_report_2.jpg",
+    "P003_prescription_2.jpg"
+   ]
+  },
+  {
+   "pid": "P004",
+   "name": "Sneha Bhatia",
+   "sex": "Female",
+   "dob": "1973-06-26",
+   "phone": "+91 751848 99120",
+   "conditions": [
+    "Essential Hypertension",
+    "Heart Failure with reduced EF"
+   ],
+   "allergies": [],
+   "admission": "Acute Decompensated Heart Failure",
+   "blank_intake_fields": [
+    "policy_number"
+   ],
+   "expected_alerts": [
+    "interaction: telmisartan + spironolactone",
+    "lab: Serum Potassium high"
+   ],
+   "documents": [
+    "P004_intake_1.jpg",
+    "P004_lab_report_1.jpg",
+    "P004_prescription_1.jpg",
+    "P004_lab_report_2.jpg",
+    "P004_prescription_2.jpg",
+    "P004_discharge_summary_1.jpg",
+    "P004_lab_report_3.jpg"
+   ]
+  },
+  {
+   "pid": "P005",
+   "name": "Lakshmi Reddy",
+   "sex": "Female",
+   "dob": "1953-04-14",
+   "phone": "+91 978237 64519",
+   "conditions": [
+    "Dyslipidemia"
+   ],
+   "allergies": [],
+   "admission": null,
+   "blank_intake_fields": [],
+   "expected_alerts": [
+    "interaction: atorvastatin + clarithromycin"
+   ],
+   "documents": [
+    "P005_intake_1.jpg",
+    "P005_lab_report_1.jpg",
+    "P005_prescription_1.jpg",
+    "P005_lab_report_2.jpg",
+    "P005_prescription_2.jpg",
+    "P005_lab_report_3.jpg"
+   ]
+  },
+  {
+   "pid": "P006",
+   "name": "Joseph Verma",
+   "sex": "Male",
+   "dob": "1962-04-11",
+   "phone": "+91 726166 71262",
+   "conditions": [
+    "Hypothyroidism"
+   ],
+   "allergies": [
+    "Sulfa drugs"
+   ],
+   "admission": null,
+   "blank_intake_fields": [],
+   "expected_alerts": [
+    "allergy: Sulfa drugs vs Septran DS"
+   ],
+   "documents": [
+    "P006_intake_1.jpg",
+    "P006_lab_report_1.jpg",
+    "P006_prescription_1.jpg",
+    "P006_lab_report_2.jpg",
+    "P006_prescription_2.jpg",
+    "P006_lab_report_3.jpg"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "C101",
+   "problems": [
+    "missing_document"
+   ],
+   "documents": 6
+  },
+  {
+   "claim_id": "C102",
+   "problems": [
+    "missing_document"
+   ],
+   "documents": 6
+  },
+  {
+   "claim_id": "C103",
+   "problems": [
+    "diagnosis_mismatch"
+   ],
+   "documents": 7
+  },
+  {
+   "claim_id": "C104",
+   "problems": [],
+   "documents": 7
+  },
+  {
+   "claim_id": "C105",
+   "problems": [],
+   "documents": 7
+  },
+  {
+   "claim_id": "C106",
+   "problems": [
+    "missing_document"
+   ],
+   "documents": 6
+  },
+  {
+   "claim_id": "C107",
+   "problems": [],
+   "documents": 7
+  },
+  {
+   "claim_id": "C108",
+   "problems": [
+    "policy_inactive",
+    "claimed_exceeds_billed"
+   ],
+   "documents": 7
+  },
+  {
+   "claim_id": "C109",
+   "problems": [
+    "duplicate_bill"
+   ],
+   "documents": 7
+  },
+  {
+   "claim_id": "C110",
+   "problems": [],
+   "documents": 7
+  },
+  {
+   "claim_id": "C111",
+   "problems": [],
+   "documents": 7
+  },
+  {
+   "claim_id": "C112",
+   "problems": [
+    "bill_total_mismatch"
+   ],
+   "documents": 7
+  }
+ ]
+}

@@ -1,0 +1,629 @@
+{
+ "id": "emr_0012",
+ "template": "encounter_form_child",
+ "hand_font": "caveat",
+ "tick": "x",
+ "rotation": -0.24,
+ "values": {
+  "child_name": "Karan Sandhu",
+  "dob": "09/03/2024",
+  "date": "14/02/2026",
+  "diagnoses.1": "Iron deficiency anaemia",
+  "diagnoses.2": "",
+  "diagnoses.3": "",
+  "diagnoses.4": "",
+  "diagnoses.5": "",
+  "diagnoses.6": "",
+  "diagnoses.7": "",
+  "diagnoses.8": "",
+  "diagnoses.9": "",
+  "diagnoses": "Iron deficiency anaemia",
+  "procedures.1": "Dental X-ray",
+  "procedures.2": "Nebulisation given",
+  "procedures.3": "",
+  "procedures.4": "",
+  "procedures.5": "",
+  "procedures.6": "",
+  "procedures.7": "",
+  "procedures.8": "",
+  "procedures.9": "",
+  "procedures": "Dental X-ray; Nebulisation given",
+  "immunizations.1": "Typhoid conjugate",
+  "immunizations.2": "",
+  "immunizations.3": "",
+  "immunizations.4": "",
+  "immunizations.5": "",
+  "immunizations.6": "",
+  "immunizations.7": "",
+  "immunizations.8": "",
+  "immunizations.9": "",
+  "immunizations": "Typhoid conjugate",
+  "allergies.1": "Dust mites",
+  "allergies.2": "",
+  "allergies.3": "",
+  "allergies.4": "",
+  "allergies.5": "",
+  "allergies.6": "",
+  "allergies.7": "",
+  "allergies.8": "",
+  "allergies.9": "",
+  "allergies": "Dust mites",
+  "prescriptions.1": "",
+  "prescriptions.2": "",
+  "prescriptions.3": "",
+  "prescriptions.4": "",
+  "prescriptions.5": "",
+  "prescriptions.6": "",
+  "prescriptions.7": "",
+  "prescriptions.8": "",
+  "prescriptions.9": "",
+  "prescriptions": "",
+  "followup_detail": "Refer to ENT for hearing review",
+  "other_info": "",
+  "provider_signature": "Imran Nair",
+  "provider_name": "Imran Nair",
+  "facility": "Arogya Family Clinic",
+  "telephone": "+91 64571 42901",
+  "services_medical": [
+   "Sick Visit"
+  ],
+  "services_dental": [
+   "Orthodontia (Braces)"
+  ],
+  "services_behavioral": [
+   "Psych Evaluation"
+  ],
+  "services_vision": [
+   "Evaluation"
+  ],
+  "services_hearing": [],
+  "followup_needed": "Yes"
+ },
+ "fields": {
+  "child_name": {
+   "value": "Karan Sandhu",
+   "bbox": [
+    189,
+    102,
+    299,
+    120
+   ]
+  },
+  "dob": {
+   "value": "09/03/2024",
+   "bbox": [
+    597,
+    103,
+    693,
+    121
+   ]
+  },
+  "date": {
+   "value": "14/02/2026",
+   "bbox": [
+    899,
+    104,
+    993,
+    122
+   ]
+  },
+  "diagnoses.1": {
+   "value": "Iron deficiency anaemia",
+   "bbox": [
+    61,
+    468,
+    231,
+    488
+   ]
+  },
+  "diagnoses.2": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.3": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.4": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.5": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.6": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.7": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.8": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.9": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses": {
+   "value": "Iron deficiency anaemia",
+   "bbox": null
+  },
+  "procedures.1": {
+   "value": "Dental X-ray",
+   "bbox": [
+    61,
+    566,
+    157,
+    587
+   ]
+  },
+  "procedures.2": {
+   "value": "Nebulisation given",
+   "bbox": [
+    449,
+    566,
+    577,
+    588
+   ]
+  },
+  "procedures.3": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.4": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.5": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.6": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.7": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.8": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.9": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures": {
+   "value": "Dental X-ray; Nebulisation given",
+   "bbox": null
+  },
+  "immunizations.1": {
+   "value": "Typhoid conjugate",
+   "bbox": [
+    61,
+    664,
+    186,
+    684
+   ]
+  },
+  "immunizations.2": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.3": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.4": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.5": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.6": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.7": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.8": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.9": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations": {
+   "value": "Typhoid conjugate",
+   "bbox": null
+  },
+  "allergies.1": {
+   "value": "Dust mites",
+   "bbox": [
+    60,
+    762,
+    138,
+    779
+   ]
+  },
+  "allergies.2": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.3": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.4": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.5": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.6": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.7": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.8": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.9": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies": {
+   "value": "Dust mites",
+   "bbox": null
+  },
+  "prescriptions.1": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.2": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.3": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.4": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.5": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.6": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.7": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.8": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.9": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions": {
+   "value": "",
+   "bbox": null
+  },
+  "followup_detail": {
+   "value": "Refer to ENT for hearing review",
+   "bbox": [
+    63,
+    963,
+    294,
+    985
+   ]
+  },
+  "other_info": {
+   "value": "",
+   "bbox": null
+  },
+  "provider_signature": {
+   "value": "Imran Nair",
+   "bbox": [
+    215,
+    1093,
+    305,
+    1112
+   ]
+  },
+  "provider_name": {
+   "value": "Imran Nair",
+   "bbox": [
+    851,
+    1096,
+    941,
+    1114
+   ]
+  },
+  "facility": {
+   "value": "Arogya Family Clinic",
+   "bbox": [
+    135,
+    1128,
+    284,
+    1149
+   ]
+  },
+  "telephone": {
+   "value": "+91 64571 42901",
+   "bbox": [
+    826,
+    1134,
+    966,
+    1147
+   ]
+  }
+ },
+ "checkboxes": [
+  {
+   "group": "services_medical",
+   "option": "7 day Medical Screening",
+   "checked": false,
+   "bbox": [
+    67,
+    168,
+    81,
+    182
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "30 day Comprehensive Exam",
+   "checked": false,
+   "bbox": [
+    67,
+    202,
+    81,
+    216
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Emergency Room Visit",
+   "checked": false,
+   "bbox": [
+    66,
+    236,
+    80,
+    250
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Sick Visit",
+   "checked": true,
+   "bbox": [
+    66,
+    270,
+    80,
+    284
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Well Child Visit",
+   "checked": false,
+   "bbox": [
+    66,
+    304,
+    80,
+    318
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Immunization",
+   "checked": false,
+   "bbox": [
+    66,
+    338,
+    80,
+    352
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Follow-up (Describe below)",
+   "checked": false,
+   "bbox": [
+    66,
+    372,
+    80,
+    386
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Surgery",
+   "checked": false,
+   "bbox": [
+    66,
+    406,
+    80,
+    420
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Oral Exam/Cleaning",
+   "checked": false,
+   "bbox": [
+    299,
+    169,
+    313,
+    183
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    299,
+    203,
+    313,
+    217
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Orthodontia (Braces)",
+   "checked": true,
+   "bbox": [
+    298,
+    237,
+    312,
+    251
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Surgery",
+   "checked": false,
+   "bbox": [
+    298,
+    271,
+    312,
+    285
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Psych Evaluation",
+   "checked": true,
+   "bbox": [
+    532,
+    170,
+    546,
+    184
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    532,
+    204,
+    546,
+    218
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Medication",
+   "checked": false,
+   "bbox": [
+    531,
+    238,
+    545,
+    252
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Crisis Evaluation",
+   "checked": false,
+   "bbox": [
+    531,
+    272,
+    545,
+    286
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Evaluation",
+   "checked": true,
+   "bbox": [
+    765,
+    171,
+    779,
+    185
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    765,
+    205,
+    779,
+    219
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Evaluation",
+   "checked": false,
+   "bbox": [
+    998,
+    172,
+    1012,
+    186
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    998,
+    206,
+    1012,
+    220
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "Yes",
+   "checked": true,
+   "bbox": [
+    614,
+    937,
+    629,
+    951
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "No",
+   "checked": false,
+   "bbox": [
+    704,
+    937,
+    719,
+    951
+   ]
+  }
+ ]
+}

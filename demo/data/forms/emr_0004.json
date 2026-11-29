@@ -1,0 +1,637 @@
+{
+ "id": "emr_0004",
+ "template": "encounter_form_child",
+ "hand_font": "architect",
+ "tick": "x",
+ "rotation": -0.625,
+ "values": {
+  "child_name": "Naveen Malhotra",
+  "dob": "10/09/2021",
+  "date": "12/06/2025",
+  "diagnoses.1": "Iron deficiency anaemia",
+  "diagnoses.2": "",
+  "diagnoses.3": "",
+  "diagnoses.4": "",
+  "diagnoses.5": "",
+  "diagnoses.6": "",
+  "diagnoses.7": "",
+  "diagnoses.8": "",
+  "diagnoses.9": "",
+  "diagnoses": "Iron deficiency anaemia",
+  "procedures.1": "Strep test - negative",
+  "procedures.2": "Vision test 6/9 both eyes",
+  "procedures.3": "",
+  "procedures.4": "",
+  "procedures.5": "",
+  "procedures.6": "",
+  "procedures.7": "",
+  "procedures.8": "",
+  "procedures.9": "",
+  "procedures": "Strep test - negative; Vision test 6/9 both eyes",
+  "immunizations.1": "Hepatitis B",
+  "immunizations.2": "",
+  "immunizations.3": "",
+  "immunizations.4": "",
+  "immunizations.5": "",
+  "immunizations.6": "",
+  "immunizations.7": "",
+  "immunizations.8": "",
+  "immunizations.9": "",
+  "immunizations": "Hepatitis B",
+  "allergies.1": "Penicillin",
+  "allergies.2": "",
+  "allergies.3": "",
+  "allergies.4": "",
+  "allergies.5": "",
+  "allergies.6": "",
+  "allergies.7": "",
+  "allergies.8": "",
+  "allergies.9": "",
+  "allergies": "Penicillin",
+  "prescriptions.1": "Methylphenidate 5mg OD",
+  "prescriptions.2": "",
+  "prescriptions.3": "",
+  "prescriptions.4": "",
+  "prescriptions.5": "",
+  "prescriptions.6": "",
+  "prescriptions.7": "",
+  "prescriptions.8": "",
+  "prescriptions.9": "",
+  "prescriptions": "Methylphenidate 5mg OD",
+  "followup_detail": "Refer to ENT for hearing review",
+  "other_info": "",
+  "provider_signature": "Aarav Saini",
+  "provider_name": "Aarav Saini",
+  "facility": "Arogya Family Clinic",
+  "telephone": "+91 97129 50422",
+  "services_medical": [
+   "Emergency Room Visit",
+   "Immunization"
+  ],
+  "services_dental": [
+   "Oral Exam/Cleaning"
+  ],
+  "services_behavioral": [
+   "Psych Evaluation",
+   "Medication"
+  ],
+  "services_vision": [
+   "Evaluation",
+   "Follow-Up"
+  ],
+  "services_hearing": [],
+  "followup_needed": "Yes"
+ },
+ "fields": {
+  "child_name": {
+   "value": "Naveen Malhotra",
+   "bbox": [
+    194,
+    96,
+    325,
+    112
+   ]
+  },
+  "dob": {
+   "value": "10/09/2021",
+   "bbox": [
+    601,
+    101,
+    683,
+    114
+   ]
+  },
+  "date": {
+   "value": "12/06/2025",
+   "bbox": [
+    904,
+    104,
+    995,
+    118
+   ]
+  },
+  "diagnoses.1": {
+   "value": "Iron deficiency anaemia",
+   "bbox": [
+    64,
+    461,
+    239,
+    483
+   ]
+  },
+  "diagnoses.2": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.3": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.4": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.5": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.6": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.7": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.8": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses.9": {
+   "value": "",
+   "bbox": null
+  },
+  "diagnoses": {
+   "value": "Iron deficiency anaemia",
+   "bbox": null
+  },
+  "procedures.1": {
+   "value": "Strep test - negative",
+   "bbox": [
+    63,
+    562,
+    219,
+    580
+   ]
+  },
+  "procedures.2": {
+   "value": "Vision test 6/9 both eyes",
+   "bbox": [
+    451,
+    564,
+    639,
+    585
+   ]
+  },
+  "procedures.3": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.4": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.5": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.6": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.7": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.8": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures.9": {
+   "value": "",
+   "bbox": null
+  },
+  "procedures": {
+   "value": "Strep test - negative; Vision test 6/9 both eyes",
+   "bbox": null
+  },
+  "immunizations.1": {
+   "value": "Hepatitis B",
+   "bbox": [
+    62,
+    658,
+    141,
+    676
+   ]
+  },
+  "immunizations.2": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.3": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.4": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.5": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.6": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.7": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.8": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations.9": {
+   "value": "",
+   "bbox": null
+  },
+  "immunizations": {
+   "value": "Hepatitis B",
+   "bbox": null
+  },
+  "allergies.1": {
+   "value": "Penicillin",
+   "bbox": [
+    61,
+    758,
+    118,
+    769
+   ]
+  },
+  "allergies.2": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.3": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.4": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.5": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.6": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.7": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.8": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies.9": {
+   "value": "",
+   "bbox": null
+  },
+  "allergies": {
+   "value": "Penicillin",
+   "bbox": null
+  },
+  "prescriptions.1": {
+   "value": "Methylphenidate 5mg OD",
+   "bbox": [
+    59,
+    853,
+    241,
+    875
+   ]
+  },
+  "prescriptions.2": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.3": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.4": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.5": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.6": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.7": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.8": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions.9": {
+   "value": "",
+   "bbox": null
+  },
+  "prescriptions": {
+   "value": "Methylphenidate 5mg OD",
+   "bbox": null
+  },
+  "followup_detail": {
+   "value": "Refer to ENT for hearing review",
+   "bbox": [
+    62,
+    957,
+    316,
+    979
+   ]
+  },
+  "other_info": {
+   "value": "",
+   "bbox": null
+  },
+  "provider_signature": {
+   "value": "Aarav Saini",
+   "bbox": [
+    213,
+    1089,
+    299,
+    1103
+   ]
+  },
+  "provider_name": {
+   "value": "Aarav Saini",
+   "bbox": [
+    849,
+    1096,
+    936,
+    1110
+   ]
+  },
+  "facility": {
+   "value": "Arogya Family Clinic",
+   "bbox": [
+    132,
+    1123,
+    291,
+    1144
+   ]
+  },
+  "telephone": {
+   "value": "+91 97129 50422",
+   "bbox": [
+    823,
+    1131,
+    954,
+    1144
+   ]
+  }
+ },
+ "checkboxes": [
+  {
+   "group": "services_medical",
+   "option": "7 day Medical Screening",
+   "checked": false,
+   "bbox": [
+    71,
+    164,
+    85,
+    178
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "30 day Comprehensive Exam",
+   "checked": false,
+   "bbox": [
+    71,
+    198,
+    85,
+    212
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Emergency Room Visit",
+   "checked": true,
+   "bbox": [
+    70,
+    232,
+    84,
+    246
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Sick Visit",
+   "checked": false,
+   "bbox": [
+    70,
+    266,
+    84,
+    280
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Well Child Visit",
+   "checked": false,
+   "bbox": [
+    70,
+    300,
+    84,
+    314
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Immunization",
+   "checked": true,
+   "bbox": [
+    69,
+    334,
+    83,
+    348
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Follow-up (Describe below)",
+   "checked": false,
+   "bbox": [
+    69,
+    368,
+    83,
+    382
+   ]
+  },
+  {
+   "group": "services_medical",
+   "option": "Surgery",
+   "checked": false,
+   "bbox": [
+    68,
+    402,
+    83,
+    416
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Oral Exam/Cleaning",
+   "checked": true,
+   "bbox": [
+    303,
+    166,
+    317,
+    180
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    303,
+    200,
+    317,
+    214
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Orthodontia (Braces)",
+   "checked": false,
+   "bbox": [
+    302,
+    234,
+    316,
+    248
+   ]
+  },
+  {
+   "group": "services_dental",
+   "option": "Surgery",
+   "checked": false,
+   "bbox": [
+    302,
+    268,
+    316,
+    282
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Psych Evaluation",
+   "checked": true,
+   "bbox": [
+    536,
+    169,
+    550,
+    183
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    536,
+    203,
+    550,
+    217
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Medication",
+   "checked": true,
+   "bbox": [
+    535,
+    237,
+    549,
+    251
+   ]
+  },
+  {
+   "group": "services_behavioral",
+   "option": "Crisis Evaluation",
+   "checked": false,
+   "bbox": [
+    535,
+    271,
+    549,
+    285
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Evaluation",
+   "checked": true,
+   "bbox": [
+    769,
+    171,
+    783,
+    186
+   ]
+  },
+  {
+   "group": "services_vision",
+   "option": "Follow-Up",
+   "checked": true,
+   "bbox": [
+    769,
+    205,
+    783,
+    220
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Evaluation",
+   "checked": false,
+   "bbox": [
+    1002,
+    174,
+    1016,
+    188
+   ]
+  },
+  {
+   "group": "services_hearing",
+   "option": "Follow-Up",
+   "checked": false,
+   "bbox": [
+    1002,
+    208,
+    1016,
+    222
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "Yes",
+   "checked": true,
+   "bbox": [
+    614,
+    937,
+    628,
+    951
+   ]
+  },
+  {
+   "group": "followup_needed",
+   "option": "No",
+   "checked": false,
+   "bbox": [
+    704,
+    938,
+    718,
+    952
+   ]
+  }
+ ]
+}
