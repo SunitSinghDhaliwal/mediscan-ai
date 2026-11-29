@@ -21,7 +21,8 @@ src, out = Path(sys.argv[1]), Path(sys.argv[2])
 MODEL = sys.argv[3] if len(sys.argv) > 3 else "baidu/Unlimited-OCR"
 out.mkdir(parents=True, exist_ok=True)
 major, _ = torch.cuda.get_device_capability(0)
-dtype = torch.bfloat16 if major >= 8 else torch.float16
+# T4/P100 have no bfloat16, and in float16 the model fails (masked_scatter_: Half vs Float), so use float32
+dtype = torch.bfloat16 if major >= 8 else torch.float32
 print("GPU", torch.cuda.get_device_name(0), dtype, flush=True)
 tok = AutoTokenizer.from_pretrained(MODEL, trust_remote_code=True)
 model = AutoModel.from_pretrained(MODEL, trust_remote_code=True, use_safetensors=True, torch_dtype=dtype).eval().cuda()

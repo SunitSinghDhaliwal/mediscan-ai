@@ -42,7 +42,8 @@ for name in DEMO:
     if hit:
         files.append(hit)
 
-dtype = torch.bfloat16 if torch.cuda.get_device_capability(0)[0] >= 8 else torch.float16
+# T4/P100 have no bfloat16, and in float16 the model fails (masked_scatter_: Half vs Float), so use float32
+dtype = torch.bfloat16 if torch.cuda.get_device_capability(0)[0] >= 8 else torch.float32
 print("GPU", torch.cuda.get_device_name(0), dtype, flush=True)
 t = time.time()
 tok = AutoTokenizer.from_pretrained("baidu/Unlimited-OCR", trust_remote_code=True)
