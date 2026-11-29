@@ -84,6 +84,8 @@ MEDS = {m.brand: m for m in [
     Med("Ondem 4", "ondansetron", "4 mg", "Tab."),
     Med("Sorbitrate 5", "isosorbide dinitrate", "5 mg", "Tab."),
     Med("Shelcal 500", "calcium carbonate + vitamin d3", "500 mg / 250 IU", "Tab."),
+    Med("Moxicip Eye Drops", "moxifloxacin", "0.5%", "Drops"),
+    Med("Pred Forte Eye Drops", "prednisolone acetate", "1%", "Drops"),
 ]}
 
 
@@ -314,4 +316,25 @@ ADMISSIONS = {
         "meds": [Order("Dolo 650", "1-1-1", "after food", "5 days"),
                  Order("Ondem 4", "SOS", "for vomiting", "3 days")],
     },
+    "appendicitis": {
+        "diagnosis": "Acute Appendicitis", "icd10": "K35.80", "days": 3,
+        "complaint": "pain in right lower abdomen with vomiting and low grade fever for 1 day",
+        "course": "USG abdomen showed inflamed appendix of 9 mm with periappendiceal fluid. Laparoscopic "
+                  "appendicectomy was done under general anaesthesia. Post operative period was uneventful. "
+                  "Patient tolerated oral diet on day 1 and was ambulatory.",
+        "procedures": "Laparoscopic appendicectomy",
+        "meds": [Order("Taxim-O 200", "1-0-1", "after food", "5 days"),
+                 Order("Pan 40", "1-0-0", "before breakfast", "5 days"),
+                 Order("Dolo 650", "SOS", "for pain", "5 days")],
+    },
+    "cataract": {
+        "diagnosis": "Senile Cataract Right Eye", "icd10": "H25.9", "days": 1,
+        "complaint": "gradual painless diminution of vision in the right eye for 8 months",
+        "course": "Visual acuity right eye 6/36. Phacoemulsification with foldable intraocular lens implantation "
+                  "was done under local anaesthesia. Post operative vision 6/9. No complications.",
+        "procedures": "Phacoemulsification with IOL implantation (right eye)",
+        "meds": [Order("Moxicip Eye Drops", "1-1-1", "right eye", "14 days", "1 drop"),
+                 Order("Pred Forte Eye Drops", "1-1-1", "right eye", "21 days", "1 drop")],
+    },
 }
+

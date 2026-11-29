@@ -13,12 +13,14 @@ W, H = 1654, 2339  # A4 at 200 dpi
 MARGIN = 100
 INK = (25, 25, 30)
 
-_FONT_DIRS = [Path("C:/Windows/Fonts"), Path("/usr/share/fonts/truetype/msttcorefonts"),
+_BUNDLED = Path(__file__).resolve().parents[1] / "fonts"
+_FONT_DIRS = [_BUNDLED, Path("C:/Windows/Fonts"), Path("/usr/share/fonts/truetype/msttcorefonts"),
               Path("/System/Library/Fonts/Supplemental"), Path("/Library/Fonts")]
 _FONTS = {  # style -> candidate file names (Windows / Linux msttcorefonts / macOS)
-    "regular": ["arial.ttf", "Arial.ttf"],
-    "bold": ["arialbd.ttf", "Arial Bold.ttf", "Arial_Bold.ttf"],
-    "hand": ["comic.ttf", "Comic Sans MS.ttf", "Comic_Sans_MS.ttf"],
+    "regular": ["DejaVuSans.ttf", "arial.ttf", "Arial.ttf"],
+    "bold": ["DejaVuSans-Bold.ttf", "arialbd.ttf", "Arial Bold.ttf", "Arial_Bold.ttf"],
+    "hand": ["DejaVuSans-Oblique.ttf", "comic.ttf", "Comic Sans MS.ttf", "Comic_Sans_MS.ttf"],
+    "mono": ["DejaVuSansMono.ttf"],
 }
 _FALLBACK = {"regular": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
              "bold": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
