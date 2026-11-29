@@ -16,6 +16,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import cv2
+import numpy as np
 from rapidfuzz import fuzz
 
 from ..ocr import tesseract, unlimited
@@ -88,13 +89,15 @@ class Result:
         return {"doc_type": self.doc_type, "title": self.title, "fields": self.fields, "tables": self.tables,
                 "width": self.width, "height": self.height, "engine": self.engine, "ms": self.ms,
                 "confidence": self.confidence, "needs_review": self.needs_review,
-                "classification_conf": self.classification_conf}
+                "classification_conf": self.classification_conf,
+                "ocr_text": "\n".join(" ".join(w[0] for w in l["words"]) for l in self.ocr.get("lines", []))}
 
 
 class Engine:
     def __init__(self, ocr: str = "auto", unlimited_url: str = "http://127.0.0.1:8001",
-                 cache_dir: Path | None = None):
+                 cache_dir: Path | None = None, files_dir: Path | None = None):
         self.ocr = ocr
+        self.files_dir = files_dir  # "files": OCR text prepared earlier as <stem>.md (tests, offline demos)
         self.url = unlimited_url
         self.cache_dir = cache_dir
 
@@ -121,6 +124,13 @@ class Engine:
         if cached is not None:
             return cached
         name = self.engine_name()
+        if name == "files":
+            src = Path(self.files_dir or ".") / f"{Path(filename).stem}.md"
+            if not src.is_file():
+                raise FileNotFoundError(f"no prepared OCR output {src.name}")
+            page = unlimited.parse(src.read_text(encoding="utf-8"), w, h)
+            page.engine = "files"
+            return page
         if name == "unlimited":
             ok, buf = cv2.imencode(".png", img)
             return unlimited.run(buf.tobytes(), filename, self.url, w, h)
@@ -128,7 +138,12 @@ class Engine:
 
     def process(self, data: bytes, filename: str = "upload.jpg") -> Result:
         t0 = time.perf_counter()
-        img = load(data)[0]
+        try:
+            img = load(data)[0]
+        except ValueError:
+            if self.ocr != "files":
+                raise
+            img = np.full((1100, 850, 3), 255, np.uint8)  # prepared text, image not needed
         img, _ = deskew(img)
         # cached / GPU outputs refer to the original image, so OCR the bytes as uploaded when cached
         page = self.page_ocr(data, filename, img)

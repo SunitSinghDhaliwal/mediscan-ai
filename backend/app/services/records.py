@@ -48,7 +48,7 @@ def store_extraction(db: Session, doc: Document, result: dict, threshold: float)
     doc.ocr_engine = result.get("engine")
     doc.confidence = result.get("confidence")
     doc.ocr_ms = result.get("ms")
-    doc.ocr_text = "\n".join(" ".join(w[0] for w in l["words"]) for l in result.get("ocr", {}).get("lines", []))
+    doc.ocr_text = result.get("ocr_text") or "\n".join(" ".join(w[0] for w in l["words"]) for l in result.get("ocr", {}).get("lines", []))
     db.execute(delete(ExtractedField).where(ExtractedField.document_id == doc.id))
     low = 0
     for key, f in result["fields"].items():

@@ -42,3 +42,18 @@ def audit_log(db: Db, admin: Admin, limit: int = 200) -> list[dict]:
     names = {u.id: u.full_name for u in db.scalars(select(User))}
     return [{"id": a.id, "at": a.at.isoformat(), "user": names.get(a.user_id, "-"), "action": a.action,
              "entity": a.entity, "entity_id": a.entity_id, "detail": a.detail} for a in rows]
+
+
+@router.get("/system/rules")
+def policy_rules(user: CurrentUser) -> dict:
+    """The claim rules MediScan checks, so reviewers can see exactly what drives each finding."""
+    from mediscan.insurance import rules as R
+    return {
+        "initial_waiting_days": R.INITIAL_WAITING_DAYS, "ped_waiting_months": R.PED_WAITING_MONTHS,
+        "specific_waiting": [{"icd_prefix": k, "condition": v[0], "months": v[1]} for k, v in R.SPECIFIC_WAITING.items()],
+        "exclusions": [{"icd_prefix": k, "reason": v} for k, v in R.EXCLUDED_ICD.items()],
+        "non_payable": sorted(R.NON_PAYABLE), "room_categories": R.ROOM_CATEGORIES,
+        "required_docs": [{"type": t, "label": R.DOC_LABELS.get(t, t)} for t in sorted({d for v in R.REQUIRED_DOCS.values() for d in v})],
+        "plans": [{"insurer": p.insurer, "product": p.product, "sum_insured": p.sum_insured, "room_rent": p.room_rent,
+                   "room_cap": p.room_cap_per_day(), "copay_pct": p.copay_pct} for p in R.PLANS],
+    }

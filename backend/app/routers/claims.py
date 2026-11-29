@@ -49,7 +49,9 @@ def _detail(db, c: Claim, user: User) -> dict:
         "reviewer": (db.get(User, c.reviewer_id).full_name if c.reviewer_id else None),
         "documents_list": [{"id": d.id, "filename": d.filename, "doc_type": d.doc_type.value, "status": d.status.value,
                             "confidence": d.confidence, "low_conf_fields": d.low_conf_fields, "ocr_engine": d.ocr_engine,
-                            "title": (d.extraction or {}).get("title")} for d in docs],
+                            "title": (d.extraction or {}).get("title"), "width": (d.extraction or {}).get("width"),
+                            "height": (d.extraction or {}).get("height"),
+                            "date": d.document_date.isoformat() if d.document_date else None} for d in docs],
         "events": [{"at": e.at.isoformat(), "status": e.status, "note": e.note, "score": e.score,
                     "by": db.get(User, e.user_id).full_name if e.user_id else "System"} for e in c.events],
         "can_edit": c.status in EDITABLE and user.role in (Role.patient, Role.clinician, Role.admin),
@@ -203,7 +205,7 @@ def decide(claim_id: int, body: Decision, db: Db, user: Reviewer) -> dict:
     if new in (ClaimStatus.approved, ClaimStatus.rejected):
         c.decided_at = dt.datetime.now(dt.timezone.utc)
     db.add(ClaimEvent(claim_id=c.id, user_id=user.id, status=new.value, note=c.decision_note, score=c.score))
-    msg = {"approve": f"Claim {c.claim_no} approved" + (f" - Rs. {c.approved_amount:,.0f}" if c.approved_amount else ""),
+    msg = {"approve": f"Claim {c.claim_no} approved" + (f" - ₹{c.approved_amount:,.0f}" if c.approved_amount else ""),
            "reject": f"Claim {c.claim_no} rejected", "request_docs": f"More documents needed for claim {c.claim_no}"}
     svc.notify_patient(db, c, msg[body.decision], c.decision_note)
     audit(db, user, "claim_decision", "claim", c.id, decision=body.decision, score=c.score)

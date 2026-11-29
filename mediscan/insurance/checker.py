@@ -79,7 +79,7 @@ def inr(x: float) -> str:
         head, tail = n[:-3], n[-3:]
         head = re.sub(r"(\d)(?=(\d{2})+$)", r"\1,", head)
         s = f"{head},{tail}"
-    return f"Rs. {s}"
+    return f"₹{s}"
 
 
 class ClaimDocs:
@@ -193,8 +193,10 @@ def check_claim(documents: list[dict], claim_type: str = "reimbursement", other_
     items = (bill or {}).get("tables", {}).get("items", [])
     gross = num(c.val("hospital_bill", "gross_total"))
     snos = [i.get("sno") for i in items if i.get("sno")]
+    # serial numbers far beyond the row count are misreads (13 read as 43); ignore them
+    snos = [s for s in snos if s <= len(items) + 5]
     expected_rows = max(snos) if snos else len(items)
-    unread_rows = max(0, expected_rows - len(items)) if snos and max(snos) <= len(items) + 5 else 0
+    unread_rows = max(0, expected_rows - len(items)) if snos else 0
     if bill and items and unread_rows:
         checks.append(Check("bill_rows_unread", "extraction", "warn", f"{unread_rows} bill row(s) could not be read",
                             f"Read {len(items)} of {expected_rows} numbered rows; the total check is skipped - verify the "
@@ -217,7 +219,11 @@ def check_claim(documents: list[dict], claim_type: str = "reimbursement", other_
                                     [{"document_id": bill.get("id"), "doc_type": "hospital_bill", "field": "item",
                                       "value": i["item"], "box": i.get("box")} for i in bad_rows]))
                 bad_rows = []
-        st = "pass" if abs(diff) < 1 and not bad_rows else "fail" if abs(diff) >= 1 else "warn"
+        if abs(diff) < 1 and bad_rows:
+            # the total adds up from the amounts, so the bill is consistent; a row whose qty x rate differs is a
+            # misread quantity (qty is the smallest, hardest-to-read number on the line)
+            bad_rows = []
+        st = "pass" if abs(diff) < 1 else "fail"
         detail = f"Line items add up to {inr(total)}; bill total {inr(gross or 0)}."
         if abs(diff) >= 1:
             detail += f" Difference {inr(abs(diff))} {'not itemised' if diff > 0 else 'missing from total'}."

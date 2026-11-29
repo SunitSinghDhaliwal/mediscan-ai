@@ -13,5 +13,5 @@ if ($Reset -or -not (Test-Path ..\data\mediscan.db)) {
   New-Item -ItemType Directory -Force ..\data | Out-Null
   & ..\.venv\Scripts\python.exe -m app.seed --reset
 }
-Write-Host "Open http://127.0.0.1:8000  (doctor@ / reviewer@ / admin@mediscan.local, simran@patient.local - password mediscan123)"
+Write-Host "Open http://127.0.0.1:8000  (doctor@ / reviewer@ / admin@mediscan.local, patient@mediscan.local - password mediscan123)"
 & ..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 0.0.0.0 --port 8000

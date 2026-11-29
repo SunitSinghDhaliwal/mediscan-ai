@@ -65,7 +65,7 @@ export function liveEvents(onEvent) {
   return () => { closed = true; ws && ws.close(); };
 }
 
-export const inr = (n) => (n == null ? "-" : "Rs. " + Math.round(n).toLocaleString("en-IN"));
+export const inr = (n) => (n == null ? "-" : "₹" + Math.round(n).toLocaleString("en-IN"));
 export const pct = (n) => (n == null ? "-" : `${Math.round(n * 100)}%`);
 export const fmtDate = (s) => {
   if (!s) return "-";
@@ -88,8 +88,8 @@ export const DOC_TITLES = {
   intake: "Intake form", prescription: "Prescription", unknown: "Unknown document",
 };
 export const STATUS_LABEL = {
-  queued: "Queued", ocr_running: "Reading", extracting: "Extracting", needs_review: "Needs review",
-  approved: "Approved", failed: "Failed",
-  draft: "Draft", incomplete: "Needs documents", under_review: "Under review", docs_requested: "Documents requested",
-  rejected: "Rejected",
+  queued: "Queued", ocr_running: "Reading", extracting: "Extracting", needs_review: "To check",
+  approved: "Signed off", failed: "Couldn't read",
+  draft: "Draft", incomplete: "Papers missing", under_review: "With the insurer", docs_requested: "Paper requested",
+  rejected: "Rejected", claim_approved: "Approved",
 };

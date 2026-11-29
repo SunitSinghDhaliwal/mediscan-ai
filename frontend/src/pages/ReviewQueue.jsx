@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { ago, api, DOC_TITLES, liveEvents, pct } from "../api.js";
-import { Loading, StatusPill } from "../components/bits.jsx";
+import { Link, useNavigate } from "react-router-dom";
+import { ago, api, DOC_TITLES, liveEvents } from "../api.js";
+import { engineName, Loading } from "../components/bits.jsx";
 
 const CLINICAL = new Set(["intake", "prescription", "lab_report", "discharge_summary", "patient_encounter_form", "encounter_form_child", "unknown"]);
 
@@ -17,46 +17,49 @@ export default function ReviewQueue() {
   useEffect(() => { load(); return liveEvents(() => load()); }, []);
   if (!docs) return <Loading />;
   const busy = docs.filter((d) => ["queued", "ocr_running", "extracting"].includes(d.status));
-  const waiting = docs.filter((d) => d.status === "needs_review" || d.status === "failed")
-    .filter((d) => (tab === "clinical" ? CLINICAL.has(d.doc_type) : !CLINICAL.has(d.doc_type)))
-    .sort((a, b) => (b.low_conf_fields || 0) - (a.low_conf_fields || 0));
+  const all = docs.filter((d) => d.status === "needs_review" || d.status === "failed");
+  const waiting = all.filter((d) => (tab === "clinical" ? CLINICAL.has(d.doc_type) : !CLINICAL.has(d.doc_type)))
+    .sort((a, b) => (!a.patient_id - !b.patient_id) || (b.low_conf_fields || 0) - (a.low_conf_fields || 0));
+  const nClin = all.filter((d) => CLINICAL.has(d.doc_type)).length;
   return (
     <>
-      <div className="topbar" style={{ paddingRight: 60 }}>
+      <div className="head">
         <div>
-          <h1>Review queue</h1>
-          <div className="muted small" style={{ marginTop: 4 }}>Extracted documents waiting for a clinician. Nothing reaches a patient record until it's approved here.</div>
+          <h1>Papers to check</h1>
+          <p className="lede">Nothing reaches a patient record until someone signs it off here. Papers with values to check are at the top.</p>
         </div>
+        <Link className="btn primary" to="/upload">Upload papers</Link>
       </div>
-      {busy.length > 0 && <div className="notice warn">{busy.length} document(s) being read right now...</div>}
-      <section className="card flush">
-        <div className="card-head">
-          <div className="chips">
-            <button className={"chip" + (tab === "clinical" ? " on" : "")} onClick={() => setTab("clinical")}>Clinical documents</button>
-            <button className={"chip" + (tab === "insurance" ? " on" : "")} onClick={() => setTab("insurance")}>Insurance documents</button>
-          </div>
-          <span className="muted small">{waiting.length} waiting</span>
-        </div>
-        <div className="table-wrap">
-          <table className="list" style={{ minWidth: 720 }}>
-            <thead><tr><th>Document</th><th>Patient</th><th>Engine</th><th>Confidence</th><th>To check</th><th>Status</th><th>Uploaded</th></tr></thead>
-            <tbody>
-              {waiting.map((d) => (
-                <tr key={d.id} className="click" onClick={() => nav(`/documents/${d.id}`)}>
-                  <td><span style={{ fontWeight: 500, color: "var(--accent)" }}>{DOC_TITLES[d.doc_type]}</span><div className="tiny muted">{d.filename}</div></td>
-                  <td>{d.patient_id ? patients[d.patient_id]?.full_name || `#${d.patient_id}` : <span className="pill warn">Not linked</span>}</td>
-                  <td className="small muted">{d.ocr_engine || "-"}</td>
-                  <td>{pct(d.confidence)}</td>
-                  <td>{d.low_conf_fields ? <span className="pill warn">{d.low_conf_fields} field{d.low_conf_fields > 1 ? "s" : ""}</span> : <span className="pill ok">none</span>}</td>
-                  <td><StatusPill status={d.status} /></td>
-                  <td className="muted small">{ago(d.created_at)}</td>
-                </tr>
-              ))}
-              {waiting.length === 0 && <tr><td colSpan={7} className="muted">Nothing waiting. New uploads appear here as soon as they're read.</td></tr>}
-            </tbody>
-          </table>
-        </div>
-      </section>
+      {busy.length > 0 && <div className="notice info">Reading {busy.length} {busy.length === 1 ? "paper" : "papers"} right now. They'll appear here when done.</div>}
+      <div className="seg" role="tablist" style={{ alignSelf: "flex-start" }}>
+        <button role="tab" aria-selected={tab === "clinical"} className={tab === "clinical" ? "on" : ""} onClick={() => setTab("clinical")}>Clinical papers ({nClin})</button>
+        <button role="tab" aria-selected={tab === "insurance"} className={tab === "insurance" ? "on" : ""} onClick={() => setTab("insurance")}>Insurance papers ({all.length - nClin})</button>
+      </div>
+      <div className="table-wrap">
+        <table className="list" style={{ minWidth: 760 }}>
+          <thead><tr><th>Paper</th><th>Patient</th><th>To check</th><th>Read by</th><th>Uploaded</th></tr></thead>
+          <tbody>
+            {waiting.map((d) => (
+              <tr key={d.id} className="click" onClick={() => nav(`/documents/${d.id}`)}>
+                <td>
+                  <div className="row" style={{ gap: 12, flexWrap: "nowrap" }}>
+                    <span className="thumb" style={{ width: 30, height: 38, flex: "0 0 30px" }} />
+                    <div><Link to={`/documents/${d.id}`} onClick={(e) => e.stopPropagation()} style={{ fontWeight: 700, textDecoration: "none" }}>{DOC_TITLES[d.doc_type]}</Link>
+                      <div className="tiny muted">{d.filename}</div></div>
+                  </div>
+                </td>
+                <td>{d.patient_id ? patients[d.patient_id]?.full_name || "Patient" : <span className="pill warn">Not matched</span>}</td>
+                <td>{d.status === "failed" ? <span className="pill crit">Couldn't read</span>
+                  : d.low_conf_fields ? <span style={{ color: "var(--amber)", fontWeight: 600 }}>{d.low_conf_fields} {d.low_conf_fields === 1 ? "value" : "values"}</span>
+                  : <span style={{ color: "var(--ok)", fontWeight: 600 }}>Read cleanly</span>}</td>
+                <td className="muted small">{engineName(d.ocr_engine)}</td>
+                <td className="muted small">{ago(d.created_at)}</td>
+              </tr>
+            ))}
+            {waiting.length === 0 && <tr><td colSpan={5} className="muted" style={{ padding: "28px 0" }}>Nothing waiting. New uploads appear here as soon as they're read.</td></tr>}
+          </tbody>
+        </table>
+      </div>
     </>
   );
 }

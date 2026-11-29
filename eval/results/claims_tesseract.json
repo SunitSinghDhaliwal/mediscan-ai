@@ -1,30 +1,30 @@
 {
- "caught": 21,
- "planted": 21,
+ "caught": 26,
+ "planted": 29,
  "by_problem": {
   "missing_document": [
+   5,
+   5
+  ],
+  "name_mismatch": [
+   1,
+   1
+  ],
+  "date_outside_window": [
    4,
    4
   ],
-  "name_mismatch": [
-   2,
-   2
-  ],
-  "date_outside_window": [
-   2,
-   2
-  ],
   "bill_total_mismatch": [
-   2,
-   2
+   1,
+   3
   ],
   "claimed_exceeds_billed": [
-   2,
-   2
+   1,
+   1
   ],
   "room_rent_over_cap": [
-   2,
-   2
+   4,
+   4
   ],
   "waiting_period": [
    1,
@@ -35,96 +35,87 @@
    2
   ],
   "diagnosis_mismatch": [
-   2,
-   2
-  ],
-  "duplicate_bill": [
    1,
    1
   ],
+  "duplicate_bill": [
+   6,
+   6
+  ],
   "unsupported_drug": [
-   1,
+   0,
    1
   ]
  },
  "false_alarms": {
-  "bill_maths": 20,
-  "drugs_supported": 3,
-  "ped_waiting": 3,
-  "receipt_bill_no": 4,
-  "policy_no": 2
+  "bill_rows_unread": 12,
+  "bill_maths": 2,
+  "policy_no": 1,
+  "receipt_bill_no": 5
  },
  "rows": [
   [
    "C101",
+   [],
+   95,
+   "ready",
    [
-    "missing_document"
-   ],
-   88,
-   "incomplete",
-   [
-    "bill_maths",
-    "drugs_supported"
+    "bill_rows_unread"
    ]
   ],
   [
    "C102",
-   [
-    "missing_document"
-   ],
-   88,
-   "incomplete",
-   [
-    "bill_maths",
-    "drugs_supported"
-   ]
+   [],
+   99,
+   "ready",
+   []
   ],
   [
    "C103",
    [
-    "diagnosis_mismatch"
+    "policy_inactive"
    ],
-   77,
+   79,
    "manual_review",
-   [
-    "bill_maths"
-   ]
+   []
   ],
   [
    "C104",
    [],
-   89,
-   "manual_review",
+   97,
+   "ready",
    [
-    "bill_maths"
+    "bill_rows_unread"
    ]
   ],
   [
    "C105",
-   [],
-   96,
+   [
+    "bill_total_mismatch"
+   ],
+   97,
    "ready",
    [
-    "bill_maths"
+    "bill_rows_unread"
    ]
   ],
   [
    "C106",
    [
-    "missing_document"
+    "room_rent_over_cap",
+    "bill_total_mismatch"
    ],
-   76,
-   "incomplete",
-   [
-    "drugs_supported",
-    "ped_waiting"
-   ]
+   85,
+   "manual_review",
+   []
   ],
   [
    "C107",
-   [],
-   96,
-   "ready",
+   [
+    "policy_inactive"
+   ],
+   69,
+   "manual_review",
    [
     "bill_maths"
    ]
@@ -132,14 +123,12 @@
   [
    "C108",
    [
-    "policy_inactive",
-    "claimed_exceeds_billed"
+    "date_outside_window"
    ],
-   70,
+   89,
    "manual_review",
    [
-    "bill_maths",
-    "ped_waiting"
+    "bill_rows_unread"
    ]
   ],
   [
@@ -147,107 +136,110 @@
    [
     "duplicate_bill"
    ],
-   76,
+   77,
    "manual_review",
    [
-    "bill_maths"
+    "bill_rows_unread"
    ]
   ],
   [
    "C110",
-   [],
-   89,
-   "manual_review",
    [
-    "bill_maths"
-   ]
+    "duplicate_bill"
+   ],
+   79,
+   "manual_review",
+   []
   ],
   [
    "C111",
-   [],
-   99,
+   [
+    "room_rent_over_cap"
+   ],
+   91,
    "ready",
-   []
+   [
+    "bill_rows_unread"
+   ]
   ],
   [
    "C112",
    [
-    "bill_total_mismatch"
+    "missing_document",
+    "claimed_exceeds_billed"
    ],
-   85,
-   "manual_review",
-   [
-    "receipt_bill_no"
-   ]
+   87,
+   "incomplete",
+   []
   ],
   [
    "C113",
-   [],
-   90,
+   [
+    "bill_total_mismatch",
+    "date_outside_window"
+   ],
+   89,
    "manual_review",
+   [
+    "bill_rows_unread"
+   ]
+  ],
+  [
+   "C114",
+   [
+    "unsupported_drug",
+    "room_rent_over_cap"
+   ],
+   91,
+   "ready",
+   [
+    "bill_rows_unread"
+   ]
+  ],
+  [
+   "C115",
+   [
+    "waiting_period",
+    "missing_document"
+   ],
+   63,
+   "incomplete",
    [
     "bill_maths",
     "policy_no"
    ]
   ],
   [
-   "C114",
-   [
-    "room_rent_over_cap",
-    "waiting_period"
-   ],
-   76,
-   "manual_review",
-   [
-    "bill_maths",
-    "ped_waiting"
-   ]
-  ],
-  [
-   "C115",
-   [
-    "unsupported_drug"
-   ],
-   94,
-   "ready",
-   [
-    "bill_maths"
-   ]
-  ],
-  [
    "C116",
    [
-    "room_rent_over_cap"
+    "missing_document",
+    "date_outside_window"
    ],
-   88,
-   "manual_review",
+   77,
+   "incomplete",
    [
-    "bill_maths",
+    "bill_rows_unread",
     "receipt_bill_no"
    ]
   ],
   [
    "C117",
    [
-    "diagnosis_mismatch",
-    "policy_inactive"
+    "duplicate_bill"
    ],
-   64,
+   79,
    "manual_review",
-   [
-    "bill_maths"
-   ]
+   []
   ],
   [
    "C118",
    [
-    "claimed_exceeds_billed",
-    "missing_document"
+    "date_outside_window"
    ],
-   84,
-   "incomplete",
+   87,
+   "manual_review",
    [
-    "bill_maths"
+    "receipt_bill_no"
    ]
   ],
   [
@@ -260,21 +252,19 @@
   [
    "C120",
    [],
-   96,
+   99,
    "ready",
-   [
-    "bill_maths"
-   ]
+   []
   ],
   [
    "C121",
    [
-    "name_mismatch"
+    "room_rent_over_cap"
    ],
-   92,
+   91,
    "ready",
    [
-    "bill_maths"
+    "bill_rows_unread"
    ]
   ],
   [
@@ -287,13 +277,13 @@
   [
    "C123",
    [
-    "date_outside_window",
-    "bill_total_mismatch"
+    "diagnosis_mismatch",
+    "duplicate_bill"
    ],
-   75,
+   63,
    "manual_review",
    [
-    "policy_no"
+    "bill_rows_unread"
    ]
   ],
   [
@@ -306,26 +296,6 @@
   [
    "C125",
    [],
-   96,
-   "ready",
-   [
-    "bill_maths"
-   ]
-  ],
-  [
-   "C126",
-   [
-    "name_mismatch"
-   ],
-   92,
-   "ready",
-   [
-    "bill_maths"
-   ]
-  ],
-  [
-   "C127",
-   [],
    95,
    "manual_review",
    [
@@ -333,29 +303,51 @@
    ]
   ],
   [
-   "C128",
-   [],
-   85,
+   "C126",
+   [
+    "duplicate_bill"
+   ],
+   75,
    "manual_review",
    [
-    "bill_maths",
     "receipt_bill_no"
    ]
   ],
   [
-   "C129",
-   [
-    "date_outside_window"
-   ],
-   91,
+   "C127",
+   [],
+   93,
    "manual_review",
+   [
+    "bill_rows_unread",
+    "receipt_bill_no"
+   ]
+  ],
+  [
+   "C128",
+   [
+    "missing_document",
+    "duplicate_bill"
+   ],
+   71,
+   "incomplete",
+   []
+  ],
+  [
+   "C129",
+   [],
+   99,
+   "ready",
    []
   ],
   [
    "C130",
-   [],
-   99,
-   "ready",
+   [
+    "missing_document",
+    "name_mismatch"
+   ],
+   89,
+   "incomplete",
    []
   ]
  ]

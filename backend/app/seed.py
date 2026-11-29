@@ -5,7 +5,8 @@ claims in every state. From backend/:
 
 Documents go through the real pipeline (OCR + extraction; GPU results from ocr_cache/ when present).
 Demo logins (password for all: mediscan123):
-    admin@mediscan.local, doctor@mediscan.local, reviewer@mediscan.local, <first name>@patient.local
+    admin@mediscan.local, doctor@mediscan.local, reviewer@mediscan.local, patient@mediscan.local
+    (the first claim's patient), and <first name>@patient.local for the clinical demo patients
 """
 from __future__ import annotations
 
@@ -132,7 +133,9 @@ def main() -> None:
                 db.add(p)
                 db.flush()
                 p.mrn = f"MS{p.id:06d}"
-                user(db, f"{pt['name'].split()[0].lower()}.{p.id}@patient.local", pt["name"], Role.patient, p.id)
+                # the first claim's patient gets the easy demo login (their claim is waiting on a paper)
+                email = "patient@mediscan.local" if k == 0 else f"{pt['name'].split()[0].lower()}.{p.id}@patient.local"
+                user(db, email, pt["name"], Role.patient, p.id)
             c = Claim(claim_no="tmp", patient_id=p.id, created_by=admin.id, claim_type="reimbursement")
             db.add(c)
             db.flush()

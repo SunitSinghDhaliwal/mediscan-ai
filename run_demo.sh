@@ -17,5 +17,5 @@ if [ "$1" = "--reset" ] || [ ! -f ../data/mediscan.db ]; then
   mkdir -p ../data
   python -m app.seed --reset
 fi
-echo "Open http://127.0.0.1:8000  (doctor@ / reviewer@ / admin@mediscan.local, simran@patient.local - password mediscan123)"
+echo "Open http://127.0.0.1:8000  (doctor@ / reviewer@ / admin@mediscan.local, patient@mediscan.local - password mediscan123)"
 exec uvicorn app.main:app --host 0.0.0.0 --port 8000

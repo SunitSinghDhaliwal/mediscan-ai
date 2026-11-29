@@ -247,7 +247,7 @@ def make_claim(idx: int, rng: random.Random, n_problems: int, prior_bill_nos: li
     plan = rng.choice(PLANS)
     person.insurer = plan.insurer
     admitted = dt.date(2026, rng.randint(1, 10), rng.randint(1, 28))
-    # first inception 1-6 years back, renewed yearly; the current period covers the admission
+    # first inception 3-7 years back (past the 36-month PED wait), renewed yearly; the current period covers the admission
     inception = admitted - dt.timedelta(days=365 * rng.randint(3, 7) + rng.randint(0, 300))
     if "waiting_period" in problems:
         inception = admitted - dt.timedelta(days=rng.randint(60, 400))  # cataract has a 24-month wait

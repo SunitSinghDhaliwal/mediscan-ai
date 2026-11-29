@@ -1,92 +1,171 @@
 # MediScan AI
 
-Scanned medical documents → OCR (Baidu Unlimited-OCR) → structured patient records, clinical alerts
-and a clinician / patient portal. Capstone project, CPG 36, TIET Patiala.
+Reads scanned medical papers (handwritten encounter forms, prescriptions, lab reports, discharge
+summaries, hospital bills, claim forms) and turns them into a checked patient record, clinical alerts
+and insurance claims that are verified against Indian (IRDAI) health-insurance rules.
 
-```
-emr_parser/     OCR text -> structured fields (no dependencies; see emr_parser/README.md)
-schemas/        field-mapping rules per form type
-backend/        FastAPI API: auth, patients, documents, OCR job queue, live status (WebSocket)
-ocr_server/     Unlimited-OCR as an HTTP service - runs on the GPU machine
-scripts/        synthetic data, batch OCR, dataset download, .env setup
-samples/        synthetic/ (generated scans + ground truth), ocr/ (OCR output of those scans)
-datasets/       raw/ (downloaded, gitignored) + curated rule files
-```
+Capstone project CPG 36, Thapar Institute of Engineering and Technology.
 
-## Status
+**Three people use it:**
 
-| Day | Part | State |
-|---|---|---|
-| 1 | Database, login (admin / clinician / patient), AES-256-GCM encryption, upload + SHA-256 de-duplication, OCR job queue, WebSocket status, audit log | done |
-| 1 | OCR server, batch OCR, synthetic documents (4 types), dataset download | done |
-| 2 | Document type detection, table extraction (prescriptions, labs), discharge-summary NER, confidence scores, patient matching, review API, drug normalisation, DDInter / allergy alerts | next |
-| 3 | React dashboard (clinician + patient), lab trends, demo data, end-to-end run on the GPU machine | |
-| later | Conversational assistant (LLM) | deferred |
+- **Doctor:** sees what changed (allergy clashes, drug interactions, worrying lab trends), with the scan
+  each value came from. Signs off every paper before it reaches the record.
+- **Insurance reviewer (TPA desk):** sees a claim already checked against the policy, the payable amount
+  worked out line by line, and every problem next to the scan that shows it.
+- **Patient:** sees where their claim is and which paper is still missing, and can photograph it.
 
-## Running on the GPU desktop (Windows)
+## Run the demo
 
-Needs Python 3.12 and PostgreSQL. Commands are for PowerShell, run from the repo root.
+### On a laptop (macOS or Linux)
 
-**1. Database** - either `docker compose up -d` (Docker Desktop), or install PostgreSQL for Windows and in `psql -U postgres`:
-
-```sql
-CREATE USER mediscan WITH PASSWORD 'mediscan';
-CREATE DATABASE mediscan OWNER mediscan;
-```
-
-**2. Configuration** - creates `.env` with fresh keys. **Back up `MEDISCAN_DATA_KEY`**: without it the
-stored records and files cannot be decrypted. Set `MEDISCAN_OCR_BACKEND=http` there on the GPU machine.
-
-```powershell
-python scripts\init_env.py
-```
-
-**3. OCR server** - in the Python environment where Unlimited-OCR already works:
-
-```powershell
-pip install -r ocr_server\requirements.txt
-python ocr_server\server.py            # loads the model once, serves http://127.0.0.1:8001
-```
-
-**4. Backend**
-
-```powershell
-python -m venv backend\.venv
-backend\.venv\Scripts\pip install -e . -e "backend[test]"
-cd backend
-.venv\Scripts\python -m app.cli create-user --role admin --email admin@mediscan.local --name "Admin"
-.venv\Scripts\uvicorn app.main:app --host 127.0.0.1 --port 8000
-```
-
-API docs: http://127.0.0.1:8000/docs (click *Authorize*, log in with the admin email and password).
-
-**5. Synthetic data and drug datasets**
-
-```powershell
-python scripts\gen_synthetic.py        # needs Pillow; 60 scan-like PNGs + ground truth in samples\synthetic
-python scripts\ocr_batch.py            # OCR them all through ocr_server -> samples\ocr\*.md
-python scripts\fetch_datasets.py       # DDInter + Indian medicine list (needs KAGGLE_API_TOKEN in .env)
-```
-
-On a laptop without the GPU, keep `MEDISCAN_OCR_BACKEND=files`: uploads are "OCR'd" by reading
-`samples/ocr/<upload name>.md`, so everything else can be developed and demoed.
-
-## Tests
+Needs Python 3.11+ and Tesseract (`brew install tesseract` or `sudo apt install tesseract-ocr`).
 
 ```bash
-backend/.venv/bin/python -m pytest tests             # parser
-cd backend && .venv/bin/python -m pytest             # API (SQLite; set TEST_DATABASE_URL for Postgres)
+./run_demo.sh            # first run: venv, packages, .env, demo data (about 4 minutes), then the server
+./run_demo.sh --reset    # rebuild the demo data from scratch
 ```
+
+Open http://127.0.0.1:8000. The front page has a **Try the demo** button. The sign-in page has one-click
+demo accounts (all passwords are `mediscan123`):
+
+| Account | Who |
+|---|---|
+| doctor@mediscan.local | Dr. Navneet Kaur, clinician |
+| reviewer@mediscan.local | Rohit Bansal, insurance reviewer |
+| patient@mediscan.local | A patient whose claim is waiting on a paper |
+| admin@mediscan.local | Administrator (users, audit log, OCR status) |
+
+### On Windows
+
+Same thing in PowerShell: `.\run_demo.ps1` (install Tesseract from the UB-Mannheim build and make sure
+`tesseract.exe` is on PATH).
+
+### With Unlimited-OCR on the GPU machine
+
+Unlimited-OCR is the main OCR engine; Tesseract is the fallback. The app checks
+`MEDISCAN_OCR_URL` (default `http://127.0.0.1:8001`) and uses the GPU server whenever it answers.
+
+1. In the Python environment where Unlimited-OCR already works:
+
+   ```powershell
+   pip install -r ocr_server\requirements.txt
+   $env:UNLIMITED_OCR_MODEL = "F:\OCR-Capstone\UnlimitedOCR"    # folder with the model weights
+   python ocr_server\server.py                                   # serves http://127.0.0.1:8001
+   ```
+
+2. In a second terminal: `.\run_demo.ps1 -Reset`. The demo data is read by Unlimited-OCR this time.
+   The side menu shows **Reading with Unlimited-OCR on GPU** when it's connected.
+
+If the GPU server runs on another machine, set `MEDISCAN_OCR_URL=http://<that-ip>:8001` in `.env`.
+
+**Saved GPU results.** Earlier Unlimited-OCR runs (for example from Kaggle, see `kaggle/`) can be
+imported with `python scripts/import_kaggle_ocr.py <ocr output folder> --images demo/data`. They are
+stored by the file's SHA-256, so when the same scan is uploaded on a laptop, the app shows the GPU
+reading without a GPU.
+
+## A five-minute demo script
+
+1. **Front page:** how a handwritten value becomes a saved one, and why it asks a person when it isn't sure.
+2. **Doctor, Today:** the top patient has a penicillin allergy on her intake form and was prescribed
+   Augmentin. Both scans are shown with the values circled.
+3. **Papers to check:** open an encounter form. Every value read is boxed on the scan (blue read,
+   orange check, red hard to read). Select one to see "on the paper" next to "saved as", fix it, sign off.
+4. **Upload:** drop a new scan and watch it get read live.
+5. **Reviewer, Claims to decide:** open a flagged claim. Each finding is a sentence with the bill and
+   discharge summary snippets. Below it, the hospital bill becomes the payable amount, deduction by
+   deduction (non-payable items, room-rent cap, co-pay). Ask the hospital for a paper; the message is
+   pre-written.
+6. **Patient:** sign in as patient@mediscan.local. The claim says which paper is missing; add it and
+   send the claim again.
+7. **Policy rules** (reviewer menu): the waiting periods, exclusions and non-payable items being checked.
+
+## How well it reads
+
+All numbers are on synthetic papers generated with known answers (`mediscan/synth`), because the
+original dataset's labels were broken. Results are in `eval/results/`.
+
+| Test | Tesseract (CPU) | Unlimited-OCR (GPU) |
+|---|---|---|
+| Encounter forms, fields read exactly (40 forms, 5 handwriting fonts) | 59.0% | run `eval/eval_forms.py --ocr-dir ...` after importing |
+| Encounter forms, checkboxes | 97.8% adult, 100% child | same (read from pixels, not OCR) |
+| Typed documents, type detected (77 papers) | 100% | |
+| Typed documents, key fields correct | 93.1% | |
+| Claim problems caught (30 claims, 29 planted problems) | 26 of 29 (the 2 missed bill totals were still sent to a person as "rows couldn't be read") | |
+| Claim problems caught when the reading is perfect | 29 of 29, no false alarms, all clean claims pass | |
+
+Handwriting is where Tesseract struggles; that is why every value under 80% confidence goes to a
+person, and why Unlimited-OCR is the main engine.
+
+```bash
+python eval/eval_forms.py --data demo/data/forms                       # Tesseract
+python eval/eval_forms.py --data demo/data/forms --ocr-dir ocr_cache/unlimited_by_path/forms
+python eval/eval_docs.py
+python -m mediscan.synth.generate --out data/eval_claims --forms 0 --patients 0 --claims 30
+python eval/eval_claims.py --data data/eval_claims/claims --engine tesseract
+python eval/eval_claims.py --data data/eval_claims/claims --engine truth   # rules alone, perfect reading
+```
+
+## How it works
+
+```
+scan ─► deskew + clean up ─► OCR (Unlimited-OCR on GPU, else Tesseract)
+     ─► what kind of paper is it? (printed headings)
+     ─► forms: match the printed labels to a reference layout, read each value zone and each tick box
+        documents: label: value pairs, sections and tables (medicines, lab results, bill rows)
+     ─► validate and repair (dates, BP, phone, ICD-10, drug and lab names) ─► confidence per value
+     ─► below 80%: a person checks it ─► signed off ─► patient record ─► clinical alerts
+claim papers ─► the same reading ─► cross-checks between papers + IRDAI policy rules
+             ─► score, payable amount, findings ─► incomplete / manual review / ready ─► reviewer decides
+```
+
+| Folder | What's in it |
+|---|---|
+| `mediscan/ocr` | Unlimited-OCR client and output parser, Tesseract wrapper |
+| `mediscan/extract` | image clean-up, form registration, document parsers, validators, the engine |
+| `mediscan/clinical` | allergy, interaction, vitals and lab-trend alerts |
+| `mediscan/insurance` | IRDAI rules (`rules.py`) and the claim checker |
+| `mediscan/synth` | synthetic forms, clinical papers and insurance claims with full ground truth |
+| `backend` | FastAPI: login and roles, encrypted storage, OCR job queue, live updates, claims, audit log |
+| `frontend` | React app (built copy in `frontend/dist`, served by the backend) |
+| `ocr_server` | Unlimited-OCR as an HTTP service for the GPU machine |
+| `eval` | accuracy tests |
+| `kaggle` | running Unlimited-OCR on Kaggle GPUs |
+| `demo/data` | the papers loaded by the demo |
+
+### Where the insurance rules come from
+
+- **Claim papers** follow the standard IRDAI claim form (Part A by the insured, Part B by the hospital)
+  and the document checklist insurers ask for.
+- **Waiting periods:** IRDAI Master Circular on Health Insurance Products (29 May 2024): pre-existing
+  diseases and specific conditions are capped at 36 months, moratorium 60 months, plus the usual 30-day
+  initial wait.
+- **Non-payable items:** IRDAI's list of non-medical items from the standardisation guidelines.
+- **Room-rent caps, proportional deduction and co-pay** are typical values from retail policy wordings,
+  set per plan in `mediscan/insurance/rules.py`.
+
+All claim papers in the demo are synthetic. No real patient data is used.
+
+## Development
+
+```bash
+pip install -r requirements.txt
+cd frontend && npm install && npm run dev      # http://localhost:5173, proxies /api to :8000
+cd backend && uvicorn app.main:app --reload    # API on :8000, docs at /docs
+python -m mediscan.synth.generate --out data/synthetic --forms 200 --patients 20 --claims 30
+```
+
+Tests: `python -m pytest tests` (parsers) and `cd backend && python -m pytest` (API).
 
 ## Design notes
 
-- **Encryption at rest:** patient identifiers, raw OCR text, extracted values and uploaded files are
-  AES-256-GCM encrypted with `MEDISCAN_DATA_KEY`. Clinical tables (medications, labs, ...) hold no
-  identifiers, only a patient id, so they stay queryable. Patient search therefore decrypts names in the
-  app - fine for a clinic; a large deployment would add a blind index.
-- **Roles:** admin manages accounts; clinicians upload, review and see all patients; a patient sees only
-  their own record and only reviewed (approved) documents. Every login, view, upload and edit is audited.
-- **OCR jobs** run one at a time in the API process (the model owns the GPU), survive restarts
-  (unfinished jobs are re-queued) and report progress over `/api/ws`.
-- **Datasets:** DDInter publishes downloads for ATC groups A, B, D, H, L, P, R, V only, so interactions
-  between two cardiovascular drugs are missing; a small curated file covers the clinically important ones.
+- **Encryption at rest:** patient identifiers, OCR text, extracted values and uploaded files are
+  AES-256-GCM encrypted with `MEDISCAN_DATA_KEY` (in `.env`, never committed). Back that key up:
+  without it the stored records can't be decrypted.
+- **Roles:** admins manage accounts; clinicians upload, check and see all patients; insurance reviewers
+  see claims and their papers; patients see only their own record and claims. Every sign-in, view,
+  upload, edit and decision is in the audit log.
+- **Nothing is trusted blindly:** a value enters the record only after a person signs off the paper,
+  and a flagged claim can't be decided without a written reason.
+- **OCR jobs** run one at a time (the model owns the GPU), survive restarts, and report progress live.
+- **Drug interactions:** DDInter covers only some drug groups, so a small curated list adds the
+  clinically important cardiovascular ones.

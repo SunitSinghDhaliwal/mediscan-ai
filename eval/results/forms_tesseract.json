@@ -1,445 +1,446 @@
 {
  "engine": "tesseract",
- "forms": 10,
- "seconds_per_form": 4.96,
- "field_exact": 0.575,
- "cer": 0.5673,
+ "forms": 40,
+ "seconds_per_form": 4.85,
+ "field_exact": 0.5897,
+ "cer": 0.5837,
  "checkbox_acc": {
-  "patient_encounter_form": 0.9815,
+  "patient_encounter_form": 0.9778,
   "encounter_form_child": 1.0
  },
  "by_font": {
-  "patrick": 0.4483,
-  "kalam": 0.5223,
-  "architect": 0.6339,
-  "caveat": 0.7593
+  "patrick": 0.5667,
+  "kalam": 0.5228,
+  "architect": 0.6619,
+  "caveat": 0.6088,
+  "oblique": 0.723
  },
  "review": {
-  "flagged": 290,
-  "flagged_wrong": 223,
-  "passed": 270,
-  "passed_wrong": 15
+  "flagged": 1067,
+  "flagged_wrong": 784,
+  "passed": 1173,
+  "passed_wrong": 135
  },
  "fields": {
   "encounter_form_child:allergies.1": {
-   "n": 5,
-   "exact": 0.0,
-   "cer": 0.58
+   "n": 20,
+   "exact": 0.1,
+   "cer": 0.436
   },
   "encounter_form_child:allergies.2": {
-   "n": 5,
-   "exact": 0.8,
-   "cer": 0.6
+   "n": 20,
+   "exact": 0.85,
+   "cer": 1.1
   },
   "encounter_form_child:allergies.3": {
-   "n": 5,
-   "exact": 0.8,
-   "cer": 2.0
+   "n": 20,
+   "exact": 0.9,
+   "cer": 0.65
   },
   "encounter_form_child:allergies.4": {
-   "n": 5,
-   "exact": 0.8,
-   "cer": 1.6
+   "n": 20,
+   "exact": 0.6,
+   "cer": 2.15
   },
   "encounter_form_child:allergies.5": {
-   "n": 5,
-   "exact": 1.0,
-   "cer": 0.0
+   "n": 20,
+   "exact": 0.95,
+   "cer": 0.1
   },
   "encounter_form_child:allergies.6": {
-   "n": 5,
+   "n": 20,
    "exact": 1.0,
    "cer": 0.0
   },
   "encounter_form_child:allergies.7": {
-   "n": 5,
-   "exact": 0.8,
-   "cer": 0.4
-  },
-  "encounter_form_child:allergies.8": {
-   "n": 5,
-   "exact": 1.0,
-   "cer": 0.0
-  },
-  "encounter_form_child:allergies.9": {
-   "n": 5,
-   "exact": 1.0,
-   "cer": 0.0
-  },
-  "encounter_form_child:child_name": {
-   "n": 5,
-   "exact": 0.2,
-   "cer": 0.387
-  },
-  "encounter_form_child:date": {
-   "n": 5,
-   "exact": 0.2,
-   "cer": 0.26
-  },
-  "encounter_form_child:diagnoses.1": {
-   "n": 5,
-   "exact": 0.0,
-   "cer": 0.635
-  },
-  "encounter_form_child:diagnoses.2": {
-   "n": 5,
-   "exact": 0.2,
-   "cer": 2.556
-  },
-  "encounter_form_child:diagnoses.3": {
-   "n": 5,
-   "exact": 0.8,
-   "cer": 2.8
-  },
-  "encounter_form_child:diagnoses.4": {
-   "n": 5,
-   "exact": 0.8,
-   "cer": 4.8
-  },
-  "encounter_form_child:diagnoses.5": {
-   "n": 5,
-   "exact": 0.8,
-   "cer": 1.0
-  },
-  "encounter_form_child:diagnoses.6": {
-   "n": 5,
-   "exact": 1.0,
-   "cer": 0.0
-  },
-  "encounter_form_child:diagnoses.7": {
-   "n": 5,
-   "exact": 1.0,
-   "cer": 0.0
-  },
-  "encounter_form_child:diagnoses.8": {
-   "n": 5,
-   "exact": 1.0,
-   "cer": 0.0
-  },
-  "encounter_form_child:diagnoses.9": {
-   "n": 5,
-   "exact": 1.0,
-   "cer": 0.0
-  },
-  "encounter_form_child:dob": {
-   "n": 5,
-   "exact": 0.4,
+   "n": 20,
+   "exact": 0.9,
    "cer": 0.2
   },
+  "encounter_form_child:allergies.8": {
+   "n": 20,
+   "exact": 0.85,
+   "cer": 0.4
+  },
+  "encounter_form_child:allergies.9": {
+   "n": 20,
+   "exact": 0.85,
+   "cer": 1.25
+  },
+  "encounter_form_child:child_name": {
+   "n": 20,
+   "exact": 0.15,
+   "cer": 0.378
+  },
+  "encounter_form_child:date": {
+   "n": 20,
+   "exact": 0.45,
+   "cer": 0.27
+  },
+  "encounter_form_child:diagnoses.1": {
+   "n": 20,
+   "exact": 0.05,
+   "cer": 1.045
+  },
+  "encounter_form_child:diagnoses.2": {
+   "n": 20,
+   "exact": 0.35,
+   "cer": 3.86
+  },
+  "encounter_form_child:diagnoses.3": {
+   "n": 20,
+   "exact": 0.95,
+   "cer": 0.7
+  },
+  "encounter_form_child:diagnoses.4": {
+   "n": 20,
+   "exact": 0.6,
+   "cer": 5.1
+  },
+  "encounter_form_child:diagnoses.5": {
+   "n": 20,
+   "exact": 0.9,
+   "cer": 0.35
+  },
+  "encounter_form_child:diagnoses.6": {
+   "n": 20,
+   "exact": 0.9,
+   "cer": 0.2
+  },
+  "encounter_form_child:diagnoses.7": {
+   "n": 20,
+   "exact": 0.95,
+   "cer": 0.15
+  },
+  "encounter_form_child:diagnoses.8": {
+   "n": 20,
+   "exact": 0.9,
+   "cer": 0.45
+  },
+  "encounter_form_child:diagnoses.9": {
+   "n": 20,
+   "exact": 0.9,
+   "cer": 0.7
+  },
+  "encounter_form_child:dob": {
+   "n": 20,
+   "exact": 0.45,
+   "cer": 0.24
+  },
   "encounter_form_child:facility": {
-   "n": 5,
-   "exact": 0.0,
-   "cer": 0.299
+   "n": 20,
+   "exact": 0.1,
+   "cer": 0.271
   },
   "encounter_form_child:followup_detail": {
-   "n": 5,
-   "exact": 0.2,
-   "cer": 7.857
+   "n": 20,
+   "exact": 0.05,
+   "cer": 5.439
   },
   "encounter_form_child:immunizations.1": {
-   "n": 5,
+   "n": 20,
    "exact": 0.2,
-   "cer": 0.644
+   "cer": 0.786
   },
   "encounter_form_child:immunizations.2": {
-   "n": 5,
-   "exact": 0.8,
-   "cer": 0.8
+   "n": 20,
+   "exact": 0.9,
+   "cer": 1.0
   },
   "encounter_form_child:immunizations.3": {
-   "n": 5,
-   "exact": 0.8,
+   "n": 20,
+   "exact": 0.9,
    "cer": 0.4
   },
   "encounter_form_child:immunizations.4": {
-   "n": 5,
-   "exact": 0.6,
-   "cer": 2.6
+   "n": 20,
+   "exact": 0.55,
+   "cer": 3.6
   },
   "encounter_form_child:immunizations.5": {
-   "n": 5,
+   "n": 20,
    "exact": 1.0,
    "cer": 0.0
   },
   "encounter_form_child:immunizations.6": {
-   "n": 5,
+   "n": 20,
    "exact": 1.0,
    "cer": 0.0
   },
   "encounter_form_child:immunizations.7": {
-   "n": 5,
-   "exact": 0.8,
-   "cer": 1.0
+   "n": 20,
+   "exact": 0.9,
+   "cer": 0.45
   },
   "encounter_form_child:immunizations.8": {
-   "n": 5,
-   "exact": 1.0,
-   "cer": 0.0
+   "n": 20,
+   "exact": 0.8,
+   "cer": 0.5
   },
   "encounter_form_child:immunizations.9": {
-   "n": 5,
-   "exact": 1.0,
-   "cer": 0.0
+   "n": 20,
+   "exact": 0.9,
+   "cer": 0.2
   },
   "encounter_form_child:other_info": {
-   "n": 5,
-   "exact": 0.2,
-   "cer": 2.493
+   "n": 20,
+   "exact": 0.15,
+   "cer": 2.602
   },
   "encounter_form_child:prescriptions.1": {
-   "n": 5,
+   "n": 20,
    "exact": 0.2,
-   "cer": 0.303
+   "cer": 0.389
   },
   "encounter_form_child:prescriptions.2": {
-   "n": 5,
-   "exact": 0.6,
-   "cer": 0.4
+   "n": 20,
+   "exact": 0.65,
+   "cer": 0.397
   },
   "encounter_form_child:prescriptions.3": {
-   "n": 5,
-   "exact": 0.8,
-   "cer": 0.6
+   "n": 20,
+   "exact": 0.95,
+   "cer": 0.15
   },
   "encounter_form_child:prescriptions.4": {
-   "n": 5,
+   "n": 20,
    "exact": 0.6,
-   "cer": 7.8
+   "cer": 7.6
   },
   "encounter_form_child:prescriptions.5": {
-   "n": 5,
-   "exact": 1.0,
-   "cer": 0.0
+   "n": 20,
+   "exact": 0.85,
+   "cer": 3.15
   },
   "encounter_form_child:prescriptions.6": {
-   "n": 5,
-   "exact": 1.0,
-   "cer": 0.0
+   "n": 20,
+   "exact": 0.95,
+   "cer": 0.05
   },
   "encounter_form_child:prescriptions.7": {
-   "n": 5,
+   "n": 20,
    "exact": 0.8,
-   "cer": 0.4
+   "cer": 1.6
   },
   "encounter_form_child:prescriptions.8": {
-   "n": 5,
-   "exact": 0.8,
-   "cer": 3.4
+   "n": 20,
+   "exact": 0.9,
+   "cer": 1.7
   },
   "encounter_form_child:prescriptions.9": {
-   "n": 5,
+   "n": 20,
    "exact": 1.0,
    "cer": 0.0
   },
   "encounter_form_child:procedures.1": {
-   "n": 5,
-   "exact": 0.0,
-   "cer": 0.625
+   "n": 20,
+   "exact": 0.1,
+   "cer": 0.818
   },
   "encounter_form_child:procedures.2": {
-   "n": 5,
-   "exact": 0.6,
-   "cer": 0.448
+   "n": 20,
+   "exact": 0.8,
+   "cer": 0.306
   },
   "encounter_form_child:procedures.3": {
-   "n": 5,
-   "exact": 0.8,
-   "cer": 1.0
+   "n": 20,
+   "exact": 0.95,
+   "cer": 0.25
   },
   "encounter_form_child:procedures.4": {
-   "n": 5,
-   "exact": 0.6,
-   "cer": 7.8
+   "n": 20,
+   "exact": 0.55,
+   "cer": 6.8
   },
   "encounter_form_child:procedures.5": {
-   "n": 5,
-   "exact": 1.0,
-   "cer": 0.0
+   "n": 20,
+   "exact": 0.8,
+   "cer": 1.6
   },
   "encounter_form_child:procedures.6": {
-   "n": 5,
+   "n": 20,
    "exact": 1.0,
    "cer": 0.0
   },
   "encounter_form_child:procedures.7": {
-   "n": 5,
-   "exact": 1.0,
-   "cer": 0.0
+   "n": 20,
+   "exact": 0.95,
+   "cer": 0.1
   },
   "encounter_form_child:procedures.8": {
-   "n": 5,
-   "exact": 1.0,
-   "cer": 0.0
+   "n": 20,
+   "exact": 0.95,
+   "cer": 0.5
   },
   "encounter_form_child:procedures.9": {
-   "n": 5,
-   "exact": 1.0,
-   "cer": 0.0
-  },
-  "encounter_form_child:provider_name": {
-   "n": 5,
-   "exact": 0.2,
-   "cer": 0.353
-  },
-  "encounter_form_child:provider_signature": {
-   "n": 5,
-   "exact": 0.0,
-   "cer": 0.471
-  },
-  "encounter_form_child:telephone": {
-   "n": 5,
-   "exact": 0.0,
-   "cer": 0.413
-  },
-  "patient_encounter_form:additional_notes": {
-   "n": 5,
-   "exact": 0.0,
-   "cer": 1.707
-  },
-  "patient_encounter_form:age": {
-   "n": 5,
-   "exact": 1.0,
-   "cer": 0.0
-  },
-  "patient_encounter_form:allergies": {
-   "n": 5,
-   "exact": 1.0,
-   "cer": 0.0
-  },
-  "patient_encounter_form:attendant": {
-   "n": 5,
-   "exact": 0.8,
-   "cer": 0.016
-  },
-  "patient_encounter_form:avpu": {
-   "n": 5,
-   "exact": 1.0,
-   "cer": 0.0
-  },
-  "patient_encounter_form:category": {
-   "n": 5,
-   "exact": 0.8,
+   "n": 20,
+   "exact": 0.95,
    "cer": 0.2
   },
+  "encounter_form_child:provider_name": {
+   "n": 20,
+   "exact": 0.15,
+   "cer": 0.352
+  },
+  "encounter_form_child:provider_signature": {
+   "n": 20,
+   "exact": 0.1,
+   "cer": 0.381
+  },
+  "encounter_form_child:telephone": {
+   "n": 20,
+   "exact": 0.1,
+   "cer": 0.44
+  },
+  "patient_encounter_form:additional_notes": {
+   "n": 20,
+   "exact": 0.0,
+   "cer": 1.305
+  },
+  "patient_encounter_form:age": {
+   "n": 20,
+   "exact": 0.6,
+   "cer": 0.263
+  },
+  "patient_encounter_form:allergies": {
+   "n": 20,
+   "exact": 0.95,
+   "cer": 0.061
+  },
+  "patient_encounter_form:attendant": {
+   "n": 20,
+   "exact": 0.7,
+   "cer": 0.079
+  },
+  "patient_encounter_form:avpu": {
+   "n": 20,
+   "exact": 0.85,
+   "cer": 0.15
+  },
+  "patient_encounter_form:category": {
+   "n": 20,
+   "exact": 0.7,
+   "cer": 0.3
+  },
   "patient_encounter_form:complaint": {
-   "n": 5,
-   "exact": 0.8,
-   "cer": 0.017
+   "n": 20,
+   "exact": 0.7,
+   "cer": 0.077
   },
   "patient_encounter_form:date_time": {
-   "n": 5,
+   "n": 20,
    "exact": 0.0,
-   "cer": 0.25
+   "cer": 0.269
   },
   "patient_encounter_form:discharge_instructions": {
-   "n": 5,
-   "exact": 1.0,
-   "cer": 0.0
+   "n": 20,
+   "exact": 0.65,
+   "cer": 0.066
   },
   "patient_encounter_form:discharge_time": {
-   "n": 5,
-   "exact": 0.2,
-   "cer": 0.32
+   "n": 20,
+   "exact": 0.75,
+   "cer": 0.13
   },
   "patient_encounter_form:dob": {
-   "n": 5,
-   "exact": 0.6,
-   "cer": 0.146
+   "n": 20,
+   "exact": 0.55,
+   "cer": 0.147
   },
   "patient_encounter_form:event": {
-   "n": 5,
-   "exact": 0.0,
-   "cer": 0.327
+   "n": 20,
+   "exact": 0.15,
+   "cer": 0.247
   },
   "patient_encounter_form:first": {
-   "n": 5,
-   "exact": 0.6,
-   "cer": 0.214
+   "n": 20,
+   "exact": 0.5,
+   "cer": 0.217
   },
   "patient_encounter_form:history": {
-   "n": 5,
+   "n": 20,
    "exact": 0.0,
    "cer": 0.179
   },
   "patient_encounter_form:impression_other": {
-   "n": 5,
+   "n": 20,
    "exact": 0.0,
-   "cer": 5.812
+   "cer": 3.878
   },
   "patient_encounter_form:iv": {
-   "n": 30,
-   "exact": 0.6,
-   "cer": 0.163
+   "n": 120,
+   "exact": 0.625,
+   "cer": 0.158
   },
   "patient_encounter_form:last": {
-   "n": 5,
-   "exact": 0.4,
-   "cer": 0.222
+   "n": 20,
+   "exact": 0.6,
+   "cer": 0.213
   },
   "patient_encounter_form:location": {
-   "n": 5,
-   "exact": 0.6,
-   "cer": 0.034
+   "n": 20,
+   "exact": 0.75,
+   "cer": 0.054
   },
   "patient_encounter_form:medications": {
-   "n": 5,
-   "exact": 1.0,
-   "cer": 0.0
+   "n": 20,
+   "exact": 0.9,
+   "cer": 0.06
   },
   "patient_encounter_form:mgm_pt_id": {
-   "n": 5,
-   "exact": 0.4,
-   "cer": 0.12
+   "n": 20,
+   "exact": 0.6,
+   "cer": 0.15
   },
   "patient_encounter_form:participant_id": {
-   "n": 5,
-   "exact": 0.2,
-   "cer": 0.6
+   "n": 20,
+   "exact": 0.15,
+   "cer": 0.637
   },
   "patient_encounter_form:past_history": {
-   "n": 5,
-   "exact": 1.0,
-   "cer": 0.0
+   "n": 20,
+   "exact": 0.95,
+   "cer": 0.037
   },
   "patient_encounter_form:phn": {
-   "n": 5,
-   "exact": 0.6,
-   "cer": 0.049
+   "n": 20,
+   "exact": 0.55,
+   "cer": 0.151
   },
   "patient_encounter_form:phone": {
-   "n": 5,
-   "exact": 0.0,
-   "cer": 0.187
+   "n": 20,
+   "exact": 0.2,
+   "cer": 0.21
   },
   "patient_encounter_form:physical_findings": {
-   "n": 5,
+   "n": 20,
    "exact": 0.0,
-   "cer": 1.203
+   "cer": 0.894
   },
   "patient_encounter_form:physician": {
-   "n": 5,
-   "exact": 0.6,
-   "cer": 0.083
+   "n": 20,
+   "exact": 0.55,
+   "cer": 0.084
   },
   "patient_encounter_form:provider_level": {
-   "n": 5,
-   "exact": 1.0,
-   "cer": 0.0
+   "n": 20,
+   "exact": 0.85,
+   "cer": 0.067
   },
   "patient_encounter_form:ra_id": {
-   "n": 5,
+   "n": 20,
    "exact": 0.6,
-   "cer": 0.2
+   "cer": 0.225
   },
   "patient_encounter_form:signature": {
-   "n": 5,
+   "n": 20,
    "exact": 0.8,
-   "cer": 0.024
+   "cer": 0.068
   },
   "patient_encounter_form:vitals": {
-   "n": 120,
-   "exact": 0.4,
-   "cer": 0.455
+   "n": 480,
+   "exact": 0.475,
+   "cer": 0.383
   }
  }
 }

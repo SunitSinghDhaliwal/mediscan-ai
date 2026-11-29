@@ -26,9 +26,10 @@ class OcrEngine(Protocol):
 class MediscanEngine:
     def __init__(self) -> None:
         s = get_settings()
-        backend = {"http": "unlimited", "files": "tesseract"}.get(s.ocr_backend, s.ocr_backend)
+        backend = {"http": "unlimited"}.get(s.ocr_backend, s.ocr_backend)
         self.engine = Engine(ocr=backend, unlimited_url=s.ocr_url,
-                             cache_dir=s.ocr_cache_dir if s.ocr_cache_dir.is_dir() else None)
+                             cache_dir=s.ocr_cache_dir if s.ocr_cache_dir.is_dir() and backend != "files" else None,
+                             files_dir=s.ocr_samples_dir)
 
     def extract(self, data: bytes, filename: str) -> dict:
         return self.engine.process(data, filename).to_json()

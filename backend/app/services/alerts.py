@@ -32,4 +32,53 @@ def patient_alerts(db: Session, patient: Patient) -> list[dict]:
         str(f.value or "").lower().startswith(("no known", "none", "nil")) for d in docs for f in d.fields
         if f.key == "allergies")
     p = {"dob": patient.dob, "phone": patient.phone}
-    return run_all(p, meds, allergies, labs, vitals, [], allergy_recorded)
+    alerts = run_all(p, meds, allergies, labs, vitals, [], allergy_recorded)
+    names = {("medication", m["id"]): m["name"] for m in meds} | {("allergy", a["id"]): a["substance"] for a in allergies} \
+        | {("lab", l["id"]): l["test"] for l in labs}
+    vital_names = {v["document_id"]: v["name"] for v in vitals}
+    cache: dict[int, Document | None] = {}
+    for a in alerts:
+        for e in a.get("evidence", []):
+            did = e.get("document_id")
+            if not did:
+                continue
+            if did not in cache:
+                cache[did] = db.get(Document, did)
+            doc = cache[did]
+            if doc is None or not doc.extraction:
+                continue
+            name = names.get((e.get("type"), e.get("id"))) or (vital_names.get(did) if e.get("type") == "vital" else None)
+            e.update(_locate(doc, e.get("type"), name))
+    return alerts
+
+
+VITAL_KEYS = {"bp": "bp", "pulse": "pulse", "temp": "temp", "spo2": "spo2", "sao2": "spo2"}
+
+
+def _locate(doc: Document, kind: str | None, name: str | None) -> dict:
+    """Where on the scan an alert's evidence was read: the field or table row, its box and the page size,
+    so the UI can show the snippet of paper next to the alert."""
+    ext = doc.extraction or {}
+    fields, tables = ext.get("fields", {}), ext.get("tables", {})
+    out = {"doc_type": doc.doc_type.value, "date": doc.document_date.isoformat() if doc.document_date else None,
+           "width": ext.get("width"), "height": ext.get("height"), "name": name}
+    hit = None
+    low = (name or "").lower()
+    if kind == "allergy":
+        hit = fields.get("allergies")
+    elif kind == "medication":
+        row = next((r for r in tables.get("medications", []) if r.get("box") and low and
+                    (low in str(r.get("name", "")).lower() or str(r.get("name", "")).lower() in low)), None)
+        hit = row or fields.get("medications")
+        if row:
+            hit = {"box": row["box"], "value": " ".join(str(row.get(k) or "") for k in ("name", "strength", "frequency", "duration")).strip()}
+    elif kind == "lab":
+        row = next((r for r in tables.get("results", []) if r.get("box") and low and low == str(r.get("test", "")).lower()), None)
+        if row:
+            hit = {"box": row["box"], "value": f"{row.get('test')} {row.get('value')} {row.get('unit') or ''}".strip()}
+    elif kind == "vital":
+        hit = fields.get(VITAL_KEYS.get(low, low)) or fields.get(f"vitals.{low}.1")
+    if hit and hit.get("box"):
+        out["box"] = hit["box"]
+        out["value"] = hit.get("value") if not isinstance(hit.get("value"), list) else ", ".join(map(str, hit["value"]))
+    return out

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-# IRDAI's list of non-payable items (Annexure I of the 2020 standardisation guidelines), the subset
+# IRDAI's list of non-payable items (Lists I-IV of the Guidelines on Standardization in Health Insurance), the subset
 # that shows up on Indian hospital bills. Matched by keyword against bill line items.
 NON_PAYABLE = {
     "admission kit": "Admission kit", "registration": "Registration charges", "gloves": "Gloves",
@@ -17,8 +17,9 @@ NON_PAYABLE = {
 
 ROOM_CATEGORIES = {"General Ward": 1500, "Semi-Private Room": 3000, "Single Private AC": 5000, "Deluxe Room": 7500}
 
-# conditions with a specific waiting period (months from first policy inception)
-SPECIFIC_WAITING = {"H25": ("Cataract", 24), "K40": ("Hernia", 24), "M17": ("Knee replacement", 48),
+# conditions with a specific waiting period (months from first policy inception). IRDAI Master Circular on
+# health insurance products (29 May 2024) caps PED and specific waiting periods at 36 months, moratorium at 60.
+SPECIFIC_WAITING = {"H25": ("Cataract", 24), "K40": ("Hernia", 24), "M17": ("Knee replacement", 36),
                     "N20": ("Kidney stones", 24), "K80": ("Gall stones", 24)}
 INITIAL_WAITING_DAYS = 30  # illnesses (not accidents) in the first 30 days are not covered
 PED_WAITING_MONTHS = 36  # pre-existing diseases

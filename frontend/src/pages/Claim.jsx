@@ -1,119 +1,160 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
-import { api, DOC_TITLES, inr, liveEvents } from "../api.js";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { api, DOC_TITLES, fmtDate, inr, liveEvents } from "../api.js";
 import { useUser } from "../App.jsx";
 import { Loading, StatusPill } from "../components/bits.jsx";
-import { Admissible, Checklist, Checks, ScoreCard, Timeline } from "../components/claimbits.jsx";
+import { Checklist, findings, History, Money, Passed, Finding, REQUIRED } from "../components/claimbits.jsx";
 
-const MSG = {
-  draft: ["info", "Attach your hospital papers, then submit. Each document is read automatically."],
-  incomplete: ["warn", null],
-  under_review: ["ok", "Checked and sent to the insurer's reviewer."],
-  docs_requested: ["warn", "The reviewer asked for more documents."],
-  approved: ["ok", null],
-  rejected: ["crit", null],
+const SAYS = {
+  draft: "Add the papers from the hospital stay, then send the claim for checking.",
+  incomplete: "MediScan checked the claim and some papers are missing. Add them and send it again.",
+  under_review: "Checked and with the insurer. You'll get a notification when they decide.",
+  docs_requested: "The insurer asked for another paper. Add it and send the claim again.",
+  approved: "Approved by the insurer.",
+  rejected: "Rejected by the insurer.",
 };
 
 export default function ClaimPage() {
   const { id } = useParams();
   const { user } = useUser();
   const nav = useNavigate();
+  const patient = user.role === "patient";
   const [c, setC] = useState(null);
+  const [record, setRecord] = useState(null);
   const [err, setErr] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [over, setOver] = useState(false);
-  const input = useRef(null);
+  const [busy, setBusy] = useState("");
+  const file = useRef(null);
   const load = () => api.get(`/api/claims/${id}`).then(setC).catch((e) => setErr(e.message));
   useEffect(() => {
     load();
-    const t = setInterval(load, 5000);  // documents finish in the background
-    const off = liveEvents((e) => (e.type === "claim" && String(e.id) === id) || e.type === "document" ? load() : null);
-    return () => { clearInterval(t); off(); };
+    return liveEvents((e) => { if ((e.type === "claim" && String(e.id) === id) || e.type === "document") load(); });
   }, [id]);
-  const upload = async (files) => {
+  useEffect(() => {
+    if (!c?.can_edit) return;
+    api.get(patient ? "/api/patients/me" : `/api/patients/${c.patient_id}`).then(setRecord).catch(() => {});
+  }, [c?.patient_id, c?.can_edit]);
+  const docLink = (d) => (patient ? `/me/documents/${d}` : `/documents/${d}`);
+  const run = async (what, fn) => {
+    setBusy(what); setErr("");
+    try { setC(await fn()); } catch (e) { setErr(e.message); } finally { setBusy(""); }
+  };
+  const upload = (files) => {
     if (!files.length) return;
-    setBusy(true); setErr("");
     const fd = new FormData();
     for (const f of files) fd.append("files", f);
-    try { setC(await api.post(`/api/claims/${id}/documents`, fd)); } catch (e) { setErr(e.message); } finally { setBusy(false); }
+    run("upload", () => api.post(`/api/claims/${id}/documents`, fd));
   };
-  const submit = async () => {
-    setBusy(true); setErr("");
-    try { setC(await api.post(`/api/claims/${id}/submit`)); } catch (e) { setErr(e.message); } finally { setBusy(false); }
-  };
-  const detach = async (docId) => {
-    try { setC(await api.del(`/api/claims/${id}/documents/${docId}`)); } catch (e) { setErr(e.message); }
-  };
-  if (err && !c) return <div className="error">{err}</div>;
+  if (err && !c) return <div className="notice crit">{err}</div>;
   if (!c) return <Loading />;
   const r = c.result;
-  const [tone, text] = MSG[c.status];
-  const processing = c.documents_list.some((d) => ["queued", "ocr_running", "extracting"].includes(d.status));
-  const patient = user.role === "patient";
-  const docLink = (d) => (patient ? `/me/documents/${d}` : `/documents/${d}`);
+  const docs = c.documents_list;
+  const inClaim = new Set(docs.map((d) => d.id));
+  const fromRecord = (record?.documents || []).filter((d) => !inClaim.has(d.id) && ["discharge_summary", "lab_report", "prescription", "hospital_bill", "payment_receipt", "claim_form", "policy_schedule"].includes(d.doc_type));
+  const missing = REQUIRED.filter((t) => !docs.some((d) => d.doc_type === t));
+  const reading = docs.some((d) => ["queued", "ocr_running", "extracting"].includes(d.status));
+  const f = findings(r);
+  const s = r?.summary || {};
+
   return (
     <>
-      <div className="small muted"><a href="/claims" onClick={(e) => { e.preventDefault(); nav("/claims"); }}>Claims</a> / {c.claim_no}</div>
-      <div className="topbar" style={{ paddingRight: 60 }}>
+      <div className="crumbs"><Link to={patient ? "/me" : "/claims"}>{patient ? "My claims" : "Claims"}</Link> / {c.claim_no}</div>
+      <div className="head">
         <div>
-          <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
-            <h1>{c.claim_no}</h1><StatusPill status={c.status} />
-          </div>
-          <div className="muted small" style={{ marginTop: 4 }}>{[c.patient_name, c.title, r?.summary?.insurer, r?.summary?.policy_no && `Policy ${r.summary.policy_no}`].filter(Boolean).join(" · ")}</div>
+          <div className="row" style={{ gap: 10, marginBottom: 10 }}><StatusPill status={c.status} claim />{!patient && <span className="muted">{c.patient_name}</span>}</div>
+          <h1 style={{ maxWidth: "15em" }}>{c.title || (patient ? "Your new claim" : `New claim for ${c.patient_name}`)}</h1>
+          <p className="lede">{c.status === "incomplete" && c.state_reason ? c.state_reason : SAYS[c.status]}</p>
+          {(s.hospital || s.insurer) && <div className="muted small" style={{ marginTop: 8 }}>{[s.hospital, s.admitted && `${fmtDate(s.admitted)} to ${fmtDate(s.discharged)}`, s.insurer, s.policy_no && `policy ${s.policy_no}`].filter(Boolean).join(". ")}</div>}
         </div>
-        {c.can_edit && (
-          <button className="primary" onClick={submit} disabled={busy || processing || !c.documents_list.length}
-            title={processing ? "Wait until all documents are read" : ""}>
-            {c.status === "draft" ? "Submit claim" : "Re-submit with new documents"}
-          </button>
+        {r && (
+          <div style={{ textAlign: "right" }}>
+            <div className="muted">{c.status === "approved" ? "Approved" : "Expected payout"}</div>
+            <div className="big-money">{inr(c.status === "approved" ? c.approved_amount : r.admissible.amount)}</div>
+            <div className="muted">of {inr(r.admissible.claimed ?? r.admissible.billed)} {r.admissible.claimed != null ? "claimed" : "billed"}</div>
+          </div>
         )}
       </div>
-      <div className={`notice ${tone === "info" ? "ok" : tone}`}>
-        {c.status === "incomplete" ? `Missing: ${r?.summary?.documents_missing?.join(", ")}. Upload it and submit again.` :
-          c.status === "approved" ? `Approved${c.approved_amount != null ? ` - ${inr(c.approved_amount)}` : ""}. ${c.decision_note || ""}` :
-          c.status === "rejected" ? `Rejected. ${c.decision_note || ""}` :
-          c.status === "docs_requested" ? `${text} ${c.decision_note || ""}` : text}
-      </div>
-      {err && <div className="error" role="alert">{err}</div>}
-      {r && <ScoreCard claim={c} />}
-      <div className="row">
-        <div className="grow">
+      {err && <div className="notice crit" role="alert">{err}</div>}
+      {c.decision_note && (c.status === "docs_requested" || c.status === "rejected" || c.status === "approved") && (
+        <div className={`notice ${c.status === "approved" ? "ok" : c.status === "rejected" ? "crit" : "warn"}`}><b>{c.reviewer || "The insurer"} wrote:</b> {c.decision_note}</div>
+      )}
+
+      <div className="grid-2">
+        <div className="stack">
           {c.can_edit && (
-            <div className={"drop" + (over ? " over" : "")} role="button" tabIndex={0}
-              onClick={() => input.current.click()} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && input.current.click()}
-              onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
-              onDrop={(e) => { e.preventDefault(); setOver(false); upload([...e.dataTransfer.files]); }}>
-              <div style={{ fontWeight: 500 }}>{busy ? "Uploading..." : "Add documents: drop photos or scans here, or click to choose"}</div>
-              <div className="small muted" style={{ marginTop: 4 }}>Claim form, policy e-card, discharge summary, final bill, payment receipt, lab reports, prescriptions</div>
-              <input ref={input} type="file" multiple accept="image/*,application/pdf" style={{ display: "none" }} onChange={(e) => upload([...e.target.files])} />
-            </div>
-          )}
-          <section className="card">
-            <h2 style={{ marginBottom: 10 }}>Documents ({c.documents_list.length})</h2>
-            {c.documents_list.map((d) => (
-              <div key={d.id} style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center", padding: "8px 0", borderTop: "1px solid var(--line-soft)" }}>
-                <div style={{ flex: "1 1 220px" }}>
-                  <a href={docLink(d.id)} onClick={(e) => { e.preventDefault(); nav(docLink(d.id)); }} style={{ fontWeight: 500 }}>{DOC_TITLES[d.doc_type]}</a>
-                  <span className="tiny muted"> · {d.filename}</span>
-                </div>
-                {["queued", "ocr_running", "extracting"].includes(d.status) ? <span className="pill accent">Reading...</span>
-                  : <span className="small muted">{d.confidence != null ? `${Math.round(d.confidence * 100)}% confidence` : ""}</span>}
-                {c.can_edit && <button className="small" onClick={() => detach(d.id)} aria-label={`Remove ${d.filename}`}>Remove</button>}
+            <section className="panel green">
+              <div className="spread"><h2>{missing.length ? `${missing.length} ${missing.length === 1 ? "paper" : "papers"} still needed` : "All the required papers are here"}</h2></div>
+              <p className="muted" style={{ marginTop: 6 }}>{missing.length ? "Photos are fine, as long as the whole page is in the picture." : "Send the claim and MediScan checks it against the policy in a few seconds."}</p>
+              <div className="row" style={{ marginTop: 18 }}>
+                <button className="light" disabled={!!busy} onClick={() => file.current.click()}>{busy === "upload" ? "Uploading" : "Add papers"}</button>
+                <button className="light" style={{ background: missing.length ? "transparent" : "#fff", color: missing.length ? "#fff" : "var(--green)", borderColor: "#fff" }}
+                  disabled={!!busy || docs.length === 0 || reading} onClick={() => run("submit", () => api.post(`/api/claims/${id}/submit`))}
+                  title={reading ? "Wait until every paper is read" : ""}>
+                  {busy === "submit" ? "Checking" : c.status === "draft" ? "Send for checking" : "Send again"}
+                </button>
               </div>
-            ))}
-            {c.documents_list.length === 0 && <div className="muted small">No documents yet.</div>}
-          </section>
+              <input ref={file} type="file" multiple accept="image/*,application/pdf" style={{ display: "none" }} onChange={(e) => { upload([...e.target.files]); e.target.value = ""; }} />
+              {reading && <p style={{ marginTop: 12, color: "var(--green-soft)" }} className="small">Reading the new papers. You can send the claim once they're done.</p>}
+            </section>
+          )}
+
+          {r && f.length > 0 && (
+            <section className="panel">
+              <h2>{f.some((x) => x.status === "fail") ? "What needs fixing" : "Worth a look"}</h2>
+              {f.map((x) => <Finding key={x.id} check={x} docs={docs} snippets={!patient} onOpen={(e) => nav(docLink(e.document_id))} />)}
+            </section>
+          )}
+
           {r && (
-            <section className="card">
-              <h2 style={{ marginBottom: 10 }}>What we checked</h2>
-              <Checks result={r} compact={patient} onEvidence={(e) => nav(docLink(e.document_id))} />
+            <section className="panel">
+              <h2>From the bill to the payout</h2>
+              <Money result={r} />
+            </section>
+          )}
+
+          {r && !patient && (
+            <section>
+              <h2>Everything that checks out</h2>
+              <Passed result={r} />
             </section>
           )}
         </div>
-        <aside className="side">
-          <section className="card"><h2 style={{ marginBottom: 8 }}>Checklist</h2><Checklist docs={c.documents_list} /></section>
-          {r && <section className="card"><h2 style={{ marginBottom: 10 }}>Amount</h2><Admissible result={r} /></section>}
-          <section className="card"><h2 style={{ marginBottom: 10 }}>Progress</h2><Timeline events={c.events} /></section>
+
+        <aside className="stack">
+          <section className="panel">
+            <h2>Papers in this claim</h2>
+            <div className="ruled">
+              {docs.map((d) => (
+                <div key={d.id}>
+                  <Link to={docLink(d.id)} style={{ textDecoration: "none", minWidth: 0 }}><b>{DOC_TITLES[d.doc_type]}</b>
+                    <span className="muted tiny" style={{ display: "block", overflow: "hidden", textOverflow: "ellipsis" }}>{d.filename}</span></Link>
+                  <span className="row" style={{ gap: 10, flexWrap: "nowrap" }}>
+                    {["queued", "ocr_running", "extracting", "failed"].includes(d.status) && <StatusPill status={d.status} />}
+                    {c.can_edit && <button className="link small" onClick={() => run("detach", () => api.del(`/api/claims/${id}/documents/${d.id}`))}>Remove</button>}
+                  </span>
+                </div>
+              ))}
+              {docs.length === 0 && <div className="muted">None yet.</div>}
+            </div>
+            {c.can_edit && fromRecord.length > 0 && (
+              <div style={{ marginTop: 20 }}>
+                <h3>Already in {patient ? "your" : "the patient's"} record</h3>
+                <div className="ruled">
+                  {fromRecord.slice(0, 6).map((d) => (
+                    <div key={d.id}><span><b>{DOC_TITLES[d.doc_type]}</b><span className="muted tiny" style={{ display: "block" }}>{d.document_date ? fmtDate(d.document_date) : d.filename}</span></span>
+                      <button className="small" disabled={!!busy} onClick={() => run("attach", () => api.post(`/api/claims/${id}/attach-existing`, [d.id]))}>Add</button></div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </section>
+          <section className="panel tint">
+            <h2>What the insurer needs</h2>
+            <Checklist docs={docs} />
+          </section>
+          <section>
+            <h2>History</h2>
+            <History events={c.events} />
+          </section>
         </aside>
       </div>
     </>

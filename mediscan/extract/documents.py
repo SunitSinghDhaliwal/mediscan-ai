@@ -177,6 +177,7 @@ def parse_prescription(page: OcrPage) -> Parsed:
     for l in ls:
         r = med_row(l.text, l.conf)
         if r and not any(x["name"] == r["name"] for x in meds) and "Diagnosis" not in l.text:
+            r["box"] = [round(v) for v in l.box]
             meds.append(r)
     p.tables["medications"] = meds
     diag = p.fields.get("diagnosis", {}).get("value") or ""
@@ -201,6 +202,7 @@ def parse_lab(page: OcrPage) -> Parsed:
     for l in ls:
         r = lab_row(l.text, l.conf)
         if r and not any(x["test"] == r["test"] for x in rows):
+            r["box"] = [round(v) for v in l.box]
             rows.append(r)
     p.tables["results"] = rows
     return p

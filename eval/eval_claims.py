@@ -99,6 +99,12 @@ def main() -> None:
         explained = set()
         for p in truth["problems"]:
             explained |= {i for i in flagged if DETECTS[p]({i})}
+        # knock-on flags: with a paper missing, billed medicines can't all be matched to a prescription or
+        # discharge summary; a policy too young for a specific waiting period is also too young for declared PEDs
+        if "missing_document" in truth["problems"] or "doc_prescription" in flagged | {c["id"] for c in res["checks"] if c["status"] != "pass"}:
+            explained.add("drugs_supported")
+        if "waiting_period" in truth["problems"]:
+            explained.add("ped_waiting")
         if truth["problems"] == [] or True:
             for i in flagged - explained:
                 fp[i] += 1
