@@ -351,12 +351,17 @@ INTAKE = {"Name": "name", "DOB (DD/MM/YYYY)": "dob", "Age": "age", "Address": "a
           "Policyholder Name": "policyholder_name", "Primary Reason for Visit": "reason_for_visit",
           "Duration": "duration", "If yes, list medications": "medications", "If yes, list allergies": "allergies",
           "If yes, list procedures/dates": "surgeries", "Occupation": "occupation", "Pharmacy Name": "pharmacy_name",
-          "Signature": "signature", "Date": "signature_date"}
+          "Signature": "signature", "Date": "signature_date",
+          # labels that only stop the value before them
+          "Preferred Contact Method": "_preferred_contact", "Have you been treated for this before?": "_treated",
+          "Phone Number": "pharmacy_phone", "Gender": "_gender", "Relationship to Patient": "relationship"}
 
 
 def parse_intake(page: OcrPage) -> Parsed:
     p = Parsed("intake")
     for k, (v, c, b) in key_values(_lines(page), INTAKE).items():
+        if k.startswith("_"):
+            continue
         p.put(k, v, c, k.replace("_", " ").capitalize(), b, "date" if k in ("dob", "signature_date") else None)
     meds = []
     for m in re.split(r"[,;]", str(p.fields.get("medications", {}).get("value") or "")):

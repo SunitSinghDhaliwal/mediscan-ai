@@ -133,6 +133,24 @@ def get_file(doc_id: int, db: Db, user: CurrentUser) -> Response:
                     headers={"Content-Disposition": f'inline; filename="document-{doc.id}"'})
 
 
+@router.get("/{doc_id}/page")
+def get_page(doc_id: int, db: Db, user: CurrentUser) -> Response:
+    """The page image the extraction coordinates refer to (first page, straightened), as JPEG."""
+    import cv2
+
+    from ..services.ocr import ROOT  # noqa: F401
+    from mediscan.extract.image import deskew, load
+
+    doc = _get_doc(db, doc_id)
+    if not can_view(db, user, doc):
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Document not found")
+    img, _ = deskew(load(storage.load(doc.sha256))[0])
+    ok, buf = cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 85])
+    audit(db, user, "view_file", "document", doc.id)
+    db.commit()
+    return Response(buf.tobytes(), media_type="image/jpeg", headers={"Cache-Control": "private, max-age=600"})
+
+
 class DocumentPatch(BaseModel):
     patient_id: int | None = None
     doc_type: DocType | None = None
