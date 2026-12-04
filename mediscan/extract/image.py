@@ -8,7 +8,7 @@ import numpy as np
 def load(data: bytes, max_side: int = 2400) -> list[np.ndarray]:
     """Returns one BGR image per page. PDFs are rendered at 200 dpi (needs pymupdf)."""
     if data[:5] == b"%PDF-":
-        import fitz  # pymupdf
+        import pymupdf as fitz
 
         pages = []
         with fitz.open(stream=data, filetype="pdf") as doc:
@@ -21,6 +21,37 @@ def load(data: bytes, max_side: int = 2400) -> list[np.ndarray]:
     if img is None:
         raise ValueError("not an image or PDF")
     return [_limit(img, max_side)]
+
+
+MAX_PAGES = 10  # longer PDFs are cut here (and the cut is reported); each page is one OCR call
+PAGE_GAP = 24  # pixels between stacked pages
+
+
+def load_pages(data: bytes) -> tuple[list[np.ndarray], int]:
+    """Every page, straightened, up to MAX_PAGES. Returns (pages, total page count in the file)."""
+    pages = load(data)
+    return [deskew(p)[0] for p in pages[:MAX_PAGES]], len(pages)
+
+
+def stack(pages: list[np.ndarray]) -> tuple[np.ndarray, list[int]]:
+    """Pages one under another on a white sheet, so a multi-page PDF is one tall image whose coordinates the
+    extraction (and the review screen's boxes) can use. Returns (image, y offset of each page)."""
+    if len(pages) == 1:
+        return pages[0], [0]
+    width = max(p.shape[1] for p in pages)
+    height = sum(p.shape[0] for p in pages) + PAGE_GAP * (len(pages) - 1)
+    out = np.full((height, width, 3), 255, np.uint8)
+    offsets, y = [], 0
+    for p in pages:
+        out[y:y + p.shape[0], : p.shape[1]] = p
+        offsets.append(y)
+        y += p.shape[0] + PAGE_GAP
+    return out, offsets
+
+
+def document_image(data: bytes) -> np.ndarray:
+    """The image the extraction coordinates refer to: all pages, straightened and stacked."""
+    return stack(load_pages(data)[0])[0]
 
 
 def _limit(img: np.ndarray, max_side: int) -> np.ndarray:

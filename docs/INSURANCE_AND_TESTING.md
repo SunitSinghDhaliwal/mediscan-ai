@@ -105,15 +105,18 @@ python -m mediscan.synth.generate --out data/synthetic --forms 200 --patients 20
   mismatch, duplicate bill, unsupported drug.
 
 `demo/data` is a fixed set from this generator: 40 forms, 6 clinical patients, 12 claims. These are the same
-images that were sent to Kaggle.
+images that were sent to Kaggle. It was made by an earlier version of the generator, which sometimes started
+the policy less than 36 months before an admission for a declared pre-existing disease. Claims C106 and C108
+have that (heart failure and coronary disease, policies 26 and 30 months old), so their truth files list
+`ped_waiting` as a problem too; today's generator never produces it by accident.
 
 ### The tests
 
 | Command | What it measures |
 |---|---|
-| `python -m pytest tests` | 21 unit tests of the parsers and validators |
-| `cd backend && python -m pytest` | 10 API tests (login, roles, upload, review, records, claims) using the `files` OCR backend |
-| `python eval/eval_forms.py --data demo/data/forms` | Encounter forms: exact-match per field, character error rate, tick-box accuracy, how many errors slipped past review |
+| `python -m pytest tests` | 69 tests of the engine: intake forms (tick boxes found and read on the 6 demo intake forms and a US-layout form in `tests/fixtures/`, US and Indian date order, text fields), multi-page PDFs, OCR engine choice, GPU timeout and fallback, saved GPU results, Unlimited-OCR output parsing, clinical alerts (allergy, curated and DDInter interactions, vitals, labs, trends), the claim checker on all 12 demo claims (every planted problem caught, clean claims pass), and real Tesseract reads of demo papers (skipped when Tesseract isn't installed) |
+| `cd backend && python -m pytest` | 16 API tests (login, roles, encryption, upload, de-duplication, live status, audit, sign-off rules, claim permissions, multi-page page image, intake tick boxes into the record) using the `files` OCR backend |
+| `python eval/eval_forms.py --data demo/data/forms [--engine unlimited]` | Encounter forms: exact-match per field, character error rate, tick-box accuracy, how many errors slipped past review |
 | `python eval/eval_docs.py` | Typed documents: type detection and key fields |
 | `python eval/eval_claims.py --data <claims> --engine tesseract` | Whole pipeline on claims: planted problems caught, false alarms |
 | `python eval/eval_claims.py --data <claims> --engine truth` | The rules alone, fed perfect readings |
@@ -126,26 +129,44 @@ Results are written to `eval/results/`.
 |---|---|
 | Encounter-form fields read exactly (40 forms) | 59.0%, character error rate 58.4% |
 | Tick boxes | 97.8% (adult form), 100% (child form) |
+| Intake-form tick boxes (no template) | 66 of 66 answers on the 6 demo intake forms, 13 of 13 on the US-layout test form |
 | Fields sent to a person (confidence < 0.80) | 1,067 of 2,240; 11.5% of auto-accepted fields were still wrong |
 | Typed documents, type detected (77 papers) | 100% |
 | Typed documents, key fields correct | 93.1% |
 | Claims, problems caught, rules alone | 29 of 29, no false alarms, all 10 clean claims pass |
+| Demo claims (12), rules alone | 10 of 10, no false alarms, all 5 clean claims pass (checked by `pytest tests`) |
 | Claims, problems caught, full pipeline with Tesseract | 26 of 29 (2 bill totals sent to a person as unread rows, 1 unprescribed drug missed) |
 | Speed | about 5 s per form on a laptop CPU |
 
 ### Unlimited-OCR
 
 On a Kaggle T4 (fp16, with the `masked_scatter_` patch) 7 of 10 demo papers came back as clean,
-layout-tagged text in 28 to 94 seconds each. The other 3 hit repetition loops. To get the GPU column of the
-table on a proper GPU (A6000, bfloat16):
+layout-tagged text in 28 to 94 seconds each. The other 3 hit repetition loops. **The GPU column of the README
+table has not been measured yet**: the A6000 with Unlimited-OCR is a separate machine. On that machine, with
+the repo and `requirements.txt` installed:
 
 ```bash
-python ocr_server/server.py                                   # on the GPU machine
-python scripts/ocr_batch.py                                   # or: kaggle/run_unlimited_ocr.py <images> <out>
-python scripts/import_kaggle_ocr.py <out folder> --images demo/data
-python eval/eval_forms.py --data demo/data/forms --ocr-dir ocr_cache/unlimited_by_path/forms
-python eval/eval_claims.py --data <claims> --engine unlimited --cache ocr_cache/unlimited
+python ocr_server/server.py                                   # terminal 1: the OCR server (see HANDOVER.md)
+
+# terminal 2: the same data the Tesseract numbers came from (fixed seed, so identical papers)
+python -m mediscan.synth.generate --out data/synthetic --forms 0 --patients 20 --claims 30
+python -m mediscan.synth.generate --out data/eval_claims --forms 0 --patients 0 --claims 30
+python eval/eval_forms.py --data demo/data/forms --engine unlimited        # -> eval/results/forms_unlimited.*
+python eval/eval_docs.py --engine unlimited                               # -> eval/results/docs_unlimited.json
+python eval/eval_claims.py --data data/eval_claims/claims --engine unlimited
 ```
+
+Then copy the numbers into the GPU column of the table in README.md and commit `eval/results/`.
+
+To keep the GPU readings for laptop demos (the app reuses them by file hash, see ARCHITECTURE.md):
+
+```bash
+python scripts/ocr_batch.py                                   # demo/data -> ocr_out/unlimited/<path>.json
+python scripts/import_kaggle_ocr.py ocr_out/unlimited --images demo/data   # -> ocr_cache/unlimited/
+```
+
+`ocr_cache/unlimited_by_path/forms` (written by the import) also works with
+`eval/eval_forms.py --ocr-dir`, which scores saved readings without the server running.
 
 ### Checking the app by hand
 

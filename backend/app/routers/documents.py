@@ -135,16 +135,16 @@ def get_file(doc_id: int, db: Db, user: CurrentUser) -> Response:
 
 @router.get("/{doc_id}/page")
 def get_page(doc_id: int, db: Db, user: CurrentUser) -> Response:
-    """The page image the extraction coordinates refer to (first page, straightened), as JPEG."""
+    """The image the extraction coordinates refer to (every page straightened and stacked), as JPEG."""
     import cv2
 
     from ..services.ocr import ROOT  # noqa: F401
-    from mediscan.extract.image import deskew, load
+    from mediscan.extract.image import document_image
 
     doc = _get_doc(db, doc_id)
     if not can_view(db, user, doc):
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Document not found")
-    img, _ = deskew(load(storage.load(doc.sha256))[0])
+    img = document_image(storage.load(doc.sha256))
     ok, buf = cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 85])
     audit(db, user, "view_file", "document", doc.id)
     db.commit()
@@ -220,12 +220,19 @@ def accept_confident(doc_id: int, db: Db, user: Staff) -> dict:
 
 @router.post("/{doc_id}/approve", response_model=DocumentOut)
 def approve(doc_id: int, db: Db, user: Staff) -> Document:
-    """Reviewed: the document's data becomes part of the patient record (pending fields count as accepted)."""
+    """Reviewed: the document's data becomes part of the patient record. Values read with confidence below the
+    review threshold must have been checked (accepted, corrected or rejected) first; the remaining pending
+    values were read confidently and count as accepted."""
     doc = _get_doc(db, doc_id)
     if doc.status not in (DocStatus.needs_review, DocStatus.approved):
         raise HTTPException(status.HTTP_409_CONFLICT, "Document is not ready for approval")
     if doc.patient_id is None:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "Link the document to a patient first")
+    unchecked = records.unchecked_fields(doc, get_settings().review_threshold)
+    if unchecked:
+        raise HTTPException(status.HTTP_409_CONFLICT,
+                            {"message": f"{len(unchecked)} value(s) read with low confidence still need checking",
+                             "fields": [f.key for f in unchecked]})
     for f in doc.fields:
         if f.status == FieldStatus.pending:
             f.status = FieldStatus.accepted

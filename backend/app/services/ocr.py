@@ -29,7 +29,7 @@ class MediscanEngine:
         backend = {"http": "unlimited"}.get(s.ocr_backend, s.ocr_backend)
         self.engine = Engine(ocr=backend, unlimited_url=s.ocr_url,
                              cache_dir=s.ocr_cache_dir if s.ocr_cache_dir.is_dir() and backend != "files" else None,
-                             files_dir=s.ocr_samples_dir)
+                             files_dir=s.ocr_samples_dir, timeout=s.ocr_timeout_s)
 
     def extract(self, data: bytes, filename: str) -> dict:
         return self.engine.process(data, filename).to_json()

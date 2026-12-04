@@ -7,6 +7,7 @@ import re
 from dataclasses import asdict, dataclass
 
 from ..synth.catalog import ALLERGENS, MEDS
+from . import ddinter
 
 # Curated interactions (generic pairs). DDInter covers most pairs; these are the clinically important ones
 # its public download misses (both drugs in the cardiovascular ATC group) plus common Indian OPD pairs.
@@ -90,16 +91,25 @@ def allergy_alerts(allergies: list[dict], meds: list[dict]) -> list[Alert]:
 
 
 def interaction_alerts(meds: list[dict]) -> list[Alert]:
+    """Curated pairs first (they carry a written explanation); then DDInter's major and moderate pairs when its
+    CSVs have been downloaded (see ddinter.py)."""
     out, seen = [], set()
     for i, a in enumerate(meds):
         for b in meds[i + 1:]:
             for ga in generics_of(a):
                 for gb in generics_of(b):
                     key = frozenset({ga, gb})
-                    if key in INTERACTIONS and key not in seen:
-                        seen.add(key)
+                    if key in seen or ga == gb:
+                        continue
+                    if key in INTERACTIONS:
                         sev, why = INTERACTIONS[key]
-                        out.append(Alert("interaction", sev, f"{a.get('name')} + {b.get('name')}", why,
+                    elif level := ddinter.lookup(ga, gb):
+                        sev, why = level, (f"DDInter lists {ga} with {gb} as a {level} interaction. "
+                                           "Check the combination is intended and monitor.")
+                    else:
+                        continue
+                    seen.add(key)
+                    out.append(Alert("interaction", sev, f"{a.get('name')} + {b.get('name')}", why,
                                          [{"type": "medication", "id": a.get("id"), "document_id": a.get("document_id")},
                                           {"type": "medication", "id": b.get("id"), "document_id": b.get("document_id")}]))
     return out

@@ -169,4 +169,6 @@ export function Empty({ title, children }) {
   );
 }
 
-export const engineName = (e) => (e || "-").replace(" (cached GPU run)", ", saved GPU run").replace(/^tesseract/i, "Tesseract").replace(/^unlimited(-ocr)?/i, "Unlimited-OCR").replace(/^files/, "Prepared text");
+// a multi-page document read by more than one engine is reported as "unlimited + tesseract (...)"
+export const engineName = (e) => (e || "-").split(" + ").map((one) => one.replace(" (cached GPU run)", ", saved GPU run")
+  .replace(/^tesseract/i, "Tesseract").replace(/^unlimited(-ocr)?/i, "Unlimited-OCR").replace(/^files/, "Prepared text")).join(" + ");

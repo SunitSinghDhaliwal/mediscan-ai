@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "MediScan AI API: document ingestion, OCR jobs, patient records"
 requires-python = ">=3.10"
 dependencies = [
-    "emr-form-parser",
+    "mediscan",
     "fastapi>=0.115",
     "uvicorn[standard]>=0.30",
     "sqlalchemy>=2.0.30",
@@ -27,7 +27,7 @@ dependencies = [
 test = ["pytest>=8"]
 
 [tool.uv.sources]
-emr-form-parser = { path = "..", editable = true }
+mediscan = { path = "..", editable = true }
 
 [build-system]
 requires = ["setuptools>=61"]

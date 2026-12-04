@@ -23,10 +23,11 @@ from rapidfuzz import fuzz
 from ..ocr import tesseract, unlimited
 
 log = logging.getLogger("mediscan.engine")
-from ..ocr.base import OcrPage, norm
+from ..ocr.base import OcrPage, merge, norm
 from .documents import PARSERS, Parsed
 from .forms import extract_form
-from .image import deskew, load, remove_rules
+from .image import load_pages, remove_rules, stack
+from .tickboxes import find_boxes, mask_boxes, read_tickboxes
 
 REVIEW_THRESHOLD = 0.80
 
@@ -78,6 +79,8 @@ class Result:
     engine: str = ""
     ms: int = 0
     classification_conf: float = 0.0
+    pages: int = 1  # pages read
+    pages_total: int = 1  # pages in the file (more than `pages` when a long PDF was cut at MAX_PAGES)
 
     @property
     def confidence(self) -> float:
@@ -92,7 +95,7 @@ class Result:
         return {"doc_type": self.doc_type, "title": self.title, "fields": self.fields, "tables": self.tables,
                 "width": self.width, "height": self.height, "engine": self.engine, "ms": self.ms,
                 "confidence": self.confidence, "needs_review": self.needs_review,
-                "classification_conf": self.classification_conf,
+                "classification_conf": self.classification_conf, "pages": self.pages, "pages_total": self.pages_total,
                 "ocr_text": "\n".join(" ".join(w[0] for w in l["words"]) for l in self.ocr.get("lines", []))}
 
 
@@ -106,21 +109,24 @@ def looks_readable(page: OcrPage) -> bool:
 
 class Engine:
     def __init__(self, ocr: str = "auto", unlimited_url: str = "http://127.0.0.1:8001",
-                 cache_dir: Path | None = None, files_dir: Path | None = None):
+                 cache_dir: Path | None = None, files_dir: Path | None = None, timeout: float = 300):
         self.ocr = ocr
         self.files_dir = files_dir  # "files": OCR text prepared earlier as <stem>.md (tests, offline demos)
         self.url = unlimited_url
         self.cache_dir = cache_dir
+        # seconds to wait for one page from the GPU server; in "auto" mode Tesseract reads the page after that.
+        # The server stops generating on its own after OCR_MAX_SECONDS, so it doesn't stay busy after we give up.
+        self.timeout = timeout
 
     def engine_name(self) -> str:
         if self.ocr == "auto":
             return "unlimited" if unlimited.health(self.url) else "tesseract"
         return self.ocr
 
-    def _cached(self, sha: str, w: int, h: int) -> OcrPage | None:
+    def _cached(self, key: str, w: int, h: int) -> OcrPage | None:
         if not self.cache_dir:
             return None
-        p = self.cache_dir / f"{sha}.json"
+        p = self.cache_dir / f"{key}.json"
         if not p.is_file():
             return None
         d = json.loads(p.read_text())
@@ -128,14 +134,17 @@ class Engine:
         page.engine, page.ms = "unlimited (cached GPU run)", d.get("ms", 0)
         return page
 
-    def page_ocr(self, data: bytes, filename: str, img) -> OcrPage:
+    def page_ocr(self, data: bytes, filename: str, img, page_no: int = 0, name: str | None = None) -> OcrPage:
+        """OCR one page. The cache key is the file's SHA-256 for the first page, <sha>_p<n> for page n > 1."""
         h, w = img.shape[:2]
         sha = hashlib.sha256(data).hexdigest()
-        cached = self._cached(sha, w, h)
+        cached = self._cached(sha if page_no == 0 else f"{sha}_p{page_no + 1}", w, h)
         if cached is not None:
             return cached
-        name = self.engine_name()
+        name = name or self.engine_name()
         if name == "files":
+            if page_no > 0:  # prepared text covers the whole file
+                return OcrPage(w, h, [], "files")
             src = Path(self.files_dir or ".") / f"{Path(filename).stem}.md"
             if not src.is_file():
                 raise FileNotFoundError(f"no prepared OCR output {src.name}")
@@ -145,7 +154,7 @@ class Engine:
         if name == "unlimited":
             ok, buf = cv2.imencode(".png", img)
             try:
-                page = unlimited.run(buf.tobytes(), filename, self.url, w, h, timeout=600 if self.ocr == "unlimited" else 180)
+                page = unlimited.run(buf.tobytes(), filename, self.url, w, h, timeout=self.timeout)
             except Exception as e:  # GPU server down, timed out or errored mid-request
                 if self.ocr == "unlimited":
                     raise
@@ -172,26 +181,46 @@ class Engine:
     def process(self, data: bytes, filename: str = "upload.jpg") -> Result:
         t0 = time.perf_counter()
         try:
-            img = load(data)[0]
+            imgs, total = load_pages(data)
         except ValueError:
             if self.ocr != "files":
                 raise
-            img = np.full((1100, 850, 3), 255, np.uint8)  # prepared text, image not needed
-        img, _ = deskew(img)
-        # cached / GPU outputs refer to the original image, so OCR the bytes as uploaded when cached
-        page = self.page_ocr(data, filename, img)
+            imgs, total = [np.full((1100, 850, 3), 255, np.uint8)], 1  # prepared text, image not needed
+        # every page of a PDF is read; the pages are stacked into one tall image so the parsers (and the
+        # review screen's boxes) work on a single coordinate system
+        name = self.engine_name() if self.ocr == "auto" else self.ocr  # one health check per document
+        pages = [self.page_ocr(data, filename, im, i, name) for i, im in enumerate(imgs)]
+        img, offsets = stack(imgs)
+        page = merge(pages, offsets, img.shape[1], img.shape[0])
         doc_type, cconf = classify(page)
+        page_boxes: list[list] = []
+        if doc_type == "intake":
+            # tick boxes: found on each page, and pages Tesseract read are read again with the boxes painted
+            # out, so tick marks don't turn into junk ("XlPhone", "LlYes") in the words around them
+            page_boxes = [find_boxes(im) for im in imgs]
+            for i, (im, bx) in enumerate(zip(imgs, page_boxes)):
+                if bx and pages[i].engine.startswith("tesseract"):
+                    note = pages[i].engine[len("tesseract ("):-1] if "(" in pages[i].engine else None
+                    pages[i] = self._tesseract(mask_boxes(im, bx), note=note)
+            page = merge(pages, offsets, img.shape[1], img.shape[0])
         tables: dict[str, list] = {}
         if doc_type in ("patient_encounter_form", "encounter_form_child"):
-            form_page = page if not page.engine.startswith("tesseract") else tesseract.run(img)  # sparse mode for anchors
-            res = extract_form(img, form_page, doc_type, zone_ocr=page.engine.startswith("tesseract"))
+            # encounter forms are one page: register the template on the first page (it sits at y = 0)
+            img0, page0 = imgs[0], pages[0]
+            zone_ocr = page0.engine.startswith("tesseract")
+            form_page = page0 if not zone_ocr else tesseract.run(img0)  # sparse mode for anchors
+            res = extract_form(img0, form_page, doc_type, zone_ocr=zone_ocr)
             fields = res["fields"]
             tables["registration"] = [res["registration"]]
         elif doc_type in PARSERS:
             parsed: Parsed = PARSERS[doc_type](page)
             fields, tables = parsed.fields, parsed.tables
+            if doc_type == "intake":  # tick boxes (gender, conditions, allergies yes/no, smoking, ...), from pixels
+                boxes = [(x0, y0 + dy, x1, y1 + dy) for bx, dy in zip(page_boxes, offsets) for x0, y0, x1, y1 in bx]
+                for key, f in read_tickboxes(img, page, boxes).items():
+                    fields.setdefault(key, f)
         else:
             fields = {}
         h, w = img.shape[:2]
         return Result(doc_type, TITLES[doc_type], fields, tables, page.to_json(), w, h, page.engine,
-                      int((time.perf_counter() - t0) * 1000), cconf)
+                      int((time.perf_counter() - t0) * 1000), cconf, len(imgs), total)

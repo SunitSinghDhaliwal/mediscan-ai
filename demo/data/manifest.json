@@ -399,7 +399,8 @@
   {
    "claim_id": "C106",
    "problems": [
-    "missing_document"
+    "missing_document",
+    "ped_waiting"
    ],
    "documents": 6
   },
@@ -412,7 +413,8 @@
    "claim_id": "C108",
    "problems": [
     "policy_inactive",
-    "claimed_exceeds_billed"
+    "claimed_exceeds_billed",
+    "ped_waiting"
    ],
    "documents": 7
   },

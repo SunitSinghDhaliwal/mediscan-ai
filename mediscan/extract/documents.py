@@ -50,9 +50,10 @@ NO_COLON = {"Gross Total", "Less: Advance paid", "Balance paid at discharge"}
 
 
 def _label_re(label: str) -> str:
-    """Printed labels end in ':' - requiring it stops 'Room' or 'Follow-up' matching inside a value."""
+    """Printed labels end in ':' - requiring it stops 'Room' or 'Follow-up' matching inside a value.
+    A question ("Have you been treated for this before?") ends at its '?'."""
     parts = [re.escape(p) for p in re.split(r"\s+", label.strip())]
-    tail = r"\s*[:;]?" if label in NO_COLON else r"\s*[:;]"
+    tail = r"\s*[:;]?" if label in NO_COLON or label.endswith("?") else r"\s*[:;]"
     return r"(?<![A-Za-z])" + r"\s*".join(parts) + tail
 
 
@@ -346,8 +347,9 @@ def parse_policy(page: OcrPage) -> Parsed:
     return p
 
 
-INTAKE = {"Name": "name", "DOB (DD/MM/YYYY)": "dob", "Age": "age", "Address": "address", "City": "city",
-          "State": "state", "PIN Code": "pin", "Email": "email", "Phone": "phone",
+INTAKE = {"Name": "name", "DOB (DD/MM/YYYY)": "dob", "DOB (MM/DD/YYYY)": "dob", "Date of Birth": "dob", "DOB": "dob",
+          "Age": "age", "Address": "address", "City": "city",
+          "State": "state", "PIN Code": "pin", "Zip Code": "pin", "Zip": "pin", "Email": "email", "Phone": "phone",
           "Emergency Contact Name": "emergency_contact_name", "Relationship to Patient": "relationship",
           "Provider": "insurance_provider", "Policy number": "policy_number", "Group Number": "group_number",
           "Policyholder Name": "policyholder_name", "Primary Reason for Visit": "reason_for_visit",
@@ -361,10 +363,21 @@ INTAKE = {"Name": "name", "DOB (DD/MM/YYYY)": "dob", "Age": "age", "Address": "a
 
 def parse_intake(page: OcrPage) -> Parsed:
     p = Parsed("intake")
-    for k, (v, c, b) in key_values(_lines(page), INTAKE).items():
+    lines = _lines(page)
+    # US-style forms print "DOB (MM/DD/YYYY)": read every date on the form month first (stored as DD/MM/YYYY)
+    date_kind = "date_mdy" if re.search(r"\bMM\s*/\s*DD\b", page.text) else "date"
+    for k, (v, c, b) in key_values(lines, INTAKE).items():
         if k.startswith("_"):
             continue
-        p.put(k, v, c, k.replace("_", " ").capitalize(), b, "date" if k in ("dob", "signature_date") else None)
+        p.put(k, v, c, k.replace("_", " ").capitalize(), b, date_kind if k in ("dob", "signature_date") else None)
+    # the emergency contact's phone shares its row with the name ("Phone:" alone is the patient's own)
+    for line in lines:
+        if re.search(r"emergency contact", line.text, re.I):
+            kv = key_values([line], {"Emergency Contact Name": "_name", "Phone": "emergency_contact_phone"})
+            if kv.get("emergency_contact_phone", ("",))[0]:
+                v, c, b = kv["emergency_contact_phone"]
+                p.put("emergency_contact_phone", v, c, "Emergency contact phone", b)
+            break
     meds = []
     for m in re.split(r"[,;]", str(p.fields.get("medications", {}).get("value") or "")):
         r = med_row(m, p.fields["medications"]["conf"]) if m.strip() else None

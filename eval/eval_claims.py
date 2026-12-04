@@ -22,7 +22,10 @@ DETECTS = {"missing_document": lambda ids: any(i.startswith("doc_") and i not in
            "bill_total_mismatch": lambda ids: "bill_maths" in ids, "claimed_exceeds_billed": lambda ids: "claimed_vs_billed" in ids,
            "room_rent_over_cap": lambda ids: "room_rent" in ids, "waiting_period": lambda ids: "specific_waiting" in ids,
            "policy_inactive": lambda ids: "policy_active" in ids, "diagnosis_mismatch": lambda ids: "diagnosis_match" in ids,
-           "duplicate_bill": lambda ids: "duplicate_bill" in ids, "unsupported_drug": lambda ids: "drugs_supported" in ids}
+           "duplicate_bill": lambda ids: "duplicate_bill" in ids, "unsupported_drug": lambda ids: "drugs_supported" in ids,
+           # not planted by today's generator, but present in two demo claims made by an earlier version
+           # (policy younger than 36 months, admitted for a declared pre-existing disease)
+           "ped_waiting": lambda ids: "ped_waiting" in ids}
 IGNORE = {"non_payable", "doc_lab_report", "doc_prescription", "extraction"}  # informational, expected on clean claims
 
 

@@ -15,4 +15,4 @@ opencv-python-headless>=4.8
 pillow>=10
 rapidfuzz>=3
 pytesseract>=0.3.10
-pymupdf>=1.24
+pymupdf>=1.24.3

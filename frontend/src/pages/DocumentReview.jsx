@@ -139,6 +139,8 @@ export default function DocumentReview({ readOnly }) {
           <div className="row small muted" style={{ marginTop: 8, gap: 14 }}>
             <StatusPill status={doc.status} />
             {doc.ocr_engine && <span>Read by {engineName(doc.ocr_engine)}{doc.ocr_ms ? ` in ${(doc.ocr_ms / 1000).toFixed(1)} s` : ""}</span>}
+            {ext.pages > 1 && <span>{ext.pages} pages</span>}
+            {ext.pages_total > ext.pages && <span style={{ color: "var(--amber)" }}>Only the first {ext.pages} of {ext.pages_total} pages were read</span>}
             {ext.tables?.registration?.[0]?.matched > 0 && <span>Form layout matched on {ext.tables.registration[0].matched} printed labels</span>}
           </div>
         </div>
@@ -150,10 +152,11 @@ export default function DocumentReview({ readOnly }) {
                 <div className="bar" style={{ marginTop: 7 }}><div style={{ width: `${(done / total) * 100}%`, background: "var(--pen)" }} /></div>
               </div>
             )}
-            <button className="primary" disabled={busy || !doc.patient_id}
-              title={doc.patient_id ? "" : "Match this paper to a patient first"}
+            <button className="primary" disabled={busy || !doc.patient_id || toCheck.length > 0}
+              title={!doc.patient_id ? "Match this paper to a patient first"
+                : toCheck.length ? "Values read with low confidence must be confirmed, corrected or rejected first" : ""}
               onClick={async () => { if (await act(`/api/documents/${id}/approve`)) nav(`/patients/${doc.patient_id}`); }}>
-              {toCheck.length ? "Sign off anyway" : "Sign off and add to record"}
+              {toCheck.length ? `Check ${toCheck.length} more to sign off` : "Sign off and add to record"}
             </button>
           </div>
         )}

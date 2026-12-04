@@ -9,18 +9,25 @@ Loads Unlimited-OCR once (Transformers) and serves:
 result.md, which save_results writes, drops those tags and glues neighbouring blocks together,
 so we take infer()'s return value instead and keep the layout for the parser.
 
-Run it in the Python environment where Unlimited-OCR already works (the one runScript.py uses):
+Run it in the Python environment where Unlimited-OCR already works (the one ocr_server/reference/runScript.py uses):
     pip install -r ocr_server/requirements.txt
     $env:UNLIMITED_OCR_MODEL = "F:\\OCR-Capstone\\UnlimitedOCR"   (PowerShell; the folder with the model files)
     python ocr_server/server.py                               (http://127.0.0.1:8001)
 
-Settings (environment variables; defaults match runScript.py, which is known to work on the A6000):
+Settings (environment variables; defaults match ocr_server/reference/runScript.py, which is known to work on the A6000):
     UNLIMITED_OCR_MODEL   local model folder or HF id      default baidu/Unlimited-OCR
     OCR_PROMPT            prompt for single images         default "<image>Document parsing"
     OCR_MODE              base | gundam                    default base
     OCR_MAX_LENGTH        max tokens generated per page    default 8192
+    OCR_MAX_SECONDS       stop generating a page after this many seconds   default 180
     OCR_NO_REPEAT_NGRAM   0 = off (runScript.py), 35 = model card's loop guard   default 0
-    OCR_HOST, OCR_PORT    default 127.0.0.1, 8001
+    OCR_HOST, OCR_PORT    default 127.0.0.1, 8001 (OCR_HOST=0.0.0.0 when the app runs on another machine;
+                          the server has no login, so only on a trusted network)
+
+OCR_MAX_LENGTH and OCR_MAX_SECONDS are enforced on the model's generate() call itself (see _cap_generation):
+some versions of the model's infer() ignore max_length and allow up to 32768 new tokens, so a page that
+falls into a repetition loop could otherwise keep the GPU busy for many minutes after the app gave up on it.
+The app's MEDISCAN_OCR_TIMEOUT_S (default 300) should stay above OCR_MAX_SECONDS.
 """
 import os
 import tempfile
@@ -38,6 +45,7 @@ PROMPT = os.environ.get("OCR_PROMPT", "<image>Document parsing")
 MODE = os.environ.get("OCR_MODE", "base")
 MAX_LENGTH = int(os.environ.get("OCR_MAX_LENGTH", "8192"))
 NO_REPEAT_NGRAM = int(os.environ.get("OCR_NO_REPEAT_NGRAM", "0"))
+MAX_SECONDS = float(os.environ.get("OCR_MAX_SECONDS", "180"))
 # from the model card: base = one 1024px view, gundam = tiled crops (can help on dense small text)
 SIZES = {"base": {"base_size": 1024, "image_size": 1024, "crop_mode": False},
          "gundam": {"base_size": 1024, "image_size": 640, "crop_mode": True}}
@@ -58,8 +66,26 @@ _model = AutoModel.from_pretrained(MODEL, trust_remote_code=True, use_safetensor
                                    device_map="cuda").eval()
 
 
+def _cap_generation(model, max_new_tokens: int, max_seconds: float) -> None:
+    """Wrap model.generate so every call (infer() and infer_multi() call it internally) is capped in tokens
+    and in wall-clock time, whatever limits the model code itself passes."""
+    generate = model.generate
+
+    def capped(*args, **kwargs):
+        kwargs.pop("max_length", None)  # max_length counts the prompt (image tokens) too; cap new tokens instead
+        kwargs["max_new_tokens"] = min(kwargs.get("max_new_tokens") or max_new_tokens, max_new_tokens)
+        if max_seconds > 0:
+            kwargs["max_time"] = min(kwargs.get("max_time") or max_seconds, max_seconds)
+        return generate(*args, **kwargs)
+
+    model.generate = capped
+
+
+_cap_generation(_model, MAX_LENGTH, MAX_SECONDS)
+
+
 def _pdf_to_pngs(pdf: Path, out_dir: Path) -> list[str]:
-    import fitz  # pymupdf
+    import pymupdf as fitz
 
     paths = []
     with fitz.open(pdf) as doc:
@@ -110,6 +136,7 @@ def ocr(file: UploadFile = File(...)) -> dict:
 @app.get("/health")
 def health() -> dict:
     return {"status": "ok", "model": MODEL, "mode": MODE, "prompt": PROMPT, "max_length": MAX_LENGTH,
+            "max_seconds": MAX_SECONDS,
             "no_repeat_ngram_size": NO_REPEAT_NGRAM, "gpu": torch.cuda.get_device_name(0)}
 
 

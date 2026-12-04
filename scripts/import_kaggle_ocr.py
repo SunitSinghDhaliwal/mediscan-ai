@@ -1,8 +1,9 @@
 """Turn a Kaggle Unlimited-OCR run into the OCR cache the app reads.
 
-    python scripts/import_kaggle_ocr.py <kaggle ocr folder> [--images demo/data]
+    python scripts/import_kaggle_ocr.py <ocr output folder> [--images demo/data]
 
-The Kaggle notebook (kaggle/run_unlimited_ocr.py) writes <relative path>.json for every image it read;
+The Kaggle notebook (kaggle/run_unlimited_ocr.py) and scripts/ocr_batch.py write <relative path>.json for every
+image they read;
 the app looks results up by the image's SHA-256, so this copies each one to ocr_cache/unlimited/<sha>.json.
 It also writes ocr_cache/unlimited_by_path/ (same files, original layout) for eval/eval_forms.py --ocr-dir.
 """
@@ -13,6 +14,7 @@ import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".tif", ".tiff", ".webp", ".pdf")
 
 
 def main() -> None:
@@ -25,9 +27,12 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     n = bad = missing = 0
     for j in sorted(args.ocr_dir.rglob("*.json")):
-        rel = j.relative_to(args.ocr_dir).with_suffix(".jpg")
-        img = args.images / rel
-        if not img.is_file():
+        if j.name.startswith("_"):
+            continue
+        rel = j.relative_to(args.ocr_dir)
+        img = next((args.images / rel.with_suffix(ext) for ext in IMAGE_EXTS
+                    if (args.images / rel.with_suffix(ext)).is_file()), None)
+        if img is None:
             missing += 1
             continue
         d = json.loads(j.read_text())

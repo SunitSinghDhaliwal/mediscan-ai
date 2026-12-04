@@ -26,7 +26,9 @@ class Settings(BaseSettings):
     # "unlimited" / "tesseract" force one engine. "http" is the old name for "unlimited".
     ocr_backend: Literal["auto", "unlimited", "tesseract", "http", "files"] = "auto"
     ocr_url: str = "http://127.0.0.1:8001"
-    ocr_timeout_s: float = 900
+    # seconds to wait for one page from the GPU server before Tesseract reads it instead ("auto" mode).
+    # Keep it above the server's OCR_MAX_SECONDS (default 180), which caps the model's generation time.
+    ocr_timeout_s: float = 300
     ocr_samples_dir: Path = ROOT / "samples" / "ocr"
     # earlier Unlimited-OCR outputs (<sha256>.json) - lets a laptop show GPU results for known files
     ocr_cache_dir: Path = ROOT / "ocr_cache" / "unlimited"

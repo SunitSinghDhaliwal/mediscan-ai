@@ -42,6 +42,14 @@ def value_of(doc: Document, key: str) -> Any:
     return None
 
 
+def unchecked_fields(doc: Document, threshold: float) -> list[ExtractedField]:
+    """Values read with confidence below the threshold that no one has accepted, corrected or rejected yet.
+    Tick-box groups (read from pixels, shown separately on the review screen) are not counted."""
+    ext = (doc.extraction or {}).get("fields", {})
+    return [f for f in doc.fields if f.status == FieldStatus.pending and (f.confidence or 0) < threshold
+            and "options" not in ext.get(f.key, {})]
+
+
 def store_extraction(db: Session, doc: Document, result: dict, threshold: float) -> None:
     doc.extraction = result
     doc.doc_type = DocType(result["doc_type"]) if result["doc_type"] in DocType._value2member_map_ else DocType.unknown
@@ -151,9 +159,11 @@ def apply_to_record(db: Session, doc: Document) -> None:
             if rx.strip():
                 db.add(Medication(patient_id=pid, document_id=did, name=rx.strip(), prescribed_on=when, active=True))
     if doc.doc_type == DocType.intake:
-        for c in str(f.get("conditions") or "").split(","):
-            if c.strip():
-                db.add(Diagnosis(patient_id=pid, document_id=did, description=c.strip(), diagnosed_on=when))
+        # ticked conditions arrive as a list (tick boxes); a corrected value may be typed in as text
+        conds = f.get("conditions") or []
+        for c in conds if isinstance(conds, list) else str(conds).split(","):
+            if str(c).strip():
+                db.add(Diagnosis(patient_id=pid, document_id=did, description=str(c).strip(), diagnosed_on=when))
     # a newer prescription supersedes short courses from older ones
     if doc.doc_type in (DocType.prescription, DocType.discharge_summary) and when:
         for m in db.scalars(select(Medication).where(Medication.patient_id == pid, Medication.document_id != did)):

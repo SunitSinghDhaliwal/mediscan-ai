@@ -24,9 +24,8 @@ MEDISCAN_DATA_KEY={data_key}
 # Force one with "unlimited" or "tesseract".
 MEDISCAN_OCR_BACKEND=auto
 MEDISCAN_OCR_URL=http://127.0.0.1:8001
-
-# Kaggle API token, used only by scripts/fetch_datasets.py
-KAGGLE_API_TOKEN=
+# Seconds to wait for one page from the GPU server before Tesseract reads it instead
+# MEDISCAN_OCR_TIMEOUT_S=300
 """
 
 

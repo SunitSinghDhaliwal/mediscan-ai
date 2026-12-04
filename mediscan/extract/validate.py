@@ -37,6 +37,12 @@ def _date(s: str) -> str | None:
     return f"{dd:02d}/{mm:02d}/{yy}"
 
 
+def _date_mdy(s: str) -> str | None:
+    """A US-style month/day/year date, returned as DD/MM/YYYY like every other date in the app."""
+    m = re.search(r"(\d{1,2})(\s*[/\-.,]\s*)(\d{1,2})(\s*[/\-.,]\s*\d{2,4})", s.translate(DIGIT_FIX))
+    return _date(f"{m.group(3)}/{m.group(1)}{m.group(4).strip()}" if m else s)
+
+
 def _time(s: str) -> str | None:
     d = digits(s, ":.")
     m = re.search(r"(\d{1,2})[:.]?(\d{2})", d)
@@ -125,7 +131,7 @@ def _datetime(s: str) -> str | None:
 
 
 VALIDATORS: dict[str, Callable[[str], str | None]] = {
-    "date": _date, "time": _time, "datetime": _datetime, "phone": _phone, "bp": _bp,
+    "date": _date, "date_mdy": _date_mdy, "time": _time, "datetime": _datetime, "phone": _phone, "bp": _bp,
     "age": _num(0, 120), "temp": _num(30, 43, 1), "pulse": _num(25, 230), "rr": _num(4, 60), "sao2": _num(50, 100),
     "glucose": _num(20, 700), "gcs": _num(3, 15), "phn": _digits_n(10), "id4": _digits_n(4), "id5": _digits_n(5),
     "category": _choice("AEPSU"), "avpu": _choice("AVPU"), "icd10": _icd10,
