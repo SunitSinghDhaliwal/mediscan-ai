@@ -96,6 +96,7 @@ Unlimited-OCR's output differs from Tesseract's:
 |---|---|
 | Document type for every paper | `SIGNATURES`, `classify()` in `mediscan/extract/engine.py` |
 | IRDAI claim form | `parse_claim_form`, `IRDAI_SECTIONS`, `_parse_irdai`, `_tidy`, `_uncomb`, `_box_date` in `mediscan/extract/documents.py` |
+| Claim form tick boxes (gender, relationship, room, document check list, ...) | `mediscan/extract/claim_ticks.py`, read from pixels. Labels are placed with a Tesseract reading of the page even when Unlimited-OCR read it, so **keep Tesseract installed on the GPU machine**: without it the tick boxes are left for the reviewer. |
 | Medical certificate | `parse_certificate` (regexes over the page's prose), same file |
 | Vaccination card | `parse_vaccination_card`, `_inline_values`, `_vaccinations` (grid read by word position), same file |
 | Other typed documents | `parse_prescription`, `parse_lab`, `parse_discharge`, `parse_bill`, `parse_receipt`, `parse_policy`, `parse_intake`, same file |

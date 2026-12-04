@@ -130,6 +130,30 @@ def _code(prefix_letters: int) -> Callable[[str], str | None]:
     return f
 
 
+def _pan(s: str) -> str | None:
+    """Indian PAN: five letters, four digits, a letter (ABCDE1234F). Each position takes only its own kind,
+    so an OCR'd S among the digits is a 5 and a 0 among the letters is an O."""
+    s = re.sub(r"[^A-Za-z0-9]", "", s).upper()
+    if len(s) != 10:
+        return None
+    v = s[:5].translate(LETTER_FIX) + s[5:9].translate(DIGIT_FIX) + s[9].translate(LETTER_FIX)
+    return v if re.fullmatch(r"[A-Z]{5}\d{4}[A-Z]", v) else None
+
+
+def _ifsc(s: str) -> str | None:
+    """Indian IFSC: four letters (the bank), always a zero, six letters or digits (the branch)."""
+    s = re.sub(r"[^A-Za-z0-9]", "", s).upper()
+    if len(s) != 11:
+        return None
+    v = s[:4].translate(LETTER_FIX) + s[4].translate(DIGIT_FIX) + s[5:]
+    return v if re.fullmatch(r"[A-Z]{4}0[A-Z0-9]{6}", v) else None
+
+
+def _account(s: str) -> str | None:
+    d = digits(s)
+    return d if 9 <= len(d) <= 18 else None
+
+
 def _datetime(s: str) -> str | None:
     d = _date(s)
     t = re.search(r"(\d{1,2}\s*[:.]\s*\d{2})\s*$", s.translate(DIGIT_FIX))
@@ -143,6 +167,7 @@ VALIDATORS: dict[str, Callable[[str], str | None]] = {
     "glucose": _num(20, 700), "gcs": _num(3, 15), "phn": _digits_n(10), "id4": _digits_n(4), "id5": _digits_n(5),
     "category": _choice("AEPSU"), "avpu": _choice("AVPU"), "icd10": _icd10,
     "code2": _code(2), "code3": _code(3), "policy": lambda s: _code(len(re.match(r"\D*", s.strip()).group(0)) or 2)(s),
+    "pan": _pan, "ifsc": _ifsc, "pin": _digits_n(6), "account": _account,
 }
 
 
