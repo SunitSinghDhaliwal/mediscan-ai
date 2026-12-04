@@ -22,7 +22,10 @@ DETECTS = {"missing_document": lambda ids: any(i.startswith("doc_") and i not in
            "bill_total_mismatch": lambda ids: "bill_maths" in ids, "claimed_exceeds_billed": lambda ids: "claimed_vs_billed" in ids,
            "room_rent_over_cap": lambda ids: "room_rent" in ids, "waiting_period": lambda ids: "specific_waiting" in ids,
            "policy_inactive": lambda ids: "policy_active" in ids, "diagnosis_mismatch": lambda ids: "diagnosis_match" in ids,
-           "duplicate_bill": lambda ids: "duplicate_bill" in ids, "unsupported_drug": lambda ids: "drugs_supported" in ids}
+           "duplicate_bill": lambda ids: "duplicate_bill" in ids, "unsupported_drug": lambda ids: "drugs_supported" in ids,
+           # not planted by today's generator, but present in two demo claims made by an earlier version
+           # (policy younger than 36 months, admitted for a declared pre-existing disease)
+           "ped_waiting": lambda ids: "ped_waiting" in ids}
 IGNORE = {"non_payable", "doc_lab_report", "doc_prescription", "extraction"}  # informational, expected on clean claims
 
 
@@ -36,11 +39,11 @@ def truth_doc(d: dict) -> dict:
     f = {}
     put = lambda key, v: f.__setitem__(key, {"value": v, "conf": 1.0})  # noqa: E731
     tables = {}
-    if k == "claim_form":
-        for key in ("policy_no", "patient_name", "diagnosis", "icd10", "hospital"):
-            put(key, t[key])
+    if k == "claim_form":  # one page of the IRDAI form (Part A or B), or the older one-page form: what it carries
+        for key in ("policy_no", "patient_name", "diagnosis", "icd10", "hospital", "claimed_amount", "billed_amount"):
+            if t.get(key) not in (None, ""):
+                put(key, t[key])
         put("admission_date", D(t["admission_date"])); put("discharge_date", D(t["discharge_date"]))
-        put("claimed_amount", t["claimed_amount"]); put("billed_amount", t["billed_amount"])
     elif k == "policy_schedule":
         for key in ("policy_no", "insured_name", "room_rent", "insurer", "ped"):
             put(key, t[key])

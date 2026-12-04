@@ -66,6 +66,8 @@ class DocType(str, enum.Enum):
     payment_receipt = "payment_receipt"
     claim_form = "claim_form"
     policy_schedule = "policy_schedule"
+    medical_certificate = "medical_certificate"
+    vaccination_card = "vaccination_card"
     unknown = "unknown"
 
 

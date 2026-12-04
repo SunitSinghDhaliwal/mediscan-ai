@@ -1,9 +1,12 @@
 """Field-level accuracy of the form extractor against the synthetic ground truth.
 
-    python eval/eval_forms.py --data data/synthetic/forms --n 100 [--ocr-dir ocr_cache/unlimited]
+    python eval/eval_forms.py --data demo/data/forms                                   # Tesseract (CPU)
+    python eval/eval_forms.py --data demo/data/forms --engine unlimited [--url http://127.0.0.1:8001]
+    python eval/eval_forms.py --data demo/data/forms --ocr-dir ocr_cache/unlimited_by_path/forms
 
-Without --ocr-dir, Tesseract runs locally. With --ocr-dir, page OCR saved by an OCR run (e.g. the Kaggle
-Unlimited-OCR notebook, one <id>.json per form) is used. Writes eval/results/forms_<engine>.json + .md
+Default: Tesseract runs locally. --engine unlimited sends each form to the running ocr_server (GPU machine).
+--ocr-dir reads page OCR saved by an earlier run (scripts/ocr_batch.py or the Kaggle notebook, one <id>.json per
+form). Writes eval/results/forms_<engine>.json + .md
 """
 import argparse
 import json
@@ -17,7 +20,7 @@ from rapidfuzz.distance import Levenshtein
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from mediscan.extract.forms import extract_form  # noqa: E402
-from mediscan.ocr import tesseract  # noqa: E402
+from mediscan.ocr import tesseract, unlimited  # noqa: E402
 from mediscan.ocr.base import OcrPage  # noqa: E402
 from mediscan.ocr.unlimited import parse as parse_unlimited  # noqa: E402
 
@@ -33,6 +36,8 @@ def main() -> None:
     ap.add_argument("--data", type=Path, default=Path("data/synthetic/forms"))
     ap.add_argument("--n", type=int, default=100)
     ap.add_argument("--ocr-dir", type=Path)
+    ap.add_argument("--engine", choices=["tesseract", "unlimited"], default="tesseract")
+    ap.add_argument("--url", default="http://127.0.0.1:8001", help="ocr_server address for --engine unlimited")
     ap.add_argument("--out", type=Path, default=Path("eval/results"))
     args = ap.parse_args()
     files = sorted(args.data.glob("emr_*.json"))[: args.n]
@@ -48,6 +53,11 @@ def main() -> None:
         if args.ocr_dir:
             raw = json.loads((args.ocr_dir / f.name).read_text())
             page = parse_unlimited(raw["text"], img.shape[1], img.shape[0])
+            engine = "unlimited"
+            res = extract_form(img, page, truth["template"], zone_ocr=False)
+        elif args.engine == "unlimited":
+            page = unlimited.run(f.with_suffix(".jpg").read_bytes(), f.with_suffix(".jpg").name, args.url,
+                                 img.shape[1], img.shape[0], timeout=900)
             engine = "unlimited"
             res = extract_form(img, page, truth["template"], zone_ocr=False)
         else:

@@ -64,6 +64,8 @@ def ingest(db, eng: MediscanEngine, path: Path, uploader: User, patient: Patient
 
 
 def approve(db, doc: Document, reviewer: User) -> None:
+    """Demo history: stands in for a doctor who already checked this paper (the API's sign-off insists that
+    low-confidence values are checked one by one; the seed skips that so the record has a past)."""
     for f in doc.fields:
         if f.status == FieldStatus.pending:
             f.status = FieldStatus.accepted
@@ -79,10 +81,17 @@ def main() -> None:
     ap.add_argument("--claims", type=int, default=12)
     ap.add_argument("--forms", type=int, default=6)
     ap.add_argument("--reset", action="store_true", help="drop all tables first")
+    ap.add_argument("--if-empty", action="store_true",
+                    help="do nothing when the database already has users (what run_demo uses on a normal start)")
     args = ap.parse_args()
     if args.reset:
         Base.metadata.drop_all(get_engine())
     init_db()
+    if args.if_empty and not args.reset:
+        with new_session() as db:
+            if db.scalar(select(User.id).limit(1)) is not None:
+                print("Database already has data - not loading the demo again (use --reset to start over).")
+                return
     eng = MediscanEngine()
     print("OCR engine:", eng.status()["active_engine"], "| cached GPU results:", eng.status()["cached_gpu_results"])
     rng = random.Random(7)

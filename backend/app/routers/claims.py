@@ -3,7 +3,7 @@ and scores it; an insurance reviewer approves, rejects or asks for more document
 import datetime as dt
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, File, HTTPException, Request, UploadFile, status
+from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile, status
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 
@@ -26,6 +26,13 @@ def _get(db, claim_id: int, user: User) -> Claim:
     if user.role == Role.insurance_reviewer and c.status == ClaimStatus.draft:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Claim not found")
     return c
+
+
+def _editable(c: Claim, user: User, message: str = "Documents can't be changed on this claim now") -> None:
+    """Papers can be added or removed only while the claim is with the patient / hospital, and never by a reviewer
+    (a reviewer asks for papers through a decision instead)."""
+    if c.status not in EDITABLE or user.role == Role.insurance_reviewer:
+        raise HTTPException(status.HTTP_409_CONFLICT, message)
 
 
 def _summary(db, c: Claim) -> dict:
@@ -107,14 +114,16 @@ def get_claim(claim_id: int, db: Db, user: CurrentUser) -> dict:
 
 @router.post("/{claim_id}/documents", status_code=status.HTTP_201_CREATED)
 async def attach(claim_id: int, request: Request, db: Db, user: CurrentUser,
-                 files: Annotated[list[UploadFile], File()]) -> dict:
-    """Upload one or more documents into the claim; each is OCR'd and extracted in the background."""
+                 files: Annotated[list[UploadFile], File()],
+                 sha256: Annotated[list[str] | None, Form()] = None) -> dict:
+    """Upload one or more documents into the claim; each is OCR'd and extracted in the background.
+    sha256 (optional, one per file in the same order): hashes the browser computed, checked on arrival."""
     c = _get(db, claim_id, user)
-    if c.status not in EDITABLE or user.role == Role.insurance_reviewer:
-        raise HTTPException(status.HTTP_409_CONFLICT, "Documents can't be added to this claim now")
+    _editable(c, user, "Documents can't be added to this claim now")
+    hashes = sha256 if sha256 and len(sha256) == len(files) else [None] * len(files)
     added = []
-    for f in files:
-        doc = await store_upload(request, db, user, f, c.patient_id, allow_existing=True)
+    for f, expected in zip(files, hashes):
+        doc = await store_upload(request, db, user, f, c.patient_id, allow_existing=True, expected_sha256=expected)
         if not any(cd.document_id == doc.id for cd in c.documents):
             c.documents.append(ClaimDocument(document_id=doc.id))
         added.append(doc.id)
@@ -129,14 +138,19 @@ async def attach(claim_id: int, request: Request, db: Db, user: CurrentUser,
 def attach_existing(claim_id: int, document_ids: list[int], db: Db, user: CurrentUser) -> dict:
     """Attach documents already in the patient's record (e.g. a discharge summary the hospital uploaded)."""
     c = _get(db, claim_id, user)
-    if c.status not in EDITABLE:
-        raise HTTPException(status.HTTP_409_CONFLICT, "Documents can't be added to this claim now")
+    _editable(c, user, "Documents can't be added to this claim now")
+    added = []
     for did in document_ids:
         d = db.get(Document, did)
         if d is None or d.patient_id != c.patient_id:
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, f"Document {did} is not this patient's")
         if not any(cd.document_id == did for cd in c.documents):
             c.documents.append(ClaimDocument(document_id=did))
+            added.append(did)
+    if added:
+        db.add(ClaimEvent(claim_id=c.id, user_id=user.id, status=c.status.value,
+                          note=f"{len(added)} document(s) from the record attached"))
+    audit(db, user, "attach_existing_documents", "claim", c.id, document_ids=added)
     db.commit()
     return _detail(db, c, user)
 
@@ -144,9 +158,13 @@ def attach_existing(claim_id: int, document_ids: list[int], db: Db, user: Curren
 @router.delete("/{claim_id}/documents/{document_id}")
 def detach(claim_id: int, document_id: int, db: Db, user: CurrentUser) -> dict:
     c = _get(db, claim_id, user)
-    if c.status not in EDITABLE:
-        raise HTTPException(status.HTTP_409_CONFLICT, "Claim is locked")
+    _editable(c, user, "Claim is locked")
+    before = len(c.documents)
     c.documents = [cd for cd in c.documents if cd.document_id != document_id]
+    if len(c.documents) == before:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Document is not on this claim")
+    db.add(ClaimEvent(claim_id=c.id, user_id=user.id, status=c.status.value, note="1 document removed"))
+    audit(db, user, "detach_document", "claim", c.id, document_id=document_id)
     db.commit()
     return _detail(db, c, user)
 

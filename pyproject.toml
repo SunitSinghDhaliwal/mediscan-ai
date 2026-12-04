@@ -1,22 +1,19 @@
 [project]
-name = "emr-form-parser"
-version = "0.1.0"
-description = "Parse OCR output of medical forms (tables, checkboxes, free text) into structured JSON"
+name = "mediscan"
+version = "1.0.0"
+description = "MediScan AI engine: scanned medical papers -> checked records, clinical alerts and insurance claim checks"
 requires-python = ">=3.10"
-dependencies = ["numpy", "opencv-python-headless", "pillow", "rapidfuzz", "pytesseract", "httpx"]
+dependencies = ["numpy", "opencv-python-headless", "pillow", "rapidfuzz", "pytesseract", "httpx", "pymupdf>=1.24.3"]
 
 [project.optional-dependencies]
 test = ["pytest"]
-
-[project.scripts]
-emr-parse = "emr_parser.__main__:main"
 
 [build-system]
 requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["emr_parser", "mediscan", "mediscan.synth", "mediscan.ocr", "mediscan.extract", "mediscan.clinical",
+packages = ["mediscan", "mediscan.synth", "mediscan.ocr", "mediscan.extract", "mediscan.clinical",
             "mediscan.insurance"]
 
 [tool.setuptools.package-data]

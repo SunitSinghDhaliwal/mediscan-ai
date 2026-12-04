@@ -50,6 +50,17 @@ export const api = {
   },
 };
 
+// SHA-256 of a file, computed in the browser before upload so the server can reject a file that changed on
+// the way. crypto.subtle exists only on https:// and localhost; elsewhere this returns null and the server
+// just hashes what arrived.
+export async function sha256Hex(file) {
+  try {
+    if (!window.crypto?.subtle) return null;
+    const h = await window.crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+    return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  } catch { return null; }
+}
+
 export function liveEvents(onEvent) {
   const t = token.get();
   if (!t) return () => {};
@@ -85,7 +96,8 @@ export const DOC_TITLES = {
   patient_encounter_form: "Patient encounter form", encounter_form_child: "Child encounter form",
   claim_form: "Claim form", policy_schedule: "Policy schedule", payment_receipt: "Payment receipt",
   hospital_bill: "Hospital bill", discharge_summary: "Discharge summary", lab_report: "Lab report",
-  intake: "Intake form", prescription: "Prescription", unknown: "Unknown document",
+  intake: "Intake form", prescription: "Prescription", medical_certificate: "Medical certificate",
+  vaccination_card: "Vaccination card", unknown: "Unknown document",
 };
 export const STATUS_LABEL = {
   queued: "Queued", ocr_running: "Reading", extracting: "Extracting", needs_review: "To check",

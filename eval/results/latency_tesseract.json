@@ -1,0 +1,1435 @@
+{
+ "claim_form": [
+  {
+   "file": "demo/data/claims/C101/C101_claim_form.jpg",
+   "total": 1943,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1195,
+   "ocr": 741,
+   "parse": 6
+  },
+  {
+   "file": "demo/data/claims/C102/C102_claim_form.jpg",
+   "total": 1945,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1150,
+   "ocr": 792,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C103/C103_claim_form.jpg",
+   "total": 1820,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1064,
+   "ocr": 754,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C104/C104_claim_form.jpg",
+   "total": 1967,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1270,
+   "ocr": 696,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C105/C105_claim_form.jpg",
+   "total": 1979,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1145,
+   "ocr": 832,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C106/C106_claim_form.jpg",
+   "total": 1777,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1023,
+   "ocr": 752,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C107/C107_claim_form.jpg",
+   "total": 1877,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1119,
+   "ocr": 756,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C108/C108_claim_form.jpg",
+   "total": 2014,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1172,
+   "ocr": 839,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C109/C109_claim_form.jpg",
+   "total": 1779,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1041,
+   "ocr": 736,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C110/C110_claim_form.jpg",
+   "total": 1869,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1115,
+   "ocr": 752,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C111/C111_claim_form.jpg",
+   "total": 1811,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1080,
+   "ocr": 729,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C112/C112_claim_form.jpg",
+   "total": 1771,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1007,
+   "ocr": 762,
+   "parse": 1
+  }
+ ],
+ "hospital_bill": [
+  {
+   "file": "demo/data/claims/C101/C101_hospital_bill.jpg",
+   "total": 2316,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1574,
+   "ocr": 738,
+   "parse": 2
+  },
+  {
+   "file": "demo/data/claims/C102/C102_hospital_bill.jpg",
+   "total": 2216,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1468,
+   "ocr": 746,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C103/C103_hospital_bill.jpg",
+   "total": 2313,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1523,
+   "ocr": 780,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C104/C104_hospital_bill.jpg",
+   "total": 1944,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1256,
+   "ocr": 686,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C105/C105_hospital_bill.jpg",
+   "total": 1870,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1217,
+   "ocr": 652,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C106/C106_hospital_bill.jpg",
+   "total": 1847,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1194,
+   "ocr": 651,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C107/C107_hospital_bill.jpg",
+   "total": 2014,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1337,
+   "ocr": 675,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C108/C108_hospital_bill.jpg",
+   "total": 2301,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1579,
+   "ocr": 720,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C109/C109_hospital_bill.jpg",
+   "total": 1980,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1254,
+   "ocr": 724,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C110/C110_hospital_bill.jpg",
+   "total": 2151,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1506,
+   "ocr": 643,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C111/C111_hospital_bill.jpg",
+   "total": 1678,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1056,
+   "ocr": 621,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C112/C112_hospital_bill.jpg",
+   "total": 1976,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1319,
+   "ocr": 655,
+   "parse": 0
+  }
+ ],
+ "lab_report": [
+  {
+   "file": "demo/data/claims/C101/C101_lab_report.jpg",
+   "total": 1777,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1180,
+   "ocr": 595,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C102/C102_lab_report.jpg",
+   "total": 1856,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1221,
+   "ocr": 633,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C103/C103_lab_report.jpg",
+   "total": 1729,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1104,
+   "ocr": 623,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C104/C104_lab_report.jpg",
+   "total": 1305,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 849,
+   "ocr": 454,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C105/C105_lab_report.jpg",
+   "total": 1283,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 823,
+   "ocr": 459,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C106/C106_lab_report.jpg",
+   "total": 1413,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 883,
+   "ocr": 528,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C107/C107_lab_report.jpg",
+   "total": 1426,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 884,
+   "ocr": 540,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C108/C108_lab_report.jpg",
+   "total": 1708,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1076,
+   "ocr": 630,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C109/C109_lab_report.jpg",
+   "total": 1537,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 998,
+   "ocr": 538,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C110/C110_lab_report.jpg",
+   "total": 1442,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 903,
+   "ocr": 537,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C111/C111_lab_report.jpg",
+   "total": 1196,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 723,
+   "ocr": 471,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C112/C112_lab_report.jpg",
+   "total": 1493,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 912,
+   "ocr": 580,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/clinical/P001_lab_report_1.jpg",
+   "total": 1668,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1071,
+   "ocr": 596,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/clinical/P001_lab_report_2.jpg",
+   "total": 1944,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1364,
+   "ocr": 578,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/clinical/P001_lab_report_3.jpg",
+   "total": 1826,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1224,
+   "ocr": 601,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/clinical/P002_lab_report_1.jpg",
+   "total": 1314,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 813,
+   "ocr": 500,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/clinical/P002_lab_report_2.jpg",
+   "total": 1179,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 713,
+   "ocr": 464,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/clinical/P003_lab_report_1.jpg",
+   "total": 1190,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 692,
+   "ocr": 497,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/clinical/P003_lab_report_2.jpg",
+   "total": 1353,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 909,
+   "ocr": 443,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/clinical/P004_lab_report_1.jpg",
+   "total": 1362,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 846,
+   "ocr": 514,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/clinical/P004_lab_report_2.jpg",
+   "total": 1468,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 925,
+   "ocr": 542,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/clinical/P004_lab_report_3.jpg",
+   "total": 1547,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1000,
+   "ocr": 545,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/clinical/P005_lab_report_1.jpg",
+   "total": 1551,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 985,
+   "ocr": 564,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/clinical/P005_lab_report_2.jpg",
+   "total": 1616,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1036,
+   "ocr": 578,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/clinical/P005_lab_report_3.jpg",
+   "total": 1641,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1074,
+   "ocr": 566,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/clinical/P006_lab_report_1.jpg",
+   "total": 1215,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 750,
+   "ocr": 464,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/clinical/P006_lab_report_2.jpg",
+   "total": 1084,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 644,
+   "ocr": 438,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/clinical/P006_lab_report_3.jpg",
+   "total": 1071,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 624,
+   "ocr": 446,
+   "parse": 0
+  }
+ ],
+ "payment_receipt": [
+  {
+   "file": "demo/data/claims/C101/C101_payment_receipt.jpg",
+   "total": 728,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 371,
+   "ocr": 356,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C102/C102_payment_receipt.jpg",
+   "total": 599,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 285,
+   "ocr": 313,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C103/C103_payment_receipt.jpg",
+   "total": 609,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 274,
+   "ocr": 334,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C104/C104_payment_receipt.jpg",
+   "total": 634,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 294,
+   "ocr": 339,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C105/C105_payment_receipt.jpg",
+   "total": 618,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 298,
+   "ocr": 318,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C106/C106_payment_receipt.jpg",
+   "total": 594,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 279,
+   "ocr": 314,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C107/C107_payment_receipt.jpg",
+   "total": 573,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 266,
+   "ocr": 305,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C108/C108_payment_receipt.jpg",
+   "total": 550,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 253,
+   "ocr": 296,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C109/C109_payment_receipt.jpg",
+   "total": 660,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 332,
+   "ocr": 327,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C110/C110_payment_receipt.jpg",
+   "total": 545,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 253,
+   "ocr": 291,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C111/C111_payment_receipt.jpg",
+   "total": 639,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 342,
+   "ocr": 296,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C112/C112_payment_receipt.jpg",
+   "total": 657,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 321,
+   "ocr": 335,
+   "parse": 0
+  }
+ ],
+ "policy_schedule": [
+  {
+   "file": "demo/data/claims/C101/C101_policy_schedule.jpg",
+   "total": 1189,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 632,
+   "ocr": 555,
+   "parse": 2
+  },
+  {
+   "file": "demo/data/claims/C102/C102_policy_schedule.jpg",
+   "total": 1206,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 582,
+   "ocr": 623,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C103/C103_policy_schedule.jpg",
+   "total": 1234,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 643,
+   "ocr": 590,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C104/C104_policy_schedule.jpg",
+   "total": 1254,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 590,
+   "ocr": 663,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C105/C105_policy_schedule.jpg",
+   "total": 1131,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 608,
+   "ocr": 521,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C106/C106_policy_schedule.jpg",
+   "total": 1294,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 693,
+   "ocr": 599,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C107/C107_policy_schedule.jpg",
+   "total": 1217,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 593,
+   "ocr": 623,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C108/C108_policy_schedule.jpg",
+   "total": 1150,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 593,
+   "ocr": 555,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C109/C109_policy_schedule.jpg",
+   "total": 1206,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 626,
+   "ocr": 578,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C110/C110_policy_schedule.jpg",
+   "total": 1225,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 646,
+   "ocr": 578,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C111/C111_policy_schedule.jpg",
+   "total": 1163,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 632,
+   "ocr": 529,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C112/C112_policy_schedule.jpg",
+   "total": 1305,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 714,
+   "ocr": 590,
+   "parse": 0
+  }
+ ],
+ "prescription": [
+  {
+   "file": "demo/data/claims/C101/C101_prescription.jpg",
+   "total": 916,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 481,
+   "ocr": 432,
+   "parse": 3
+  },
+  {
+   "file": "demo/data/claims/C102/C102_prescription.jpg",
+   "total": 1158,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 651,
+   "ocr": 505,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C103/C103_prescription.jpg",
+   "total": 1192,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 654,
+   "ocr": 536,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C104/C104_prescription.jpg",
+   "total": 761,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 389,
+   "ocr": 371,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C105/C105_prescription.jpg",
+   "total": 796,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 400,
+   "ocr": 395,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C106/C106_prescription.jpg",
+   "total": 1147,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 621,
+   "ocr": 524,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C107/C107_prescription.jpg",
+   "total": 929,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 475,
+   "ocr": 452,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C108/C108_prescription.jpg",
+   "total": 1136,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 653,
+   "ocr": 481,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C109/C109_prescription.jpg",
+   "total": 888,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 474,
+   "ocr": 413,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C110/C110_prescription.jpg",
+   "total": 1108,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 609,
+   "ocr": 497,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C111/C111_prescription.jpg",
+   "total": 824,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 399,
+   "ocr": 423,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C112/C112_prescription.jpg",
+   "total": 922,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 463,
+   "ocr": 457,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/clinical/P001_prescription_1.jpg",
+   "total": 977,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 537,
+   "ocr": 438,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/clinical/P001_prescription_2.jpg",
+   "total": 1168,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 661,
+   "ocr": 505,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/clinical/P002_prescription_1.jpg",
+   "total": 1221,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 665,
+   "ocr": 554,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/clinical/P002_prescription_2.jpg",
+   "total": 1180,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 650,
+   "ocr": 527,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/clinical/P003_prescription_1.jpg",
+   "total": 1260,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 699,
+   "ocr": 559,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/clinical/P003_prescription_2.jpg",
+   "total": 1359,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 773,
+   "ocr": 584,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/clinical/P004_prescription_1.jpg",
+   "total": 1117,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 610,
+   "ocr": 505,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/clinical/P004_prescription_2.jpg",
+   "total": 1138,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 614,
+   "ocr": 522,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/clinical/P005_prescription_1.jpg",
+   "total": 911,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 470,
+   "ocr": 438,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/clinical/P005_prescription_2.jpg",
+   "total": 1056,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 567,
+   "ocr": 486,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/clinical/P006_prescription_1.jpg",
+   "total": 864,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 461,
+   "ocr": 401,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/clinical/P006_prescription_2.jpg",
+   "total": 925,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 478,
+   "ocr": 445,
+   "parse": 1
+  }
+ ],
+ "discharge_summary": [
+  {
+   "file": "demo/data/claims/C103/C103_discharge_summary.jpg",
+   "total": 2114,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1147,
+   "ocr": 964,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C104/C104_discharge_summary.jpg",
+   "total": 1692,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 937,
+   "ocr": 753,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C105/C105_discharge_summary.jpg",
+   "total": 1743,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 977,
+   "ocr": 764,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C107/C107_discharge_summary.jpg",
+   "total": 1775,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 969,
+   "ocr": 804,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C108/C108_discharge_summary.jpg",
+   "total": 2190,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1219,
+   "ocr": 969,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C109/C109_discharge_summary.jpg",
+   "total": 1617,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 892,
+   "ocr": 723,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C110/C110_discharge_summary.jpg",
+   "total": 1972,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1064,
+   "ocr": 906,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/claims/C111/C111_discharge_summary.jpg",
+   "total": 1508,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 831,
+   "ocr": 676,
+   "parse": 0
+  },
+  {
+   "file": "demo/data/claims/C112/C112_discharge_summary.jpg",
+   "total": 1721,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 921,
+   "ocr": 798,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/clinical/P002_discharge_summary_1.jpg",
+   "total": 2215,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1189,
+   "ocr": 1024,
+   "parse": 1
+  },
+  {
+   "file": "demo/data/clinical/P004_discharge_summary_1.jpg",
+   "total": 1941,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1007,
+   "ocr": 932,
+   "parse": 1
+  }
+ ],
+ "intake": [
+  {
+   "file": "demo/data/clinical/P001_intake_1.jpg",
+   "total": 3581,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1688,
+   "ocr": 1883,
+   "parse": 9
+  },
+  {
+   "file": "demo/data/clinical/P002_intake_1.jpg",
+   "total": 3373,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1641,
+   "ocr": 1727,
+   "parse": 4
+  },
+  {
+   "file": "demo/data/clinical/P003_intake_1.jpg",
+   "total": 3645,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1825,
+   "ocr": 1815,
+   "parse": 4
+  },
+  {
+   "file": "demo/data/clinical/P004_intake_1.jpg",
+   "total": 3707,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1973,
+   "ocr": 1729,
+   "parse": 4
+  },
+  {
+   "file": "demo/data/clinical/P005_intake_1.jpg",
+   "total": 3486,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1690,
+   "ocr": 1790,
+   "parse": 4
+  },
+  {
+   "file": "demo/data/clinical/P006_intake_1.jpg",
+   "total": 3518,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1746,
+   "ocr": 1766,
+   "parse": 3
+  }
+ ],
+ "patient_encounter_form": [
+  {
+   "file": "demo/data/forms/emr_0001.jpg",
+   "total": 6518,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1068,
+   "ocr": 1008,
+   "parse": 4440
+  },
+  {
+   "file": "demo/data/forms/emr_0003.jpg",
+   "total": 7158,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1036,
+   "ocr": 1008,
+   "parse": 5113
+  },
+  {
+   "file": "demo/data/forms/emr_0005.jpg",
+   "total": 6975,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1055,
+   "ocr": 985,
+   "parse": 4933
+  },
+  {
+   "file": "demo/data/forms/emr_0007.jpg",
+   "total": 7017,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1030,
+   "ocr": 944,
+   "parse": 5041
+  },
+  {
+   "file": "demo/data/forms/emr_0009.jpg",
+   "total": 7119,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 962,
+   "ocr": 962,
+   "parse": 5193
+  },
+  {
+   "file": "demo/data/forms/emr_0011.jpg",
+   "total": 4189,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 955,
+   "ocr": 1056,
+   "parse": 2176
+  },
+  {
+   "file": "demo/data/forms/emr_0013.jpg",
+   "total": 7171,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1106,
+   "ocr": 981,
+   "parse": 5083
+  },
+  {
+   "file": "demo/data/forms/emr_0015.jpg",
+   "total": 7391,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1026,
+   "ocr": 998,
+   "parse": 5366
+  },
+  {
+   "file": "demo/data/forms/emr_0017.jpg",
+   "total": 7322,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1132,
+   "ocr": 1007,
+   "parse": 5182
+  },
+  {
+   "file": "demo/data/forms/emr_0019.jpg",
+   "total": 7269,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1033,
+   "ocr": 1010,
+   "parse": 5224
+  },
+  {
+   "file": "demo/data/forms/emr_0021.jpg",
+   "total": 6498,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 940,
+   "ocr": 954,
+   "parse": 4603
+  },
+  {
+   "file": "demo/data/forms/emr_0023.jpg",
+   "total": 6615,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1043,
+   "ocr": 1044,
+   "parse": 4526
+  },
+  {
+   "file": "demo/data/forms/emr_0025.jpg",
+   "total": 7376,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1139,
+   "ocr": 978,
+   "parse": 5257
+  },
+  {
+   "file": "demo/data/forms/emr_0027.jpg",
+   "total": 7188,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1043,
+   "ocr": 946,
+   "parse": 5198
+  },
+  {
+   "file": "demo/data/forms/emr_0029.jpg",
+   "total": 7533,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1185,
+   "ocr": 988,
+   "parse": 5358
+  },
+  {
+   "file": "demo/data/forms/emr_0031.jpg",
+   "total": 6781,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1006,
+   "ocr": 975,
+   "parse": 4798
+  },
+  {
+   "file": "demo/data/forms/emr_0033.jpg",
+   "total": 7553,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1008,
+   "ocr": 1042,
+   "parse": 5502
+  },
+  {
+   "file": "demo/data/forms/emr_0035.jpg",
+   "total": 7344,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1007,
+   "ocr": 973,
+   "parse": 5361
+  },
+  {
+   "file": "demo/data/forms/emr_0037.jpg",
+   "total": 7458,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1125,
+   "ocr": 1034,
+   "parse": 5297
+  },
+  {
+   "file": "demo/data/forms/emr_0039.jpg",
+   "total": 6868,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 997,
+   "ocr": 1034,
+   "parse": 4836
+  }
+ ],
+ "encounter_form_child": [
+  {
+   "file": "demo/data/forms/emr_0002.jpg",
+   "total": 3491,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 960,
+   "ocr": 534,
+   "parse": 1995
+  },
+  {
+   "file": "demo/data/forms/emr_0004.jpg",
+   "total": 3655,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 928,
+   "ocr": 555,
+   "parse": 2170
+  },
+  {
+   "file": "demo/data/forms/emr_0006.jpg",
+   "total": 3129,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 753,
+   "ocr": 523,
+   "parse": 1852
+  },
+  {
+   "file": "demo/data/forms/emr_0008.jpg",
+   "total": 3033,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 994,
+   "ocr": 508,
+   "parse": 1529
+  },
+  {
+   "file": "demo/data/forms/emr_0010.jpg",
+   "total": 3053,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1071,
+   "ocr": 520,
+   "parse": 1461
+  },
+  {
+   "file": "demo/data/forms/emr_0012.jpg",
+   "total": 3389,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 740,
+   "ocr": 522,
+   "parse": 2126
+  },
+  {
+   "file": "demo/data/forms/emr_0014.jpg",
+   "total": 2246,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 960,
+   "ocr": 550,
+   "parse": 735
+  },
+  {
+   "file": "demo/data/forms/emr_0016.jpg",
+   "total": 3599,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1112,
+   "ocr": 563,
+   "parse": 1922
+  },
+  {
+   "file": "demo/data/forms/emr_0018.jpg",
+   "total": 3206,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 811,
+   "ocr": 536,
+   "parse": 1857
+  },
+  {
+   "file": "demo/data/forms/emr_0020.jpg",
+   "total": 3734,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1155,
+   "ocr": 513,
+   "parse": 2064
+  },
+  {
+   "file": "demo/data/forms/emr_0022.jpg",
+   "total": 3511,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1067,
+   "ocr": 561,
+   "parse": 1883
+  },
+  {
+   "file": "demo/data/forms/emr_0024.jpg",
+   "total": 2921,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1042,
+   "ocr": 508,
+   "parse": 1370
+  },
+  {
+   "file": "demo/data/forms/emr_0026.jpg",
+   "total": 3349,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 994,
+   "ocr": 567,
+   "parse": 1787
+  },
+  {
+   "file": "demo/data/forms/emr_0028.jpg",
+   "total": 3539,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1108,
+   "ocr": 609,
+   "parse": 1822
+  },
+  {
+   "file": "demo/data/forms/emr_0030.jpg",
+   "total": 3081,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 800,
+   "ocr": 546,
+   "parse": 1734
+  },
+  {
+   "file": "demo/data/forms/emr_0032.jpg",
+   "total": 3185,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1002,
+   "ocr": 499,
+   "parse": 1683
+  },
+  {
+   "file": "demo/data/forms/emr_0034.jpg",
+   "total": 3261,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 967,
+   "ocr": 563,
+   "parse": 1729
+  },
+  {
+   "file": "demo/data/forms/emr_0036.jpg",
+   "total": 3039,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 874,
+   "ocr": 549,
+   "parse": 1614
+  },
+  {
+   "file": "demo/data/forms/emr_0038.jpg",
+   "total": 3516,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 1311,
+   "ocr": 528,
+   "parse": 1676
+  },
+  {
+   "file": "demo/data/forms/emr_0040.jpg",
+   "total": 3074,
+   "engine": "tesseract",
+   "pages": 1,
+   "preprocess": 836,
+   "ocr": 536,
+   "parse": 1700
+  }
+ ]
+}

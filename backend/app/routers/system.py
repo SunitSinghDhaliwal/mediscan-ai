@@ -36,6 +36,22 @@ def system_status(request: Request, db: Db, user: CurrentUser) -> dict:
                        "users": count(select(User.id))}}
 
 
+@router.post("/system/verify-files")
+def verify_files(db: Db, admin: Admin) -> dict:
+    """Re-hash every stored file and compare it with the SHA-256 recorded at upload (NFR: integrity)."""
+    from ..deps import audit
+    from ..services import storage
+
+    result: dict[str, list[int]] = {"ok": [], "missing": [], "mismatch": []}
+    for doc_id, sha in db.execute(select(Document.id, Document.sha256)):
+        result[storage.verify(sha)].append(doc_id)
+    audit(db, admin, "verify_files", None, None, ok=len(result["ok"]), missing=len(result["missing"]),
+          mismatch=len(result["mismatch"]))
+    db.commit()
+    return {"checked": sum(map(len, result.values())), "ok": len(result["ok"]),
+            "missing": result["missing"], "mismatch": result["mismatch"]}
+
+
 @router.get("/audit")
 def audit_log(db: Db, admin: Admin, limit: int = 200) -> list[dict]:
     rows = db.scalars(select(AuditLog).order_by(AuditLog.at.desc()).limit(min(limit, 1000)))

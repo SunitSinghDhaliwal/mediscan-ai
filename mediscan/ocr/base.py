@@ -63,6 +63,18 @@ class OcrPage:
         return cls(d["width"], d["height"], lines, d["engine"], d.get("raw", ""), d.get("tables", []), d.get("ms", 0))
 
 
+def merge(pages: list[OcrPage], offsets: list[int], width: int, height: int) -> OcrPage:
+    """Join the OCR of a multi-page document into one page, shifting each page's boxes down by its offset
+    in the stacked image (see extract.image.stack)."""
+    if len(pages) == 1:
+        return pages[0]
+    lines = [Line([Word(w.text, (w.box[0], w.box[1] + dy, w.box[2], w.box[3] + dy), w.conf) for w in l.words], l.block)
+             for p, dy in zip(pages, offsets) for l in p.lines]
+    engines = list(dict.fromkeys(p.engine for p in pages))
+    return OcrPage(width, height, lines, " + ".join(engines), raw="\n<PAGE>\n".join(p.raw for p in pages),
+                   tables=[t for p in pages for t in p.tables], ms=sum(p.ms for p in pages))
+
+
 def norm(s: str) -> str:
     """Lower-case, strip punctuation that OCR adds or drops around labels."""
     s = s.lower().replace("’", "'")

@@ -35,6 +35,18 @@ def sniff_type(data: bytes) -> str | None:
     return next((ctype for magic, ctype in _MAGIC if data.startswith(magic)), None)
 
 
+def _file_bytes(db, user: User, doc: Document) -> bytes:
+    """The stored file, re-hashed on every read; a mismatch is logged and refused instead of shown."""
+    try:
+        return storage.load(doc.sha256)
+    except storage.IntegrityError:
+        audit(db, user, "integrity_failure", "document", doc.id)
+        db.commit()
+        raise HTTPException(status.HTTP_409_CONFLICT, "This file failed its SHA-256 integrity check and can't be shown")
+    except FileNotFoundError:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "The stored file is missing")
+
+
 def _get_doc(db: Db, doc_id: int) -> Document:
     doc = db.get(Document, doc_id)
     if doc is None:
@@ -58,21 +70,35 @@ def can_view(db, user: User, doc: Document) -> bool:
 
 
 async def store_upload(request: Request, db, user: User, file: UploadFile, patient_id: int | None,
-                       doc_type: DocType | None = None, allow_existing: bool = False) -> Document:
+                       doc_type: DocType | None = None, allow_existing: bool = False,
+                       expected_sha256: str | None = None) -> Document:
+    """Integrity at ingestion: the file's SHA-256 is computed here and, when the browser sent the hash it
+    computed before uploading (expected_sha256), the two must match or the file is rejected."""
     limit = get_settings().max_upload_mb * 1024 * 1024
     data = await file.read(limit + 1)
     if len(data) > limit:
         raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, f"File is over {limit // 2**20} MB")
+    sha256 = hashlib.sha256(data).hexdigest()
+    if expected_sha256 and expected_sha256.strip().lower() != sha256:
+        audit(db, user, "upload_rejected", "document", None, reason="sha256_mismatch", size=len(data))
+        db.commit()
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY,
+                            {"message": "The file changed on the way: its SHA-256 doesn't match the one computed "
+                                        "before upload. Upload it again.", "sha256": sha256})
     content_type = sniff_type(data)
     if content_type is None:
         raise HTTPException(status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, "Upload a PDF, PNG, JPEG, TIFF or WEBP file")
     if patient_id is not None and db.get(Patient, patient_id) is None:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "Patient not found")
 
-    sha256 = hashlib.sha256(data).hexdigest()
     existing = db.scalar(select(Document).where(Document.sha256 == sha256))
     if existing is not None:
         if allow_existing:
+            if existing.patient_id is not None and existing.patient_id != patient_id:
+                # don't link (and so reveal) a document that belongs to someone else
+                raise HTTPException(status.HTTP_409_CONFLICT,
+                                    "This file is already in MediScan under a different patient. "
+                                    "Ask the hospital desk to check it.")
             return existing
         raise HTTPException(status.HTTP_409_CONFLICT,
                             {"message": "This file was already uploaded", "document_id": existing.id})
@@ -94,9 +120,11 @@ async def store_upload(request: Request, db, user: User, file: UploadFile, patie
 @router.post("", response_model=DocumentOut, status_code=status.HTTP_201_CREATED)
 async def upload(request: Request, db: Db, user: Staff, file: Annotated[UploadFile, File()],
                  patient_id: Annotated[int | None, Form()] = None,
-                 doc_type: Annotated[DocType | None, Form()] = None) -> Document:
-    """Store a scan/PDF (SHA-256 checked, encrypted) and queue it for OCR + extraction."""
-    return await store_upload(request, db, user, file, patient_id, doc_type)
+                 doc_type: Annotated[DocType | None, Form()] = None,
+                 sha256: Annotated[str | None, Form()] = None) -> Document:
+    """Store a scan/PDF (SHA-256 checked against the browser's hash when sent, encrypted) and queue it for
+    OCR + extraction."""
+    return await store_upload(request, db, user, file, patient_id, doc_type, expected_sha256=sha256)
 
 
 @router.get("", response_model=list[DocumentOut])
@@ -129,22 +157,22 @@ def get_file(doc_id: int, db: Db, user: CurrentUser) -> Response:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Document not found")
     audit(db, user, "view_file", "document", doc.id)
     db.commit()
-    return Response(storage.load(doc.sha256), media_type=doc.content_type,
+    return Response(_file_bytes(db, user, doc), media_type=doc.content_type,
                     headers={"Content-Disposition": f'inline; filename="document-{doc.id}"'})
 
 
 @router.get("/{doc_id}/page")
 def get_page(doc_id: int, db: Db, user: CurrentUser) -> Response:
-    """The page image the extraction coordinates refer to (first page, straightened), as JPEG."""
+    """The image the extraction coordinates refer to (every page straightened and stacked), as JPEG."""
     import cv2
 
     from ..services.ocr import ROOT  # noqa: F401
-    from mediscan.extract.image import deskew, load
+    from mediscan.extract.image import document_image
 
     doc = _get_doc(db, doc_id)
     if not can_view(db, user, doc):
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Document not found")
-    img, _ = deskew(load(storage.load(doc.sha256))[0])
+    img = document_image(_file_bytes(db, user, doc))
     ok, buf = cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 85])
     audit(db, user, "view_file", "document", doc.id)
     db.commit()
@@ -220,12 +248,19 @@ def accept_confident(doc_id: int, db: Db, user: Staff) -> dict:
 
 @router.post("/{doc_id}/approve", response_model=DocumentOut)
 def approve(doc_id: int, db: Db, user: Staff) -> Document:
-    """Reviewed: the document's data becomes part of the patient record (pending fields count as accepted)."""
+    """Reviewed: the document's data becomes part of the patient record. Values read with confidence below the
+    review threshold must have been checked (accepted, corrected or rejected) first; the remaining pending
+    values were read confidently and count as accepted."""
     doc = _get_doc(db, doc_id)
     if doc.status not in (DocStatus.needs_review, DocStatus.approved):
         raise HTTPException(status.HTTP_409_CONFLICT, "Document is not ready for approval")
     if doc.patient_id is None:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "Link the document to a patient first")
+    unchecked = records.unchecked_fields(doc, get_settings().review_threshold)
+    if unchecked:
+        raise HTTPException(status.HTTP_409_CONFLICT,
+                            {"message": f"{len(unchecked)} value(s) read with low confidence still need checking",
+                             "fields": [f.key for f in unchecked]})
     for f in doc.fields:
         if f.status == FieldStatus.pending:
             f.status = FieldStatus.accepted

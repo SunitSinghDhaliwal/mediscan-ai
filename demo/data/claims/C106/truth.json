@@ -18,7 +18,8 @@
  "billed": 41326,
  "bill_no": "IPB/2026/46549",
  "problems": [
-  "missing_document"
+  "missing_document",
+  "ped_waiting"
  ],
  "missing_document": "discharge_summary",
  "documents": [

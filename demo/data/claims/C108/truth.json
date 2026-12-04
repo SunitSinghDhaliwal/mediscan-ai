@@ -19,7 +19,8 @@
  "bill_no": "IPB/2026/76698",
  "problems": [
   "policy_inactive",
-  "claimed_exceeds_billed"
+  "claimed_exceeds_billed",
+  "ped_waiting"
  ],
  "missing_document": null,
  "documents": [

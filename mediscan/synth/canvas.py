@@ -12,10 +12,18 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageFilter, ImageFont
+
+from .textlog import Draw
 
 FONT_DIR = Path(__file__).resolve().parents[1] / "fonts"
-PRINT = {"regular": "DejaVuSans.ttf", "bold": "DejaVuSans-Bold.ttf", "mono": "DejaVuSansMono.ttf"}
+PRINT = {"regular": "DejaVuSans.ttf", "bold": "DejaVuSans-Bold.ttf", "mono": "DejaVuSansMono.ttf",
+         # extra printed families for the OCR benchmark set (letterheads, receipts, bilingual headers)
+         "serif": "DejaVuSerif.ttf", "serif_bold": "DejaVuSerif-Bold.ttf",
+         "lsans": "LiberationSans-Regular.ttf", "lsans_bold": "LiberationSans-Bold.ttf",
+         "lserif": "LiberationSerif-Regular.ttf", "lserif_bold": "LiberationSerif-Bold.ttf",
+         "lmono": "LiberationMono-Regular.ttf", "lmono_bold": "LiberationMono-Bold.ttf",
+         "deva": "Lohit-Devanagari.ttf"}
 # handwriting-like fonts for filled-in values; "oblique" matches the original dataset's look
 HAND = {"oblique": "DejaVuSans-Oblique.ttf", "kalam": "Kalam-Regular.ttf", "patrick": "PatrickHand-Regular.ttf",
         "caveat": "Caveat.ttf", "architect": "ArchitectsDaughter-Regular.ttf"}
@@ -44,7 +52,7 @@ class Canvas:
 
     def __post_init__(self) -> None:
         self.img = Image.new("RGB", (self.w, self.h), (252, 252, 250))
-        self.d = ImageDraw.Draw(self.img)
+        self.d = Draw(self.img)  # records every string drawn (textlog.py)
 
     # ---- printed form ---------------------------------------------------------------------------
     def text(self, x: float, y: float, s: str, size: int = 15, style: str = "regular",
