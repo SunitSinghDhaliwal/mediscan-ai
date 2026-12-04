@@ -26,6 +26,11 @@ MEDISCAN_OCR_BACKEND=auto
 MEDISCAN_OCR_URL=http://127.0.0.1:8001
 # Seconds to wait for one page from the GPU server before Tesseract reads it instead
 # MEDISCAN_OCR_TIMEOUT_S=300
+
+# Optional BioClinicalBERT check (pip install -r requirements-ai.txt, then python scripts/fetch_models.py once).
+# It runs on this computer and never sends data anywhere.
+# BioClinicalBERT check of drug / allergy / diagnosis terms (runs locally on the CPU)
+# MEDISCAN_CLINICAL_BERT=true
 """
 
 

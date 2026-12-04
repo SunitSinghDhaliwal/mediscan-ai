@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { api, DOC_TITLES, fmtDate, inr, liveEvents } from "../api.js";
+import { api, DOC_TITLES, fmtDate, inr, liveEvents, sha256Hex } from "../api.js";
 import { useUser } from "../App.jsx";
 import { Loading, StatusPill } from "../components/bits.jsx";
 import { Checklist, findings, History, Money, Passed, Finding, REQUIRED } from "../components/claimbits.jsx";
@@ -40,9 +40,13 @@ export default function ClaimPage() {
   };
   const upload = (files) => {
     if (!files.length) return;
-    const fd = new FormData();
-    for (const f of files) fd.append("files", f);
-    run("upload", () => api.post(`/api/claims/${id}/documents`, fd));
+    run("upload", async () => {
+      const fd = new FormData();
+      for (const f of files) fd.append("files", f);
+      const sums = await Promise.all(files.map(sha256Hex));
+      if (sums.every(Boolean)) for (const h of sums) fd.append("sha256", h);  // one per file, same order
+      return api.post(`/api/claims/${id}/documents`, fd);
+    });
   };
   if (err && !c) return <div className="notice crit">{err}</div>;
   if (!c) return <Loading />;

@@ -5,7 +5,7 @@ from __future__ import annotations
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ..models import Allergy, DocStatus, Document, FieldStatus, LabResult, Medication, Patient, Vital
+from ..models import Allergy, Diagnosis, DocStatus, Document, FieldStatus, LabResult, Medication, Patient, Vital
 from .ocr import ROOT  # noqa: F401
 
 from mediscan.clinical.alerts import run_all  # noqa: E402
@@ -33,7 +33,9 @@ def patient_alerts(db: Session, patient: Patient) -> list[dict]:
         or (f.key == "has_allergies" and str(f.value or "").lower() == "no")  # intake form tick box
         for d in docs for f in d.fields if f.status != FieldStatus.rejected)
     p = {"dob": patient.dob, "phone": patient.phone}
-    alerts = run_all(p, meds, allergies, labs, vitals, [], allergy_recorded)
+    history = [{"name": v.name, "value": v.value, "document_id": v.document_id} for v in vit_rows]
+    conditions = [d.description or "" for d in db.scalars(select(Diagnosis).where(Diagnosis.patient_id == pid))]
+    alerts = run_all(p, meds, allergies, labs, vitals, [], allergy_recorded, history, conditions)
     names = {("medication", m["id"]): m["name"] for m in meds} | {("allergy", a["id"]): a["substance"] for a in allergies} \
         | {("lab", l["id"]): l["test"] for l in labs}
     vital_names = {v["document_id"]: v["name"] for v in vitals}

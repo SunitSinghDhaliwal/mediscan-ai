@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { api, DOC_TITLES, liveEvents } from "../api.js";
+import { api, DOC_TITLES, liveEvents, sha256Hex } from "../api.js";
 import { StatusPill } from "../components/bits.jsx";
 
 export default function Upload() {
@@ -33,6 +33,8 @@ export default function Upload() {
       const fd = new FormData();
       fd.append("file", f);
       if (patientId) fd.append("patient_id", patientId);
+      const sum = await sha256Hex(f);
+      if (sum) fd.append("sha256", sum);
       try {
         const d = await api.post("/api/documents", fd);
         setItems((xs) => xs.map((x) => (x.key === key ? { ...x, id: d.id, status: d.status } : x)));

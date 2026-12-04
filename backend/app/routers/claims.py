@@ -3,7 +3,7 @@ and scores it; an insurance reviewer approves, rejects or asks for more document
 import datetime as dt
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, File, HTTPException, Request, UploadFile, status
+from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile, status
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 
@@ -114,13 +114,16 @@ def get_claim(claim_id: int, db: Db, user: CurrentUser) -> dict:
 
 @router.post("/{claim_id}/documents", status_code=status.HTTP_201_CREATED)
 async def attach(claim_id: int, request: Request, db: Db, user: CurrentUser,
-                 files: Annotated[list[UploadFile], File()]) -> dict:
-    """Upload one or more documents into the claim; each is OCR'd and extracted in the background."""
+                 files: Annotated[list[UploadFile], File()],
+                 sha256: Annotated[list[str] | None, Form()] = None) -> dict:
+    """Upload one or more documents into the claim; each is OCR'd and extracted in the background.
+    sha256 (optional, one per file in the same order): hashes the browser computed, checked on arrival."""
     c = _get(db, claim_id, user)
     _editable(c, user, "Documents can't be added to this claim now")
+    hashes = sha256 if sha256 and len(sha256) == len(files) else [None] * len(files)
     added = []
-    for f in files:
-        doc = await store_upload(request, db, user, f, c.patient_id, allow_existing=True)
+    for f, expected in zip(files, hashes):
+        doc = await store_upload(request, db, user, f, c.patient_id, allow_existing=True, expected_sha256=expected)
         if not any(cd.document_id == doc.id for cd in c.documents):
             c.documents.append(ClaimDocument(document_id=doc.id))
         added.append(doc.id)

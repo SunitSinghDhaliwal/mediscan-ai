@@ -1,0 +1,7 @@
+# Optional BioClinicalBERT term check - OFF by default; the app works fully without it.
+# Everything runs on this computer: no API, no data leaves the device.
+#   pip install -r requirements-ai.txt
+#   python scripts/fetch_models.py        # one-time model download (~440 MB); after that it works offline
+# CPU-only torch is much smaller:  pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
+transformers>=4.40

@@ -193,3 +193,17 @@ def test_tesseract_reads_a_two_page_pdf():
     assert res.doc_type == "discharge_summary" and res.pages == 2
     lab = json.loads((DEMO / "clinical" / "truth" / "P002_lab_report_1.json").read_text())
     assert lab["lab_id"] in res.to_json()["ocr_text"]  # text from page 2 was read
+
+
+def test_gpu_readings_can_be_saved_and_replayed(monkeypatch, tmp_path):
+    """--save-ocr on the GPU machine writes each page's raw Unlimited-OCR reading under the key the cache uses;
+    a later run anywhere reads the page from there without the GPU."""
+    raw = "<|det|>Patient Name: Asha Rao [10, 10, 400, 40]<|/det|>"
+    monkeypatch.setattr(unlimited, "run", lambda data, filename, url, w, h, timeout: unlimited.parse(raw, w, h))
+    data = cv2.imencode(".png", np.full((200, 160, 3), 255, np.uint8))[1].tobytes()
+    Engine(ocr="unlimited", save_dir=tmp_path).process(data, "a.png")
+    saved = list(tmp_path.glob("*.json"))
+    assert len(saved) == 1 and json.loads(saved[0].read_text())["text"] == raw
+    monkeypatch.setattr(unlimited, "run", lambda *a, **k: (_ for _ in ()).throw(AssertionError("GPU called")))
+    r = Engine(ocr="tesseract", cache_dir=tmp_path).process(data, "a.png")
+    assert r.engine == "unlimited (cached GPU run)" and "Asha Rao" in r.to_json()["ocr_text"]

@@ -19,7 +19,7 @@ DOB_KEYS = ["dob"]
 DATE_KEYS = {"prescription": "date", "lab_report": "date", "discharge_summary": "discharge_date",
              "hospital_bill": "bill_date", "payment_receipt": "date", "claim_form": "signed_on",
              "patient_encounter_form": "date_time", "encounter_form_child": "date", "intake": "signature_date",
-             "policy_schedule": "period_start"}
+             "policy_schedule": "period_start", "medical_certificate": "date"}
 
 
 def parse_date(v: Any) -> dt.date | None:
@@ -65,7 +65,7 @@ def store_extraction(db: Session, doc: Document, result: dict, threshold: float)
         conf = float(f.get("conf", 0))
         low += conf < threshold
         doc.fields.append(ExtractedField(key=key, label=f.get("label"), value=f.get("value"), box=f.get("box"),
-                                         confidence=conf, source="ocr", status=FieldStatus.pending))
+                                         confidence=conf, source=f.get("source", "ocr"), status=FieldStatus.pending))
     doc.low_conf_fields = low
     key = DATE_KEYS.get(doc.doc_type.value)
     doc.document_date = parse_date(result["fields"].get(key, {}).get("value")) if key else None

@@ -39,6 +39,7 @@ function TableBlock({ name, rows }) {
 function why(f, row) {
   if (row.status === "corrected") return `Changed by ${row.reviewed_by || "a reviewer"}.`;
   if (f.corrected && f.raw) return `"${f.raw}" didn't match anything, so it was matched to the closest known name. Check it's right.`;
+  if (f.note) return `${f.note}. Check the spelling against the scan.`;
   if (f.valid === false) return "This doesn't look like a valid value for this field. Check it against the scan.";
   if (row.confidence < 0.5) return "The writing here was hard to read.";
   if (row.confidence < 0.8) return "Read with some doubt. A quick look is enough.";

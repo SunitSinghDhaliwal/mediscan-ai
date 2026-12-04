@@ -85,3 +85,42 @@ def test_run_all_sorts_by_severity():
     out = alerts.run_all({"dob": None, "phone": "1"}, [med("Augmentin 625 Duo")], [{"substance": "Penicillin"}],
                          [], [{"name": "bp", "value": "150/95"}], [], allergy_recorded=True)
     assert [a["severity"] for a in out] == ["critical", "moderate", "info"]
+
+
+# ---- diagnostic patterns -------------------------------------------------------------------------------
+
+def lab(test: str, v: float, day: str = "2026-01-01", **extra) -> dict:
+    return {"test": test, "value_num": v, "unit": "", "collected_on": day, "document_id": 1, **extra}
+
+
+def test_diabetic_range_fires_and_prediabetes_stays_quiet():
+    out = alerts.pattern_alerts([lab("HbA1c", 7.4), lab("Fasting Blood Sugar", 112)], [])
+    assert [a.title for a in out] == ["Results in the diabetic range"]
+    assert "HbA1c 7.4" in out[0].detail and out[0].kind == "pattern"
+
+
+def test_pattern_uses_the_newest_result():
+    out = alerts.pattern_alerts([lab("Haemoglobin", 10.1, "2026-01-01"), lab("Haemoglobin", 13.2, "2026-03-01")], [])
+    assert out == []
+
+
+def test_known_condition_silences_its_pattern():
+    labs = [lab("TSH", 7.9), lab("LDL Cholesterol", 172)]
+    assert {a.title for a in alerts.pattern_alerts(labs, [])} == {
+        "Pattern consistent with hypothyroidism", "Pattern consistent with dyslipidaemia"}
+    assert alerts.pattern_alerts(labs, [], ["Hypothyroidism", "Dyslipidemia"]) == []
+
+
+def test_hypertension_needs_high_readings_on_two_papers():
+    one = [{"name": "bp", "value": "150/95", "document_id": 1}, {"name": "bp", "value": "152/96", "document_id": 1}]
+    assert alerts.pattern_alerts([], one) == []
+    two = one + [{"name": "bp", "value": "146/88", "document_id": 2}]
+    out = alerts.pattern_alerts([], two)
+    assert [a.title for a in out] == ["Pattern consistent with hypertension"]
+    assert alerts.pattern_alerts([], two, ["Essential Hypertension"]) == []
+
+
+def test_normal_results_raise_no_pattern():
+    labs = [lab(t, v) for t, v in (("HbA1c", 5.2), ("Haemoglobin", 14), ("Serum Creatinine", 0.9), ("TSH", 2.1),
+                                   ("LDL Cholesterol", 96), ("SGPT (ALT)", 30))]
+    assert alerts.pattern_alerts(labs, [{"name": "bp", "value": "118/76", "document_id": 1}]) == []

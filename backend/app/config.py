@@ -34,6 +34,12 @@ class Settings(BaseSettings):
     ocr_cache_dir: Path = ROOT / "ocr_cache" / "unlimited"
     review_threshold: float = 0.80  # fields below this confidence are highlighted for review
 
+    # optional BioClinicalBERT check of drug / allergy / diagnosis terms. Runs on this computer and loads the
+    # model from local files only (download it once: python scripts/fetch_models.py); nothing is sent anywhere.
+    # Needs `pip install -r requirements-ai.txt`.
+    clinical_bert: bool = False
+    clinical_bert_model: str = "emilyalsentzer/Bio_ClinicalBERT"  # or a folder holding the model
+
     cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
 
 

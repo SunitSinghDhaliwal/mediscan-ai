@@ -32,6 +32,10 @@ from .tickboxes import find_boxes, mask_boxes, read_tickboxes
 REVIEW_THRESHOLD = 0.80
 
 SIGNATURES = [  # (doc type, phrases; first match in the page's top text wins)
+    ("medical_certificate", ["medical certificate", "form of certificate recommended for leave", "certify hereby that",
+                             "signature of medical attendant", "fit to join service", "absence from duty"]),
+    ("vaccination_card", ["mother and child protection card", "mcts/rch id", "next vaccination date",
+                          "date given mm/dd/yyyy", "missed dose tracking", "neonatal care", "protection card"]),
     ("patient_encounter_form", ["patient encounter form"]),
     ("encounter_form_child", ["name of child", "encounter form"]),
     ("claim_form", ["claim form", "to be filled in by the insured"]),
@@ -46,7 +50,8 @@ SIGNATURES = [  # (doc type, phrases; first match in the page's top text wins)
 TITLES = {"patient_encounter_form": "Patient encounter form", "encounter_form_child": "Child encounter form",
           "claim_form": "Insurance claim form", "policy_schedule": "Policy schedule", "payment_receipt": "Payment receipt",
           "hospital_bill": "Hospital bill", "discharge_summary": "Discharge summary", "lab_report": "Lab report",
-          "intake": "Patient intake form", "prescription": "Prescription", "unknown": "Unknown document"}
+          "intake": "Patient intake form", "prescription": "Prescription", "medical_certificate": "Medical certificate",
+          "vaccination_card": "Vaccination card (MCP)", "unknown": "Unknown document"}
 
 
 def classify(page: OcrPage) -> tuple[str, float]:
@@ -56,13 +61,17 @@ def classify(page: OcrPage) -> tuple[str, float]:
         for ph in phrases:
             if ph in text or (doc_type == "prescription" and f" {ph} " in f" {full} "):
                 return doc_type, 0.95
-    # fuzzy fallback on the first lines (OCR may garble the title)
+    # fuzzy fallback on the first lines (OCR may garble the title). Every word of the phrase must be on the line
+    # too, so "to be filled in by the applicant" doesn't pass for "to be filled in by the insured".
     best, best_t = 0, "unknown"
     for doc_type, phrases in SIGNATURES:
         for ph in phrases:
+            if len(ph) <= 6:
+                continue
             for l in page.lines[:12]:
-                r = fuzz.partial_ratio(ph, norm(l.text))
-                if r > best and len(ph) > 6:
+                t = norm(l.text)
+                r = fuzz.partial_ratio(ph, t)
+                if r > best and all(any(fuzz.ratio(pw, tw) >= 75 for tw in t.split()) for pw in ph.split()):
                     best, best_t = r, doc_type
     return (best_t, best / 100) if best >= 80 else ("unknown", 0.3)
 
@@ -81,6 +90,8 @@ class Result:
     classification_conf: float = 0.0
     pages: int = 1  # pages read
     pages_total: int = 1  # pages in the file (more than `pages` when a long PDF was cut at MAX_PAGES)
+    timings: dict[str, int] = field(default_factory=dict)  # ms per stage: preprocess, ocr, parse, bert
+    layers: dict = field(default_factory=dict)  # what the optional BioClinicalBERT check did
 
     @property
     def confidence(self) -> float:
@@ -96,6 +107,7 @@ class Result:
                 "width": self.width, "height": self.height, "engine": self.engine, "ms": self.ms,
                 "confidence": self.confidence, "needs_review": self.needs_review,
                 "classification_conf": self.classification_conf, "pages": self.pages, "pages_total": self.pages_total,
+                "timings": self.timings, "layers": self.layers,
                 "ocr_text": "\n".join(" ".join(w[0] for w in l["words"]) for l in self.ocr.get("lines", []))}
 
 
@@ -109,8 +121,15 @@ def looks_readable(page: OcrPage) -> bool:
 
 class Engine:
     def __init__(self, ocr: str = "auto", unlimited_url: str = "http://127.0.0.1:8001",
-                 cache_dir: Path | None = None, files_dir: Path | None = None, timeout: float = 300):
+                 cache_dir: Path | None = None, files_dir: Path | None = None, timeout: float = 300,
+                 term_check=None, save_dir: Path | None = None):
         self.ocr = ocr
+        # save_dir: write every Unlimited-OCR page reading as <save_dir>/<cache key>.json, the layout cache_dir
+        # reads, so a run on the GPU machine can be replayed anywhere (checks/run_checks.py --save-ocr / --cache)
+        self.save_dir = save_dir
+        # optional, off unless passed in: clinical_bert.ClinicalBert checks medical terms the dictionary doesn't
+        # know, on this computer (no network)
+        self.term_check = term_check
         self.files_dir = files_dir  # "files": OCR text prepared earlier as <stem>.md (tests, offline demos)
         self.url = unlimited_url
         self.cache_dir = cache_dir
@@ -138,7 +157,8 @@ class Engine:
         """OCR one page. The cache key is the file's SHA-256 for the first page, <sha>_p<n> for page n > 1."""
         h, w = img.shape[:2]
         sha = hashlib.sha256(data).hexdigest()
-        cached = self._cached(sha if page_no == 0 else f"{sha}_p{page_no + 1}", w, h)
+        key = sha if page_no == 0 else f"{sha}_p{page_no + 1}"
+        cached = self._cached(key, w, h)
         if cached is not None:
             return cached
         name = name or self.engine_name()
@@ -163,6 +183,10 @@ class Engine:
             if self.ocr != "unlimited" and not looks_readable(page):
                 log.warning("Unlimited-OCR output for %s looks garbled, reading with Tesseract", filename)
                 return self._tesseract(img, note="GPU output unreadable")
+            if self.save_dir is not None and page.raw:
+                self.save_dir.mkdir(parents=True, exist_ok=True)
+                (self.save_dir / f"{key}.json").write_text(json.dumps({"text": page.raw, "ms": page.ms}),
+                                                           encoding="utf-8")
             return page
         return self._tesseract(img)
 
@@ -180,6 +204,14 @@ class Engine:
 
     def process(self, data: bytes, filename: str = "upload.jpg") -> Result:
         t0 = time.perf_counter()
+        timings: dict[str, int] = {}
+        lap = [t0]
+
+        def mark(stage: str) -> None:
+            now = time.perf_counter()
+            timings[stage] = timings.get(stage, 0) + int((now - lap[0]) * 1000)
+            lap[0] = now
+
         try:
             imgs, total = load_pages(data)
         except ValueError:
@@ -188,8 +220,10 @@ class Engine:
             imgs, total = [np.full((1100, 850, 3), 255, np.uint8)], 1  # prepared text, image not needed
         # every page of a PDF is read; the pages are stacked into one tall image so the parsers (and the
         # review screen's boxes) work on a single coordinate system
+        mark("preprocess")  # decode, resize, deskew, contrast correction
         name = self.engine_name() if self.ocr == "auto" else self.ocr  # one health check per document
         pages = [self.page_ocr(data, filename, im, i, name) for i, im in enumerate(imgs)]
+        mark("ocr")
         img, offsets = stack(imgs)
         page = merge(pages, offsets, img.shape[1], img.shape[0])
         doc_type, cconf = classify(page)
@@ -203,6 +237,7 @@ class Engine:
                     note = pages[i].engine[len("tesseract ("):-1] if "(" in pages[i].engine else None
                     pages[i] = self._tesseract(mask_boxes(im, bx), note=note)
             page = merge(pages, offsets, img.shape[1], img.shape[0])
+            mark("ocr")
         tables: dict[str, list] = {}
         if doc_type in ("patient_encounter_form", "encounter_form_child"):
             # encounter forms are one page: register the template on the first page (it sits at y = 0)
@@ -221,6 +256,15 @@ class Engine:
                     fields.setdefault(key, f)
         else:
             fields = {}
+        mark("parse")  # classification, parsers / template zones, validators, tick boxes
+        layers: dict = {}
+        if self.term_check is not None:
+            try:
+                layers["bert"] = self.term_check.validate(fields)
+            except Exception as e:  # model missing or failed to load: the dictionary check still applies
+                log.warning("BioClinicalBERT check failed: %s", e)
+                layers["bert"] = {"error": f"{type(e).__name__}: {e}"[:300]}
+            mark("bert")
         h, w = img.shape[:2]
         return Result(doc_type, TITLES[doc_type], fields, tables, page.to_json(), w, h, page.engine,
-                      int((time.perf_counter() - t0) * 1000), cconf, len(imgs), total)
+                      int((time.perf_counter() - t0) * 1000), cconf, len(imgs), total, timings, layers)

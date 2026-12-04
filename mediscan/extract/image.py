@@ -1,4 +1,4 @@
-"""Image loading and clean-up (OpenCV): PDF/image bytes -> straightened BGR page."""
+"""Image loading and clean-up (OpenCV): PDF/image bytes -> resized, straightened, contrast-corrected BGR pages."""
 from __future__ import annotations
 
 import cv2
@@ -27,10 +27,16 @@ MAX_PAGES = 10  # longer PDFs are cut here (and the cut is reported); each page 
 PAGE_GAP = 24  # pixels between stacked pages
 
 
+def preprocess(img: np.ndarray) -> np.ndarray:
+    """One page ready for OCR: straightened (deskew) and, if it is faded, contrast-corrected. Size was
+    already limited in load()."""
+    return correct_contrast(deskew(img)[0])[0]
+
+
 def load_pages(data: bytes) -> tuple[list[np.ndarray], int]:
-    """Every page, straightened, up to MAX_PAGES. Returns (pages, total page count in the file)."""
+    """Every page, preprocessed, up to MAX_PAGES. Returns (pages, total page count in the file)."""
     pages = load(data)
-    return [deskew(p)[0] for p in pages[:MAX_PAGES]], len(pages)
+    return [preprocess(p) for p in pages[:MAX_PAGES]], len(pages)
 
 
 def stack(pages: list[np.ndarray]) -> tuple[np.ndarray, list[int]]:
@@ -86,11 +92,30 @@ def deskew(img: np.ndarray) -> tuple[np.ndarray, float]:
     return out, a
 
 
-def enhance(img: np.ndarray) -> np.ndarray:
-    """Contrast clean-up for OCR: grayscale, CLAHE, light denoise."""
+LOW_CONTRAST = 100  # paper minus ink, in grey levels; the clean demo scans measure 139-240
+
+
+def contrast(img: np.ndarray) -> tuple[float, float]:
+    """(ink level, paper level): the darkest 0.3% of the page and its median, after a light blur so single
+    noisy pixels don't count as ink."""
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY) if img.ndim == 3 else img
-    gray = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8)).apply(gray)
-    return cv2.fastNlMeansDenoising(gray, None, 7, 7, 21)
+    g = cv2.GaussianBlur(gray, (3, 3), 0)[::2, ::2]
+    ink, paper = np.percentile(g, (0.3, 50))
+    return float(ink), float(paper)
+
+
+def correct_contrast(img: np.ndarray) -> tuple[np.ndarray, bool]:
+    """Faded, grey or under-exposed scans: stretch the ink-to-paper range back to black-on-white, then even
+    out local contrast (CLAHE on lightness). Pages with normal contrast are returned untouched, so clean
+    scans read exactly as before. Returns (image, corrected?)."""
+    ink, paper = contrast(img)
+    if paper - ink >= LOW_CONTRAST or paper - ink < 8:  # fine already, or a blank page
+        return img, False
+    scale = 255.0 / (paper - ink)
+    out = np.clip((img.astype(np.float32) - ink) * scale, 0, 255).astype(np.uint8)
+    lab = cv2.cvtColor(out if out.ndim == 3 else cv2.cvtColor(out, cv2.COLOR_GRAY2BGR), cv2.COLOR_BGR2LAB)
+    lab[:, :, 0] = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8)).apply(lab[:, :, 0])
+    return cv2.cvtColor(lab, cv2.COLOR_LAB2BGR), True
 
 
 def ink_fraction(gray: np.ndarray, box: tuple[float, float, float, float], shrink: float = 0.22) -> float:
@@ -139,7 +164,29 @@ def remove_rules(img: np.ndarray) -> np.ndarray:
     w = gray.shape[1]
     horiz = cv2.morphologyEx(bw, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (max(30, w // 40), 1)))
     vert = cv2.morphologyEx(bw, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (1, max(25, w // 45))))
-    mask = cv2.dilate(horiz | vert, np.ones((3, 3), np.uint8))
+    mask = cv2.dilate(horiz | vert | box_walls(bw, horiz), np.ones((3, 3), np.uint8))
     out = gray.copy()
     out[mask > 0] = 255
+    return out
+
+
+def box_walls(bw: np.ndarray, horiz: np.ndarray) -> np.ndarray:
+    """The short vertical walls of character boxes ("write one capital per box" fields on official forms) and of
+    small table cells: vertical strokes that run from one printed horizontal line to the next. Tesseract reads
+    those walls as letters (|, l, I, 1), so "B|A|N|S|A|L" comes out as "BlalNlslalL". A handwritten or printed
+    letter inside a box doesn't touch both lines, so letters are kept."""
+    h = bw.shape[0]
+    k = max(8, round(h * 0.005))
+    short = cv2.morphologyEx(bw, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (1, k)))
+    n, _, stats, _ = cv2.connectedComponentsWithStats(short, connectivity=8)
+    out = np.zeros_like(bw)
+    hl = cv2.dilate(horiz, np.ones((5, 3), np.uint8))  # a little slack where the wall meets the line
+    for i in range(1, n):
+        x, y, cw, ch = stats[i, :4]
+        if cw > 6 or ch > h * 0.06:  # thick strokes are ink; long ones were already removed as rules
+            continue
+        top = hl[max(0, y - 3):y + 3, x:x + cw].any()
+        bottom = hl[max(0, y + ch - 3):min(h, y + ch + 3), x:x + cw].any()
+        if top and bottom:
+            out[y:y + ch, x:x + cw] = 255
     return out
