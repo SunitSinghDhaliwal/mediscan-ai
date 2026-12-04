@@ -14,7 +14,7 @@ from rapidfuzz import fuzz, process
 
 from ..ocr.base import Line, OcrPage
 from ..synth.catalog import LAB_TESTS, MEDS
-from .validate import DIGIT_FIX, check
+from .validate import DIGIT_FIX, LETTER_FIX, check
 
 MONEY = r"(\d{1,3}(?:,\d{2,3})*(?:\.\d{2})|\d+\.\d{2})"
 
@@ -334,7 +334,7 @@ IRDAI_SECTIONS = {
           ("ADDITIONAL DETAILS IN CASE OF NON NETWORK HOSPITAL", {}),
           ("DECLARATION BY THE HOSPITAL", {"Date": "signed_on", "Place": "place"})],
 }
-_ICD = re.compile(r"^\s*([A-TV-Z](?:[\s|]*\d){2}(?:[\s|]*\.?(?:[\s|]*\d){1,2})?)\b\s*(.*)$")
+_ICD = re.compile(r"^\s*([A-TV-Z](?:[\s|]*[\dO]){2}(?:[\s|]*\.?(?:[\s|]*[\dO]){1,2})?)\b\s*(.*)$")
 
 
 _BOX_RULES = re.compile(r"[\[\]|{}©®]")
@@ -345,13 +345,42 @@ def _clean(t: str) -> str:
 
 
 _NEXT_FIELD = re.compile(r"\s(?:[a-m]\)|(?:i{1,3}|iv|vi{0,3})[.)])(?:\s|$)")
+# the next field's letter glued to the value by OCR: "PMC/19055g)Phone No", "0 7 01 26. ag)"
+_GLUED_FIELD = re.compile(r"(?:(?<=[\d.,;:])|\s)[a-z]{1,2}\)")
 
 
-def _tidy(v: str) -> str:
+def _tidy(v: str, keep_rules: bool = False) -> str:
     """Cuts at the next field's letter ("... g) Phone No." / "ii.") and drops the box rules OCR reads as
-    '|', ']', '['."""
+    '|', ']', '[' (kept with keep_rules, for digit boxes where one of them may be a written 1)."""
     v = _NEXT_FIELD.split(f" {v} ")[0]
-    return " ".join(_BOX_RULES.sub(" ", v).split())
+    v = _GLUED_FIELD.split(v)[0]
+    v = re.sub(r"(?:\s[()])+\s*$", "", v)  # a lone bracket left at the end: "HSP 30229 )"
+    return " ".join((v if keep_rules else _BOX_RULES.sub(" ", v)).split())
+
+
+# A handwritten 1 in a box that survives the box-wall removal comes back as one of these
+_BOX_ONE = str.maketrans({"}": "1", "{": "1", "]": "1", "[": "1", "|": "1", "J": "1"})
+
+
+def _box_digits(raw: str, n: tuple[int, ...]) -> str:
+    """Digits written one per box (PIN, phone, account): box rules are dropped first; if that leaves the wrong
+    number of digits, they are read as 1s instead."""
+    first = re.sub(r"\D", "", _BOX_RULES.sub("", raw).translate(DIGIT_FIX))
+    if not n or len(first) in n:
+        return first
+    second = re.sub(r"\D", "", raw.translate(_BOX_ONE).translate(DIGIT_FIX))
+    return second if len(second) in n else first
+
+
+def _letters(v: str) -> str:
+    """Names: a digit inside a word of letters is a misread letter ('C1TYCARE', 'SHAL1NI')."""
+    def fix(t: str) -> str:
+        if re.fullmatch(r"\d+(?:st|nd|rd|th)\W*", t, re.I):  # 10th, 2nd
+            return t
+        if any(c.isdigit() for c in t) and sum(c.isalpha() for c in t) >= sum(c.isdigit() for c in t):
+            return t.translate(LETTER_FIX)
+        return t
+    return " ".join(fix(t) for t in v.split())
 
 
 def _uncomb(v: str) -> str:
@@ -365,6 +394,8 @@ def _uncomb(v: str) -> str:
 def _box_date(v: str) -> str:
     """D D M M Y Y boxes -> DD/MM/YYYY (the validator takes it from there)."""
     d = re.sub(r"\D", "", _BOX_RULES.sub("", v).translate(DIGIT_FIX))
+    if len(d) not in (6, 8):  # a 1 read as a box rule: "0 7 0] 26", "| } 0} 26"
+        d = _box_digits(v, (6, 8))
     if len(d) == 6:
         return f"{d[:2]}/{d[2:4]}/20{d[4:]}" if int(d[4:]) < 40 else f"{d[:2]}/{d[2:4]}/19{d[4:]}"
     if len(d) == 8:
@@ -396,7 +427,7 @@ def _parse_irdai(p: Parsed, ls: list[Line], part: str) -> None:
         for k, (v, c, b) in key_values(lines, labels[head]).items():
             if k.startswith("_") and k not in ("_primary",):
                 continue
-            v = _tidy(v)
+            raw, v = _tidy(v, keep_rules=True), _tidy(v)
             if k == "_primary":
                 m = _ICD.match(v)
                 code, desc = (re.sub(r"[\s|]", "", m.group(1)), m.group(2).strip()) if m else ("", v)
@@ -407,15 +438,22 @@ def _parse_irdai(p: Parsed, ls: list[Line], part: str) -> None:
                     p.put("diagnosis", desc, c, "Diagnosis", b)
                 continue
             if k in ("admission_date", "discharge_date", "dob", "signed_on"):
-                p.put(k, _box_date(v), c, k.replace("_", " ").capitalize(), b, "date")
+                p.put(k, _box_date(raw), c, k.replace("_", " ").capitalize(), b, "date")
+                continue
+            if k in BOX_DIGITS:
+                p.put(k, _box_digits(raw, BOX_DIGITS[k]) or v, c, k.replace("_", " ").capitalize(), b,
+                      {"pin": "pin", "phone": "phone", "account_no": "account", "doctor_phone": "phone"}[k])
                 continue
             v = _uncomb(v)
             if k in names:
-                v = v.title()
-            elif k in ("policy_no", "tpa_id", "pan", "ifsc", "account_no", "pin", "phone", "ip_no", "doctor_reg"):
+                v = (v if k == "address" else _letters(v)).title()
+            elif k in ("policy_no", "tpa_id", "pan", "ifsc", "ip_no", "doctor_reg", "hospital_id"):
+                if re.match(r"[|\[\]{}]\s*[A-Z]", raw):  # a boxed I read as a box rule: "|PD/2026/8265"
+                    v = "I" + v
                 v = v.replace(" ", "")
-            kind = {"phone": "phone", "policy_no": "policy"}.get(k)
+            kind = {"policy_no": "policy", "pan": "pan", "ifsc": "ifsc"}.get(k)
             p.put(k, v, c, k.replace("_", " ").capitalize(), b, kind)
+    _irdai_fallbacks(p, secs, part)
     if part == "A":
         for line in secs.get("DETAILS OF CLAIM", []):  # "ii. Hospitalization Expenses", not "Pre-hospitalization"
             m = re.search(r"(?<![-A-Za-z])Hospitali[sz]ation\s*Expenses\W*(?:Rs\.?)?\s*(\d[\d\s,]{2,})", _clean(line.text), re.I)
@@ -435,6 +473,10 @@ def _parse_irdai(p: Parsed, ls: list[Line], part: str) -> None:
             if m:
                 p.put("billed_amount", money(m.group(1)), line.conf, "Hospital main bill", line.box)
                 break
+        bills = _irdai_bills(secs.get("DETAILS OF BILLS ENCLOSED", []))
+        if bills:
+            p.tables["bills"] = bills
+        _reconcile_amounts(p)
     else:
         _diagnosis_overflow(p, secs.get("DETAILS OF AILMENT DIAGNOSED", []))
         for line in secs.get("DETAILS OF THE PATIENT ADMITTED", []):
@@ -465,6 +507,126 @@ def _diagnosis_overflow(p: Parsed, lines: list[Line]) -> None:
         return
 
 
+BOX_DIGITS = {"pin": (6,), "phone": (10,), "doctor_phone": (10,), "account_no": tuple(range(9, 19))}
+_TOWARDS = ["Hospital Main Bill", "Pre-hospitalization Bills", "Post-hospitalization Bills", "Pharmacy Bills"]
+
+
+def _irdai_fallbacks(p: Parsed, secs: dict[str, list[Line]], part: str) -> None:
+    """Fields whose printed label OCR garbled past the label patterns ("ciyy", "eAddress)", "DateofDischae")."""
+    loose = {"A": {"DETAILS OF INSURED PERSON HOSPITALIZED": [("dob", r"Date\s*of\s*B[il]\w{1,4}")],
+                   "DETAILS OF HOSPITALIZATION": [("admission_date", r"Date\s*of\s*Adm\w*"),
+                                                  ("discharge_date", r"Date\s*of\s*Disch?\w*")]},
+             "B": {"DETAILS OF THE PATIENT ADMITTED": [("dob", r"Date\s*of\s*b[il]\w{1,4}"),
+                                                      ("admission_date", r"Date\s*of\s*Adm\w*"),
+                                                      ("discharge_date", r"Date\s*of\s*Disch?\w*")]}}
+    for head, pats in loose.get(part, {}).items():
+        for key, pat in pats:
+            if p.fields.get(key, {}).get("value") not in (None, ""):
+                continue
+            for line in secs.get(head, []):
+                m = re.search(pat + r"\s*[:;.]?\s*(.+)$", line.text, re.I)
+                if m:
+                    d = _box_date(_tidy(m.group(1), keep_rules=True))
+                    if re.match(r"\d{2}/\d{2}/\d{4}$", d):
+                        p.put(key, d, line.conf * 0.9, key.replace("_", " ").capitalize(), line.box, "date")
+                        break
+    if part == "A":
+        for line in secs.get("DETAILS OF PRIMARY INSURED", []):
+            t = line.text
+            if "address" not in p.fields:
+                m = re.search(r"Ad+re[s5]+\W*\s*(.+)$", t, re.I)
+                if m and _tidy(m.group(1)):
+                    p.put("address", _uncomb(_tidy(m.group(1))).title(), line.conf * 0.9, "Address", line.box)
+            if "city" not in p.fields:  # "<City:> CHANDIGARH State: CHANDIGARH"
+                m = re.match(r"\s*(\S{2,7})\s+(.+?)\s+State\s*[:;]", t)
+                if m and fuzz.ratio(m.group(1).lower().strip(":;"), "city") >= 50 and _tidy(m.group(2)):
+                    p.put("city", _letters(_uncomb(_tidy(m.group(2)))).title(), line.conf * 0.9, "City", line.box)
+    else:
+        for line in secs.get("DETAILS OF HOSPITAL", []):
+            m = re.search(r"Phone\s*N\w*\W*([\d\s|\]\[}{J]{10,})", line.text, re.I)
+            if m and "doctor_phone" not in p.fields:
+                p.put("doctor_phone", _box_digits(m.group(1), (10,)), line.conf, "Doctor phone", line.box, "phone")
+        for line in secs.get("DETAILS OF AILMENT DIAGNOSED", []):
+            m = re.search(r"give\s*reason\s*[:;]?\s*(.+)$", line.text, re.I)
+            if m and re.search(r"[A-Za-z]{3}", _tidy(m.group(1))):
+                p.put("preauth_reason", _tidy(m.group(1)), line.conf, "Reason pre-authorization not obtained", line.box)
+
+
+def _irdai_bills(lines: list[Line]) -> list[dict]:
+    """Rows of "Details of bills enclosed": Sl. No, Bill No, Date (boxes), Issued by, Towards, Amount."""
+    rows = []
+    for line in lines:
+        t = _clean(line.text)
+        m = re.match(r"^\s*(\d{1,2})\s*[.,]?\s+(.*)$", t)
+        if not m:
+            continue
+        rest = m.group(2)
+        tw = None
+        for name in _TOWARDS:
+            hit = re.search(r"\s*".join(re.escape(w) for w in name.split()), rest, re.I)
+            if hit:
+                tw = (name, hit.start(), hit.end())
+                break
+        before, after = (rest[:tw[1]], rest[tw[2]:]) if tw else (rest, "")
+        toks = before.split()
+        bill_no = next((x for x in toks if "/" in x or (len(x) >= 5 and any(c.isdigit() for c in x)
+                                                         and any(c.isalpha() for c in x))), "")
+        if bill_no and bill_no[:1].isdigit() and re.match(r"\d[A-Za-z]", bill_no):  # "1PB/2026/..." -> "IPB/..."
+            bill_no = bill_no[0].translate(LETTER_FIX) + bill_no[1:]
+        after_no = toks[toks.index(bill_no) + 1:] if bill_no in toks else toks
+        caps = []
+        for x in reversed(after_no):  # the issuer: the capital words just before "Towards"
+            if re.fullmatch(r"[A-Z][A-Z&.'-]{2,}", x):
+                caps.insert(0, x)
+            elif caps:
+                break
+        amt = re.search(r"(\d[\d,]{2,}(?:\.\d{2})?)\s*$", after.strip())
+        if not bill_no and not amt:
+            continue
+        rows.append({"bill_no": bill_no, "issued_by": " ".join(caps), "towards": tw[0] if tw else "",
+                     "amount": money(amt.group(1)) if amt else None, "conf": round(line.conf, 3),
+                     "box": [round(v) for v in line.box]})
+    return rows
+
+
+def _reconcile_amounts(p: Parsed) -> None:
+    """The same rupee amount written in two places (expenses claimed, main bill): when one reading has a single
+    extra digit (a box wall read as a digit), the shorter one is taken and flagged for review."""
+    bill = p.fields.get("billed_amount", {}).get("value")
+    if not isinstance(bill, (int, float)) or not bill:
+        return
+    b = str(int(bill))
+    for k in ("hospitalization_expenses", "claimed_amount"):
+        f = p.fields.get(k)
+        v = f.get("value") if f else None
+        if not isinstance(v, (int, float)) or v == bill:
+            continue
+        s = str(int(v))
+        if len(s) == len(b) + 1 and any(s[:i] + s[i + 1:] == b for i in range(len(s))):
+            p.put(k, float(bill), min(f["conf"], 0.7), f["label"], f["box"])
+    exp, claimed = p.fields.get("hospitalization_expenses"), p.fields.get("claimed_amount")
+    if exp and claimed and exp.get("value") == bill and claimed.get("value") != bill:
+        # two readings agree (expenses claimed, main bill) and the "Total" box disagrees: the total is the misread
+        p.put("claimed_amount", float(bill), min(claimed["conf"], 0.7), claimed["label"], claimed["box"])
+
+
+_PART_MARK = re.compile(r"FILLED\s*IN\s*BY\s*THE\s*(INSURED|HOSPITAL)", re.I)
+
+
+def _irdai_parts(ls: list[Line]) -> list[tuple[str, list[Line]]]:
+    """A file can hold both parts (a two-page PDF): split it where each part's header says who fills it in."""
+    marks = [(i, "A" if m.group(1).upper() == "INSURED" else "B") for i, l in enumerate(ls)
+             if (m := _PART_MARK.search(l.text))]
+    if len(marks) < 2:
+        return []
+    out = []
+    for n, (i, part) in enumerate(marks):
+        start = max(0, i - 1) if n else 0  # the title line just above the header belongs to this part
+        end = max(0, marks[n + 1][0] - 1) if n + 1 < len(marks) else len(ls)
+        out.append((part, ls[start:end]))
+    return out
+
+
 def parse_claim_form(page: OcrPage) -> Parsed:
     p = Parsed("claim_form")
     ls = _lines(page)
@@ -474,8 +636,22 @@ def parse_claim_form(page: OcrPage) -> Parsed:
         p.put("part", part, 1.0, "Claim form part")
         # the rotated "SECTION A/B/..." labels down the right edge are read as stray letters at the end of values
         edge = page.width * 0.945
-        ls = [Line([w for w in l.words if w.box[0] < edge], l.block) for l in ls]
-        _parse_irdai(p, [l for l in ls if l.words], part)
+        ls = [l for l in (Line([w for w in l.words if w.box[0] < edge], l.block) for l in ls) if l.words]
+        both = _irdai_parts(ls)
+        if len({prt for prt, _ in both}) == 2:
+            # Part A and Part B in one file: Part A's values come first (the insured's own account), Part B adds
+            # the hospital's fields (doctor, ICD-10, diagnosis, ...) and fills in what Part A left empty
+            p.put("part", "A+B", 1.0, "Claim form part")
+            for prt, seg in sorted(both, key=lambda x: x[0]):
+                q = Parsed("claim_form")
+                _parse_irdai(q, seg, prt)
+                for k, f in q.fields.items():
+                    if p.fields.get(k, {}).get("value") in (None, "", []):
+                        p.fields[k] = f
+                for k, rows in q.tables.items():
+                    p.tables.setdefault(k, []).extend(rows)
+            return p
+        _parse_irdai(p, ls, part)
         return p
     # the older one-page layout (Part A and Part B as two tables on one page)
     split = next((i for i, l in enumerate(ls) if "PART B" in l.text.upper()), len(ls))
@@ -728,23 +904,43 @@ def _vaccinations(page: OcrPage) -> tuple[list[dict], list[dict]]:
         h = first.box[3] - first.box[1]
         y0, y1 = first.box[1] - h, last.box[3] + 2.5 * h
         right = [l for _, l, _ in labels if l is not first and l.box[0] > first.box[2] and y0 < (l.box[1] + l.box[3]) / 2 < y1]
-        x1 = min((l.box[0] for l in right), default=first.box[2] + 25 * h)
-        cand = sorted((w for w in words if first.box[2] - 2 < w.box[0] < x1 and y0 < (w.box[1] + w.box[3]) / 2 < y1
-                       and re.search(r"\d", w.text) and not re.search(r"years?|month|kg|hrs?\b|hours?", w.text, re.I)),
-                      key=lambda w: (round((w.box[1] + w.box[3]) / 2 / max(1, h)), w.box[0]))
+        x1 = min((l.box[0] for l in right), default=first.box[2] + 32 * h)
+        zone = [w for w in words if first.box[2] - 2 < w.box[0] < x1 and y0 < (w.box[1] + w.box[3]) / 2 < y1]
+        units = [w for w in zone if re.match(r"(?:years?|months?)\b", w.text, re.I)]
+        cand = [w for w in zone if re.search(r"\d", w.text)
+                and not re.search(r"years?|month|kg|hrs?\b|hours?", w.text, re.I)
+                # a child's age ("2.5 years") printed before the date, not part of it
+                and not any(abs((u.box[1] + u.box[3]) - (w.box[1] + w.box[3])) / 2 < h
+                            and -2 <= u.box[0] - w.box[2] < 1.5 * h for u in units)]
+        # reading order: words grouped into lines (handwriting wanders up and down), then left to right
+        cand.sort(key=lambda w: (w.box[1] + w.box[3]) / 2)
+        rows_: list[list] = []
+        for w in cand:
+            cy = (w.box[1] + w.box[3]) / 2
+            if rows_ and cy - (rows_[-1][0].box[1] + rows_[-1][0].box[3]) / 2 < 1.5 * h:
+                rows_[-1].append(w)
+            else:
+                rows_.append([w])
+        cand = [w for r in rows_ for w in sorted(r, key=lambda w: w.box[0])]
         full = [w for w in cand if re.search(r"\d{1,2}\s*[/.-]\s*\d{1,2}\s*[/.-]\s*\d{2,4}", w.text)]
         if full:  # a whole date in one word; otherwise its parts were read as separate words
             cand = full[:1]
-        else:
-            cand = [w for k, w in enumerate(cand) if not (k + 1 < len(cand) and re.match(r"years?", cand[k + 1].text, re.I))]
-        raw = " ".join(w.text for w in cand[:3])
+        # the date's words, until three groups of digits ("04 / 11 / 23" is five words)
+        take, groups = [], 0
+        for w in cand[:6]:
+            take.append(w)
+            groups += len(re.findall(r"\d+", w.text.translate(DIGIT_FIX)))
+            if groups >= 3:
+                break
+        cand = take
+        raw = " ".join(w.text for w in cand)
         if not raw:
             continue
         value, ok = _card_date(raw)
         if ok:
-            box = [min(w.box[0] for w in cand[:3]), min(w.box[1] for w in cand[:3]),
-                   max(w.box[2] for w in cand[:3]), max(w.box[3] for w in cand[:3])]
-            row = {"vaccine": name, "date": value, "conf": round(sum(w.conf for w in cand[:3]) / len(cand[:3]), 3),
+            box = [min(w.box[0] for w in cand), min(w.box[1] for w in cand),
+                   max(w.box[2] for w in cand), max(w.box[3] for w in cand)]
+            row = {"vaccine": name, "date": value, "conf": round(sum(w.conf for w in cand) / len(cand), 3),
                    "box": [round(v) for v in box]}
             # the heading is centred over its table, so the table starts a little left of it
             in_missed = missed_head is not None and first.box[0] >= missed_head.box[0] - 0.08 * page.width and \

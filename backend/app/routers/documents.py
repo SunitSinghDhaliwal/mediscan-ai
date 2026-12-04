@@ -172,7 +172,7 @@ def get_page(doc_id: int, db: Db, user: CurrentUser) -> Response:
     doc = _get_doc(db, doc_id)
     if not can_view(db, user, doc):
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Document not found")
-    img = document_image(_file_bytes(db, user, doc))
+    img = document_image(_file_bytes(db, user, doc), (doc.extraction or {}).get("rotations"))
     ok, buf = cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 85])
     audit(db, user, "view_file", "document", doc.id)
     db.commit()

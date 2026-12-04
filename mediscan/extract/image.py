@@ -55,9 +55,45 @@ def stack(pages: list[np.ndarray]) -> tuple[np.ndarray, list[int]]:
     return out, offsets
 
 
-def document_image(data: bytes) -> np.ndarray:
-    """The image the extraction coordinates refer to: all pages, straightened and stacked."""
-    return stack(load_pages(data)[0])[0]
+def document_image(data: bytes, rotations: list[int] | None = None) -> np.ndarray:
+    """The image the extraction coordinates refer to: all pages, straightened, turned upright as the engine
+    turned them (its result's "rotations") and stacked."""
+    pages = load_pages(data)[0]
+    if rotations:
+        pages = [turn(p, k) for p, k in zip(pages, list(rotations) + [0] * len(pages))]
+    return stack(pages)[0]
+
+
+_TURN = {1: cv2.ROTATE_90_CLOCKWISE, 2: cv2.ROTATE_180, 3: cv2.ROTATE_90_COUNTERCLOCKWISE}
+
+
+def turn(img: np.ndarray, k: int) -> np.ndarray:
+    """The page turned k quarter turns clockwise."""
+    return cv2.rotate(img, _TURN[k % 4]) if k % 4 else img
+
+
+def upright_turns(img: np.ndarray) -> int:
+    """Quarter turns clockwise that put a sideways or upside-down page upright (0 when it already is, or when
+    it can't tell). Each of the four ways is read with Tesseract on a small copy, and the one with the most
+    confidently read words wins, only if it wins clearly: an upright page is never turned on a weak hint.
+    (Tesseract's own orientation detection turned upright forms upside down on the benchmark set.)"""
+    import re
+
+    import pytesseract
+
+    g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY) if img.ndim == 3 else img
+    s = 1400 / max(g.shape[:2])
+    if s < 1:
+        g = cv2.resize(g, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
+
+    def score(k: int) -> int:
+        d = pytesseract.image_to_data(turn(g, k), config="--psm 6", output_type=pytesseract.Output.DICT)
+        return sum(1 for t, c in zip(d["text"], d["conf"])
+                   if float(c) >= 70 and re.fullmatch(r"[A-Za-z]{3,}", str(t).strip()))
+
+    scores = {k: score(k) for k in range(4)}
+    best = max(scores, key=lambda k: (scores[k], k == 0))
+    return best if best and scores[best] >= max(8, 2 * scores[0] + 3) else 0
 
 
 def _limit(img: np.ndarray, max_side: int) -> np.ndarray:
