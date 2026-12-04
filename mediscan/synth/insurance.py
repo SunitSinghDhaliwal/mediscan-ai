@@ -1,5 +1,6 @@
-"""Synthetic insurance claim cases: policy schedule, IRDAI-style claim form (Part A + B), itemised hospital
-bill and payment receipt, bundled with the patient's discharge summary, lab reports and prescriptions.
+"""Synthetic insurance claim cases: policy schedule, the IRDAI standard claim form (Part A and Part B, two
+pages), itemised hospital bill and payment receipt, bundled with the patient's discharge summary, lab reports
+and prescriptions.
 
 Some cases get planted problems (missing document, name mismatch, padded bill, room rent over the cap,
 waiting-period breach, ...). The truth file lists them, so the claim checker's accuracy can be measured.
@@ -11,9 +12,10 @@ import random
 from dataclasses import dataclass, field
 
 from ..insurance.rules import PLANS, ROOM_CATEGORIES, Plan
-from .catalog import ADMISSIONS, CONDITIONS, HOSPITAL, MEDS, Scenario
+from .catalog import ADMISSIONS, CONDITIONS, DOCTORS, HOSPITAL, MEDS, Scenario
 from .docs import FOOTER, Person, d, discharge, lab_report, make_person, prescription
-from .render import Box, Page
+from .official import Form, claim_form_parts
+from .render import Page
 
 PROBLEMS = ["missing_document", "name_mismatch", "date_outside_window", "bill_total_mismatch",
             "claimed_exceeds_billed", "room_rent_over_cap", "waiting_period", "policy_inactive",
@@ -56,7 +58,7 @@ class ClaimCase:
     discharged: dt.date
     room: str
     problems: list[str] = field(default_factory=list)
-    docs: list[tuple[str, Page, dict]] = field(default_factory=list)  # (kind, page, truth)
+    docs: list[tuple[str, Page | Form, dict]] = field(default_factory=list)  # (kind, page, truth)
     claimed: int = 0
     billed: int = 0
     bill_no: str = ""
@@ -182,50 +184,12 @@ def payment_receipt(case: ClaimCase, amount: int, name: str, rng: random.Random)
                   "received_from": name, "bill_no": case.bill_no, "amount": amount, "mode": mode}
 
 
-def claim_form(case: ClaimCase, diagnosis: str, icd: str, ipd: str, doctor: str, procedure: str,
-               rng: random.Random) -> tuple[Page, dict]:
-    p = case.person
-    bank = rng.choice([("State Bank of India", "SBIN0001"), ("Punjab National Bank", "PUNB0012"),
-                       ("HDFC Bank", "HDFC0000"), ("ICICI Bank", "ICIC0000")])
-    ifsc = f"{bank[1]}{rng.randint(100, 999)}"
-    page = Page()
-    page.text("CLAIM FORM - HEALTH INSURANCE POLICY", size=32, bold=True, align="center")
-    page.text(f"{case.plan.insurer} / TPA: {case.plan.tpa}", size=22, align="center")
-    page.hr()
-    page.text("PART A - TO BE FILLED IN BY THE INSURED", size=26, bold=True)
-    page.table([[f"Policy No.: {case.policy_no}", f"Company / TPA ID: {rng.randint(100000, 999999)}"],
-                [f"Name of Primary Insured: {p.name}", "Relationship of patient: Self"],
-                [f"Name of Patient: {p.name}", f"Gender: {p.sex}"],
-                [f"Date of Birth: {d(p.dob)}", f"Mobile: {p.phone}"],
-                [f"Address: {p.street}, {p.city}, {p.state} - {p.pin}"],
-                [f"Name of Hospital: {HOSPITAL['name']}", "Room category: " + case.room],
-                [f"Date of Admission: {d(case.admitted)}", f"Date of Discharge: {d(case.discharged)}"],
-                [f"Diagnosis: {diagnosis}"],
-                [["Claim type:", *[Box(o, o == "Reimbursement")
-                                   for o in ("Reimbursement", "Cashless", "Pre/Post hospitalisation")]]],
-                [f"Total Amount Claimed (Rs.): {_money(case.claimed)}"],
-                [f"Bank Name: {bank[0]}", f"IFSC Code: {ifsc}"]],
-               [0.55, 0.45], size=22, header=False, hand_values=True)
-    page.text("I hereby declare that the information furnished in this claim form is true and correct.", size=21)
-    page.table([[f"Signature of Insured: {p.name}", f"Date: {d(case.discharged + dt.timedelta(days=3))}"]],
-               [0.6, 0.4], size=22, header=False, hand_values=True)
-    page.text("PART B - TO BE FILLED IN BY THE HOSPITAL", size=26, bold=True)
-    page.table([[f"Name of Hospital: {HOSPITAL['name']}", f"Hospital Reg. No.: PB/PTL/{rng.randint(1000, 9999)}"],
-                [f"Patient Name: {p.name}", f"IP Registration No.: {ipd}"],
-                [f"Date of Admission: {d(case.admitted)}", f"Date of Discharge: {d(case.discharged)}"],
-                [f"Primary Diagnosis: {diagnosis}", f"ICD-10 Code: {icd}"],
-                [f"Procedure: {procedure}"],
-                [f"Treating Doctor: {doctor}", f"Total Hospital Bill (Rs.): {_money(case.billed)}"]],
-               [0.55, 0.45], size=22, header=False)
-    page.gap(20)
-    page.text("Hospital Seal and Signature of Authorised Signatory", size=21, align="right")
-    page.footer(FOOTER)
-    return page, {"doc_type": "claim_form", "policy_no": case.policy_no, "insured_name": p.name,
-                  "patient_name": p.name, "relationship": "Self", "sex": p.sex, "dob": p.dob.isoformat(),
-                  "hospital": HOSPITAL["name"], "room": case.room, "admission_date": case.admitted.isoformat(),
-                  "discharge_date": case.discharged.isoformat(), "diagnosis": diagnosis, "icd10": icd,
-                  "claim_type": "Reimbursement", "claimed_amount": case.claimed, "billed_amount": case.billed,
-                  "ip_no": ipd, "procedure": procedure, "doctor": doctor, "bank": bank[0], "ifsc": ifsc}
+def claim_form(case: ClaimCase, diagnosis: str, icd: str, ipd: str, doctor: str, procedure: str, admission: str,
+               rng: random.Random) -> list[tuple[Form, dict]]:
+    """The IRDAI standard claim form: Part A (insured) and Part B (hospital), two pages (official.py)."""
+    doc = next((x for x in DOCTORS if x["name"] == doctor), {"name": doctor, "quals": "MBBS", "reg": "PMC 10000"})
+    comorbid = [(CONDITIONS[c].name, CONDITIONS[c].icd10) for c in case.person.scenario.conditions]
+    return claim_form_parts(case, diagnosis, icd, ipd, doc, procedure, admission, HOSPITAL, comorbid, rng)
 
 
 def _misspell(name: str, rng: random.Random) -> str:
@@ -295,9 +259,9 @@ def make_claim(idx: int, rng: random.Random, n_problems: int, prior_bill_nos: li
     if "diagnosis_mismatch" in problems:
         other = rng.choice([a for k, a in ADMISSIONS.items() if k != adm])
         diag, icd = other["diagnosis"], other["icd10"]
-    form = claim_form(case, diag, icd, ds["ipd_no"], ds["consultant"], ds["procedures"], rng)
+    part_a, part_b = claim_form(case, diag, icd, ds["ipd_no"], ds["consultant"], ds["procedures"], adm, rng)
     sched = policy_schedule(case, rng)
-    case.docs = [("claim_form", *form), ("policy_schedule", *sched), ("discharge_summary", ds_page, ds),
+    case.docs = [("claim_form", *part_a), ("claim_form", *part_b), ("policy_schedule", *sched), ("discharge_summary", ds_page, ds),
                  ("hospital_bill", bill_page, bill), ("payment_receipt", *receipt)]
     case.docs += [("lab_report", pg, t) for pg, t in labs] + [("prescription", *rx)]
     case.missing = None

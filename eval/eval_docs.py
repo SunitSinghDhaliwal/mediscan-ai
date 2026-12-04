@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from mediscan.extract.engine import Engine  # noqa: E402
 
 D = lambda iso: "/".join(reversed(iso.split("-"))) if iso else iso  # noqa: E731
+words = lambda s: " ".join(sorted(str(s or "").lower().split()))  # noqa: E731
 
 
 def checks(kind: str, t: dict, r) -> dict[str, tuple]:
@@ -24,11 +25,14 @@ def checks(kind: str, t: dict, r) -> dict[str, tuple]:
              "gross_total": (float(t["stated_total"]), f.get("gross_total")),
              "items_count": (len(t["items"]), len(r.tables.get("items", []))),
              "items_total": (float(t["items_total"]), f.get("items_total"))}
-    elif kind == "claim_form":
-        c = {k: (t[k], f.get(k)) for k in ("policy_no", "patient_name", "diagnosis")}
+    elif kind == "claim_form":  # IRDAI form: Part A (insured) or Part B (hospital) page; or the older one-page form
+        c = {k: (t[k], f.get(k)) for k in ("policy_no", "diagnosis", "icd10") if t.get(k)}
+        # the boxes hold the surname first: compare the words, not their order
+        c["patient_name"] = (words(t["patient_name"]), words(f.get("patient_name")))
         c["claimed_amount"] = (float(t["claimed_amount"]), f.get("claimed_amount"))
         c["admission_date"] = (D(t["admission_date"]), f.get("admission_date"))
-        c["icd10"] = (t["icd10"], f.get("icd10"))
+        if t.get("billed_amount") is not None:
+            c["billed_amount"] = (float(t["billed_amount"]), f.get("billed_amount"))
     elif kind == "policy_schedule":
         c = {"policy_no": (t["policy_no"], f.get("policy_no")), "sum_insured": (float(t["sum_insured"]), f.get("sum_insured")),
              "inception": (D(t["inception"]), f.get("inception")), "room_rent": (t["room_rent"], f.get("room_rent")),

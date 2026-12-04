@@ -94,12 +94,20 @@ class ClaimDocs:
     def first(self, t: str) -> dict | None:
         return (self.by_type.get(t) or [None])[0]
 
+    def _with(self, t: str, key: str) -> dict | None:
+        """The first document of type t that has a value for key: the IRDAI claim form is two pages (Part A
+        from the insured, Part B from the hospital), and the diagnosis is only on Part B."""
+        for d in self.by_type.get(t, []):
+            if d.get("fields", {}).get(key, {}).get("value") not in (None, ""):
+                return d
+        return self.first(t)
+
     def val(self, t: str, key: str):
-        d = self.first(t)
+        d = self._with(t, key)
         return (d or {}).get("fields", {}).get(key, {}).get("value") if d else None
 
     def ev(self, t: str, key: str) -> dict | None:
-        d = self.first(t)
+        d = self._with(t, key)
         if not d:
             return None
         f = d.get("fields", {}).get(key, {})

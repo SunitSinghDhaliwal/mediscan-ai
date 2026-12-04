@@ -7,7 +7,9 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageFilter, ImageFont
+
+from .textlog import Draw
 
 W, H = 1654, 2339  # A4 at 200 dpi
 MARGIN = 100
@@ -52,7 +54,7 @@ Segment = str | Box  # cell / line content is a list of segments
 class Page:
     def __init__(self, tick_style: str = "x"):
         self.img = Image.new("RGB", (W, H), "white")
-        self.d = ImageDraw.Draw(self.img)
+        self.d = Draw(self.img)  # records every string drawn (textlog.py)
         self.y = MARGIN
         self.tick_style = tick_style  # "x" or "tick"
 

@@ -14,7 +14,7 @@ from rapidfuzz import fuzz, process
 
 from ..ocr.base import Line, OcrPage
 from ..synth.catalog import LAB_TESTS, MEDS
-from .validate import check
+from .validate import DIGIT_FIX, check
 
 MONEY = r"(\d{1,3}(?:,\d{2,3})*(?:\.\d{2})|\d+\.\d{2})"
 
@@ -302,9 +302,182 @@ CLAIM_B = {"Name of Hospital": "b_hospital", "Hospital Reg. No.": "b_hospital_re
            "Procedure": "procedure", "Treating Doctor": "doctor", "Total Hospital Bill (Rs.)": "billed_amount"}
 
 
+# The IRDAI standard claim form: Part A (insured) and Part B (hospital) are separate pages, each in lettered
+# sections. Labels repeat across sections ("Name" is the insured in A and the patient in C), so each section is
+# read with its own labels. Values are written one capital per box and come back as "05 08 26" or "B H A T I A".
+IRDAI_SECTIONS = {
+    "A": [("DETAILS OF PRIMARY INSURED'S BANK ACCOUNT", {"PAN": "pan", "Account Number": "account_no",
+                                                        "Bank Name and Branch": "bank", "IFSC Code": "ifsc"}),
+          ("DETAILS OF PRIMARY INSURED", {"Policy No": "policy_no", "Sl. No/ Certificate No": "_cert",
+                                          "Company/ TPA ID No": "tpa_id", "Name": "insured_name", "Address": "address",
+                                          "City": "city", "State": "state", "Pin Code": "pin", "Phone No": "phone",
+                                          "Email ID": "email"}),
+          ("DETAILS OF INSURANCE HISTORY", {}),
+          ("DETAILS OF INSURED PERSON HOSPITALIZED", {"Name": "patient_name", "Date of Birth": "dob"}),
+          ("DETAILS OF HOSPITALIZATION", {"Name of Hospital where Admitted": "hospital", "Date of Admission": "admission_date",
+                                          "Time": "_time", "Date of Discharge": "discharge_date",
+                                          "System of Medicine": "system_of_medicine"}),
+          ("DETAILS OF CLAIM", {}),
+          ("DETAILS OF BILLS ENCLOSED", {})],
+    "B": [("DETAILS OF HOSPITAL", {"Name of the hospital": "hospital", "Hospital ID": "hospital_id",
+                                   "Type of Hospital": "_type", "Name of the treating doctor": "doctor",
+                                   "Qualification": "doctor_qualification",
+                                   "Registration No. with State Code": "doctor_reg"}),
+          ("DETAILS OF THE PATIENT ADMITTED", {"Name of the Patient": "patient_name", "IP Registration Number": "ip_no",
+                                               "Gender": "_sex", "Date of birth": "dob", "Date of Admission": "admission_date",
+                                               "Time": "_time", "Date of Discharge": "discharge_date"}),
+          ("DETAILS OF AILMENT DIAGNOSED", {"Primary Diagnosis": "_primary", "Additional Diagnosis": "_additional",
+                                            "Co-morbidities": "_co", "Procedure 1": "procedure", "Procedure 2": "_p2",
+                                            "Procedure 3": "_p3", "Details of Procedure": "_pd",
+                                            "Pre-authorization Number": "preauth_no"}),
+          ("CLAIM DOCUMENTS SUBMITTED", {}),
+          ("ADDITIONAL DETAILS IN CASE OF NON NETWORK HOSPITAL", {}),
+          ("DECLARATION BY THE HOSPITAL", {"Date": "signed_on", "Place": "place"})],
+}
+_ICD = re.compile(r"^\s*([A-TV-Z](?:[\s|]*\d){2}(?:[\s|]*\.?(?:[\s|]*\d){1,2})?)\b\s*(.*)$")
+
+
+_BOX_RULES = re.compile(r"[\[\]|{}©®]")
+
+
+def _clean(t: str) -> str:
+    return " ".join(_BOX_RULES.sub(" ", t).split())
+
+
+_NEXT_FIELD = re.compile(r"\s(?:[a-m]\)|(?:i{1,3}|iv|vi{0,3})[.)])(?:\s|$)")
+
+
+def _tidy(v: str) -> str:
+    """Cuts at the next field's letter ("... g) Phone No." / "ii.") and drops the box rules OCR reads as
+    '|', ']', '['."""
+    v = _NEXT_FIELD.split(f" {v} ")[0]
+    return " ".join(_BOX_RULES.sub(" ", v).split())
+
+
+def _uncomb(v: str) -> str:
+    """'B H A T I A  S U N I L' -> 'BHATIASUNIL'-style runs are joined; ordinary text is left alone."""
+    toks = v.split()
+    if len(toks) >= 4 and sum(len(t) for t in toks) / len(toks) < 1.6:
+        return "".join(toks)
+    return v
+
+
+def _box_date(v: str) -> str:
+    """D D M M Y Y boxes -> DD/MM/YYYY (the validator takes it from there)."""
+    d = re.sub(r"\D", "", _BOX_RULES.sub("", v).translate(DIGIT_FIX))
+    if len(d) == 6:
+        return f"{d[:2]}/{d[2:4]}/20{d[4:]}" if int(d[4:]) < 40 else f"{d[:2]}/{d[2:4]}/19{d[4:]}"
+    if len(d) == 8:
+        return f"{d[:2]}/{d[2:4]}/{d[4:]}"
+    return v
+
+
+def _irdai_sections(ls: list[Line], part: str) -> dict[str, list[Line]]:
+    heads = sorted(IRDAI_SECTIONS[part], key=lambda h: -len(h[0]))
+    out: dict[str, list[Line]] = {}
+    cur = None
+    for line in ls:
+        t = re.sub(r"[^A-Z' ]", "", line.text.upper()).strip()
+        hit = next((h for h, _ in heads if len(t) <= len(h) + 24 and fuzz.ratio(t[:len(h)], h) >= 88), None)
+        if hit:
+            cur = hit
+            out.setdefault(cur, [])
+            continue
+        if cur:
+            out[cur].append(line)
+    return out
+
+
+def _parse_irdai(p: Parsed, ls: list[Line], part: str) -> None:
+    secs = _irdai_sections(ls, part)
+    labels = dict(IRDAI_SECTIONS[part])
+    names = {"insured_name", "patient_name", "doctor", "hospital", "city", "state", "bank", "address"}
+    for head, lines in secs.items():
+        for k, (v, c, b) in key_values(lines, labels[head]).items():
+            if k.startswith("_") and k not in ("_primary",):
+                continue
+            v = _tidy(v)
+            if k == "_primary":
+                m = _ICD.match(v)
+                code, desc = (re.sub(r"[\s|]", "", m.group(1)), m.group(2).strip()) if m else ("", v)
+                desc = re.split(r"\b(?:i{1,3}|iv)\.\s*Procedure", desc)[0].strip()
+                if code:
+                    p.put("icd10", code, c, "ICD-10 code", b, "icd10")
+                if desc:
+                    p.put("diagnosis", desc, c, "Diagnosis", b)
+                continue
+            if k in ("admission_date", "discharge_date", "dob", "signed_on"):
+                p.put(k, _box_date(v), c, k.replace("_", " ").capitalize(), b, "date")
+                continue
+            v = _uncomb(v)
+            if k in names:
+                v = v.title()
+            elif k in ("policy_no", "tpa_id", "pan", "ifsc", "account_no", "pin", "phone", "ip_no", "doctor_reg"):
+                v = v.replace(" ", "")
+            kind = {"phone": "phone", "policy_no": "policy"}.get(k)
+            p.put(k, v, c, k.replace("_", " ").capitalize(), b, kind)
+    if part == "A":
+        for line in secs.get("DETAILS OF CLAIM", []):  # "ii. Hospitalization Expenses", not "Pre-hospitalization"
+            m = re.search(r"(?<![-A-Za-z])Hospitali[sz]ation\s*Expenses\W*(?:Rs\.?)?\s*(\d[\d\s,]{2,})", _clean(line.text), re.I)
+            if m:
+                p.put("hospitalization_expenses", money(m.group(1)), line.conf, "Hospitalization expenses", line.box)
+                break
+        for line in secs.get("DETAILS OF CLAIM", []):  # the first "Total Rs." is the treatment expenses claimed
+            m = re.search(r"\bTotal\b\W*(?:Rs\.?)?\s*([\d][\d\s,]{2,})", _clean(line.text), re.I)
+            if m:
+                p.put("claimed_amount", money(m.group(1)), line.conf, "Total amount claimed", line.box)
+                break
+        if "claimed_amount" not in p.fields and "hospitalization_expenses" in p.fields:
+            f = p.fields["hospitalization_expenses"]
+            p.put("claimed_amount", f["value"], f["conf"], "Total amount claimed", f["box"])
+        for line in secs.get("DETAILS OF BILLS ENCLOSED", []):
+            m = re.search(r"Main\s*Bill\W*([\d][\d\s,]{2,})", _clean(line.text), re.I)
+            if m:
+                p.put("billed_amount", money(m.group(1)), line.conf, "Hospital main bill", line.box)
+                break
+    else:
+        _diagnosis_overflow(p, secs.get("DETAILS OF AILMENT DIAGNOSED", []))
+        for line in secs.get("DETAILS OF THE PATIENT ADMITTED", []):
+            m = re.search(r"Total\s*claimed\s*amount\W*([\d][\d\s,]{2,})", _clean(line.text), re.I)
+            if m:
+                p.put("claimed_amount", money(m.group(1)), line.conf, "Total claimed amount", line.box)
+                break
+
+
+def _diagnosis_overflow(p: Parsed, lines: list[Line]) -> None:
+    """The description box holds two written lines; the second sits on its own row, left of the procedures."""
+    if "diagnosis" not in p.fields:
+        return
+    for i, line in enumerate(lines[:-1]):
+        if not re.search(r"Primary\s*Diagnosis", line.text, re.I):
+            continue
+        split = next((w.box[0] for j, w in enumerate(line.words)
+                      if w.text.lower().startswith("procedure") or (j + 1 < len(line.words) and
+                                                                   line.words[j + 1].text.lower().startswith("procedure")
+                                                                   and re.fullmatch(r"[ivx]+\.", w.text))), None)
+        nxt = lines[i + 1]
+        if split is None or re.search(r"Diagnosis|Co-?morbidit", nxt.text, re.I):
+            return
+        more = _clean(" ".join(w.text for w in nxt.words if w.box[2] < split))
+        if more and ":" not in more:
+            f = p.fields["diagnosis"]
+            p.put("diagnosis", f"{f['value']} {more}", f["conf"], f["label"], f["box"])
+        return
+
+
 def parse_claim_form(page: OcrPage) -> Parsed:
     p = Parsed("claim_form")
     ls = _lines(page)
+    upper = page.text.upper()
+    if re.search(r"DETAILS\s+OF\s+(PRIMARY\s+INSURED|HOSPITAL\b|THE\s+PATIENT\s+ADMITTED)", upper):
+        part = "B" if re.search(r"PART\s*B\b|FILLED\s+IN\s+BY\s+THE\s+HOSPITAL", upper) else "A"
+        p.put("part", part, 1.0, "Claim form part")
+        # the rotated "SECTION A/B/..." labels down the right edge are read as stray letters at the end of values
+        edge = page.width * 0.945
+        ls = [Line([w for w in l.words if w.box[0] < edge], l.block) for l in ls]
+        _parse_irdai(p, [l for l in ls if l.words], part)
+        return p
+    # the older one-page layout (Part A and Part B as two tables on one page)
     split = next((i for i, l in enumerate(ls) if "PART B" in l.text.upper()), len(ls))
     for part, labels in ((ls[:split], CLAIM_A), (ls[split:], CLAIM_B)):
         for k, (v, c, b) in key_values(part, labels).items():
@@ -387,6 +560,236 @@ def parse_intake(page: OcrPage) -> Parsed:
     return p
 
 
+# ---- medical certificate (Indian Medical Council Regulations 2002, Appendix 2) ----------------------------
+# The certificate is prose with blanks the doctor fills in, so it is read from the page text as a whole.
+_TITLES_RE = r"(?:Shri|Smt\.?|Sh\.?|Mr\.?|Mrs\.?|Ms\.?|Kumari|Kum\.?|Master|Baby)\s+"
+_NOT_CERTIFY = r"(?:(?!certify).)*?"
+
+
+def _find_line(ls: list[Line], needle: str) -> Line | None:
+    n = needle.lower().split()[:2]
+    return next((l for l in ls if n and all(w in l.text.lower() for w in n)), None)
+
+
+def parse_certificate(page: OcrPage) -> Parsed:
+    p = Parsed("medical_certificate")
+    ls = _lines(page)
+    text = " ".join(" ".join(l.text for l in ls).split())
+
+    def put(key: str, value: str | None, label: str, kind: str | None = None, conf: float | None = None) -> None:
+        value = (value or "").strip(" ,.:;-|")
+        if not value:
+            return
+        line = _find_line(ls, value)
+        c = conf if conf is not None else (line.conf if line else 0.6)
+        p.put(key, value, c, label, line.box if line else None, kind)
+
+    if ls:
+        put("clinic", ls[0].text, "Hospital / clinic")
+    m = re.search(r"(Dr\.?\s*[A-Z][A-Za-z.' ]+?)\s*,\s*(?:MBBS|BDS|BAMS|BHMS|BUMS|MD|MS|DNB)", text)
+    if m:
+        put("doctor", re.sub(r"^Dr\.?\s*", "Dr. ", m.group(1)), "Doctor")
+    m = re.search(r"\bNo\.?\s*[:;]?\s*([A-Z]{1,5}\s*/\s*\d{2,4}\s*/\s*\d+)", text)
+    if m:
+        put("certificate_no", m.group(1).replace(" ", ""), "Certificate no.")
+    m = re.search(r"\bDate\s*[:;]?\s*(\d{1,2}\s*[-/. ]\s*(?:\d{1,2}|[A-Za-z]{3,9})\s*[-/. ,]\s*\d{2,4})", text)
+    if m:
+        put("date", m.group(1), "Date", "date")
+    m = re.search(r"Address\s*[:;]\s*(.+?)(?=\s+Identification\s+marks|\s+I,\s*Dr|$)", text, re.I)
+    if m:
+        put("address", m.group(1), "Address")
+    marks = []
+    for l in ls:
+        mm = re.match(r"^\s*([12])\s*[.)]\s*(.{3,})$", l.text)
+        if mm and not re.search(r"certify|signature|council", mm.group(2), re.I):
+            marks.append(mm.group(2).strip())
+    if marks:
+        put("identification_marks", "; ".join(marks[:2]), "Identification marks")
+    # the leave paragraph and the fitness paragraph each start "I, Dr. ... certify hereby that ..."
+    leave_who = re.search(r"certify\s+hereby\s+that\s+(" + _NOT_CERTIFY + r")\s*whose\s+signature", text, re.I)
+    fit_who = re.search(r"certify\s+hereby\s+that\s+(" + _NOT_CERTIFY + r")\s*on\s+restoration", text, re.I)
+    illness = re.search(r"suffering\s+from\s+(.*?)\s*and\s+I\s+consider", text, re.I)
+    absence = re.search(r"absence\s+from\s+duty\s+of\s+(.*?)\s*with\s+effect\s+from", text, re.I)
+    start = re.search(r"with\s+effect\s+from\s+(.*?)\s*is\s+absolutely", text, re.I)
+    names = [re.sub("^" + _TITLES_RE, "", w.group(1).strip(), flags=re.I) for w in (leave_who, fit_who) if w]
+    names = [n for n in names if n]
+    sig = re.search(r"thumb\s+impression\s+(.+?)(?=\s+To\s+be\s+filled|$)", text, re.I)
+    name = names[0] if names else (sig.group(1) if sig and len(sig.group(1).split()) <= 4 else None)
+    put("patient_name", name, "Patient name")
+    put("illness", illness.group(1) if illness else None, "Suffering from")
+    put("absence", absence.group(1) if absence else None, "Leave recommended")
+    put("leave_from", start.group(1) if start else None, "Leave from", "date")
+    leave = bool(illness and illness.group(1).strip() or absence and absence.group(1).strip())
+    fit = bool(fit_who and fit_who.group(1).strip())
+    if leave or fit:
+        p.put("certificate_type", "Leave and fitness" if leave and fit else "Leave" if leave else "Fitness", 0.9,
+              "Certificate for")
+        p.put("fit_to_join", "Yes" if fit else "No", 0.9, "Fit to join duty")
+    m = re.search(r"\bPlace\s*[:;]?\s*([A-Z][A-Za-z ]{2,30}?)(?=\s+Signature|\s+Date|$)", text)
+    if m:
+        put("place", m.group(1), "Place")
+    # the printed letterhead ("| Reg. No. MMC 2009/04/1123") reads more reliably than the handwritten one below
+    m = re.search(r"\bReg\.\s*No\.?\s*[:;]?\s*([A-Z]{2,6}[\s/-]*\d[\d/-]*(?:\s\d[\d/-]*)?)", text) or \
+        re.search(r"Registration\s+No\.?\s*[:;]?\s*([A-Z]{2,6}[\s/-]*[\d/ -]{3,})", text)
+    if m:
+        put("registration_no", " ".join(m.group(1).split()), "Doctor's registration no.")
+    m = re.search(r"Medical\s+Council\s+of\s+(?!India)([A-Z][A-Za-z ]{2,25}?)\s+State", text)
+    if m:
+        put("council", m.group(1), "Medical council")
+    return p
+
+
+# ---- vaccination card (MoHFW / MWCD Mother and Child Protection card, 2018) --------------------------------
+MCP_LABELS = {"Mother's name": "mother_name", "Father's name": "father_name", "Address": "address",
+              "Mobile Number Mother": "mother_mobile", "Father": "father_mobile", "MCTS/RCH ID": "rch_id",
+              "Bank & Branch Name": "bank", "Account No. & IFSC Code": "account_ifsc",
+              "Date of last menstrual period": "lmp", "Expected date of delivery": "edd",
+              "No. of pregnancies / previous live births": "pregnancies", "Last delivery conducted at": "last_delivery",
+              "Current delivery": "current_delivery", "Child's Name": "child_name", "Date of Birth": "dob",
+              "Birth Weight": "birth_weight", "Birth Registration No.": "birth_registration_no",
+              "MCTS/RCH ID (Child)": "child_rch_id", "AWW No.": "aww_no", "Block/Village/Ward": "village",
+              "ASHA": "asha", "ANM": "anm", "SHC / Clinic": "shc", "PHC / Town": "phc", "Hospital / FRU": "fru",
+              "ANM Contact No.": "anm_contact", "Hospital Contact No.": "hospital_contact", "AWC Reg No.": "awc_reg_no",
+              "Sub-center Reg. No.": "subcentre_reg_no", "Age": "mother_age", "Referred to": "referred_to",
+              "Date": "_date"}  # keys starting with _ only end the value before them
+VACCINES = ["OPV-0", "OPV-1", "OPV-2", "OPV-3", "OPV Booster", "Hep B", "BCG", "Penta-1", "Penta-2", "Penta-3",
+            "Rota-1", "Rota-2", "Rota-3", "PCV-1", "PCV-2", "PCV booster", "IPV-1", "IPV-2", "MR-1", "MR-2", "JE-1",
+            "JE-2", "Vitamin A-1", "Vitamin A-2", "DPT Booster-1", "DPT Booster-2", "TT", "Vit-A-3", "Vit-A-4",
+            "Vit-A-5", "Vit-A-6", "Vit-A-7", "Vit-A-8", "Vit-A 9"]
+_VAX_KEY = {re.sub(r"[^a-z0-9]", "", v.lower()): v for v in VACCINES}
+
+
+def _inline_values(lines: list[Line], labels: dict[str, str]) -> dict[str, tuple[str, float, tuple]]:
+    """Like key_values, for forms whose labels have no colon ("Mother's name Rekha Bora Age 21")."""
+    order = sorted(labels, key=len, reverse=True)
+    pats = [(lab, re.compile(r"(?<![A-Za-z])" + r"\s*".join(re.escape(w) for w in lab.split()) + r"(?![A-Za-z])\s*[:;]?",
+                             re.I)) for lab in order]
+    out: dict[str, tuple[str, float, tuple]] = {}
+    for line in lines:
+        text = line.text
+        hits: list[tuple[int, int, str]] = []
+        for lab, pat in pats:
+            for m in pat.finditer(text):
+                if not any(not (m.end() <= a or m.start() >= b) for a, b, _ in hits):
+                    hits.append((m.start(), m.end(), lab))
+        hits.sort()
+        for i, (a, b, lab) in enumerate(hits):
+            val = text[b:hits[i + 1][0] if i + 1 < len(hits) else len(text)].strip(" :;|-")
+            if val and labels[lab] not in out and not labels[lab].startswith("_"):
+                out[labels[lab]] = (val, line.conf, line.box)
+    return out
+
+
+def _card_date(raw: str) -> tuple[str, bool]:
+    """MCP card dates: dd/mm/yy, or mm/dd/yyyy as the printed caption asks. Returned as DD/MM/YYYY."""
+    d = re.sub(r"[^\d/.-]", "", raw.translate(DIGIT_FIX))
+    parts = [x for x in re.split(r"[/.-]", d) if x]
+    if len(parts) != 3:
+        digits = re.sub(r"\D", "", d)
+        parts = [digits[:2], digits[2:4], digits[4:]] if len(digits) in (6, 8) else parts
+    if len(parts) == 3 and len(parts[2]) == 4:
+        if not parts[2].startswith(("19", "20")) and parts[2][1] == "0":
+            parts[2] = "2" + parts[2][1:]  # a handwritten 2 read as 7 or 3: "7024" is 2024
+        return check("date_mdy", "/".join(parts))
+    return check("date", "/".join(parts)) if len(parts) == 3 else (raw, False)
+
+
+def _vaccinations(page: OcrPage) -> tuple[list[dict], list[dict]]:
+    """The immunisation pages are a grid: each vaccine's name, with the date it was given written in the cell to
+    its right. Names are found word by word (two-line names like 'Vitamin / A-1' are joined), and each name takes
+    the date written to its right on the same row, before the next name. Names in the "Missed dose tracking" table
+    (year 2) carry the date the dose was missed: they are returned separately as (given, missed)."""
+    words = [w for l in page.lines for w in l.words if w.text.strip()]
+    missed_head = next((w for i, w in enumerate(words) if w.text.upper() == "MISSED" and i + 1 < len(words)
+                        and words[i + 1].text.upper().startswith("DOSE")), None)
+    labels = []
+    used: set[int] = set()
+    for i, w in enumerate(words):
+        if i in used:
+            continue
+        key = re.sub(r"[^a-z0-9]", "", w.text.lower())
+        below = [j for j, x in enumerate(words) if j != i and j not in used and abs(x.box[0] - w.box[0]) < 25
+                 and 0 < x.box[1] - w.box[1] < 2.2 * (w.box[3] - w.box[1])]
+        nxt = [i + 1] if i + 1 < len(words) and i + 1 not in used and -3 <= words[i + 1].box[0] - w.box[2] < 2 * (
+            w.box[3] - w.box[1]) else []  # "Hep B" on one line
+        two = next((j for j in nxt + below
+                    if re.sub(r"[^a-z0-9]", "", (w.text + words[j].text).lower()) in _VAX_KEY), None)
+        if two is not None:
+            labels.append((_VAX_KEY[re.sub(r"[^a-z0-9]", "", (w.text + words[two].text).lower())], w, words[two]))
+            used |= {i, two}
+        elif key in _VAX_KEY and not (key == "opv" or key == "pcv" or key == "dpt" or key == "vitamin"):
+            labels.append((_VAX_KEY[key], w, w))
+            used.add(i)
+        elif key == "vita9" or (key == "vita" and i + 1 < len(words) and words[i + 1].text.strip() == "9"):
+            labels.append(("Vit-A 9", w, w))
+            used.add(i)
+    out, missed = [], []
+    for name, first, last in labels:
+        h = first.box[3] - first.box[1]
+        y0, y1 = first.box[1] - h, last.box[3] + 2.5 * h
+        right = [l for _, l, _ in labels if l is not first and l.box[0] > first.box[2] and y0 < (l.box[1] + l.box[3]) / 2 < y1]
+        x1 = min((l.box[0] for l in right), default=first.box[2] + 25 * h)
+        cand = sorted((w for w in words if first.box[2] - 2 < w.box[0] < x1 and y0 < (w.box[1] + w.box[3]) / 2 < y1
+                       and re.search(r"\d", w.text) and not re.search(r"years?|month|kg|hrs?\b|hours?", w.text, re.I)),
+                      key=lambda w: (round((w.box[1] + w.box[3]) / 2 / max(1, h)), w.box[0]))
+        full = [w for w in cand if re.search(r"\d{1,2}\s*[/.-]\s*\d{1,2}\s*[/.-]\s*\d{2,4}", w.text)]
+        if full:  # a whole date in one word; otherwise its parts were read as separate words
+            cand = full[:1]
+        else:
+            cand = [w for k, w in enumerate(cand) if not (k + 1 < len(cand) and re.match(r"years?", cand[k + 1].text, re.I))]
+        raw = " ".join(w.text for w in cand[:3])
+        if not raw:
+            continue
+        value, ok = _card_date(raw)
+        if ok:
+            box = [min(w.box[0] for w in cand[:3]), min(w.box[1] for w in cand[:3]),
+                   max(w.box[2] for w in cand[:3]), max(w.box[3] for w in cand[:3])]
+            row = {"vaccine": name, "date": value, "conf": round(sum(w.conf for w in cand[:3]) / len(cand[:3]), 3),
+                   "box": [round(v) for v in box]}
+            # the heading is centred over its table, so the table starts a little left of it
+            in_missed = missed_head is not None and first.box[0] >= missed_head.box[0] - 0.08 * page.width and \
+                first.box[1] > missed_head.box[1]
+            (missed if in_missed else out).append(row)
+    return out, missed
+
+
+def parse_vaccination_card(page: OcrPage) -> Parsed:
+    p = Parsed("vaccination_card")
+    ls = _lines(page)
+    upper = page.text.upper()
+    if re.search(r"FAMILY\s+IDENTIFICATION|MOTHER'?S\s+NAME|BIRTH\s+RECORD", upper):
+        p.put("card_page", "Identification", 1.0, "Card page")
+        dates = {"lmp", "edd", "dob"}
+        for k, (v, c, b) in _inline_values(ls, MCP_LABELS).items():
+            if k in dates:
+                value, ok = _card_date(v)
+                p.put(k, value if ok else v, c if ok else c * 0.45, k.replace("_", " ").upper() if k != "dob"
+                      else "Date of birth", b)
+            elif k == "account_ifsc":
+                toks = v.split()
+                if toks:
+                    p.put("account_no", re.sub(r"\D", "", toks[0].translate(DIGIT_FIX)), c, "Account no.", b)
+                if len(toks) > 1:
+                    p.put("ifsc", toks[-1].upper(), c, "IFSC code", b)
+            else:
+                if k in ("mother_mobile", "father_mobile", "anm_contact", "rch_id", "child_rch_id"):
+                    v = re.sub(r"\D", "", v.split()[0].translate(DIGIT_FIX)) if v.split() else v
+                p.put(k, v, c, k.replace("_", " ").capitalize(), b)
+        return p
+    year = 2 if re.search(r"16\s*-\s*24\s*MONTHS|VITAMIN\s+A\b|MISSED\s+DOSE", upper) else 1
+    p.put("card_page", f"Immunisation, year {year}", 1.0, "Card page")
+    vax, missed = _vaccinations(page)
+    p.tables["vaccinations"] = vax
+    p.tables["missed_doses"] = missed
+    if vax:
+        p.put("vaccines_given", "; ".join(f"{v['vaccine']} {v['date']}" for v in vax),
+              min(v["conf"] for v in vax), "Vaccines given",
+              [min(v["box"][0] for v in vax), min(v["box"][1] for v in vax),
+               max(v["box"][2] for v in vax), max(v["box"][3] for v in vax)])
+    return p
+
+
 PARSERS = {"prescription": parse_prescription, "lab_report": parse_lab, "discharge_summary": parse_discharge,
            "hospital_bill": parse_bill, "payment_receipt": parse_receipt, "claim_form": parse_claim_form,
-           "policy_schedule": parse_policy, "intake": parse_intake}
+           "policy_schedule": parse_policy, "intake": parse_intake, "medical_certificate": parse_certificate,
+           "vaccination_card": parse_vaccination_card}

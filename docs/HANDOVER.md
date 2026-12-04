@@ -45,9 +45,15 @@ Four roles sign in: **clinician**, **insurance reviewer** (TPA desk), **patient*
 | Unlimited-OCR on the teacher's GPU (A6000) | Ready, not re-run since the last changes | `ocr_server/server.py`, see "GPU machine" below. Generation is now capped per page (`OCR_MAX_SECONDS`, `OCR_MAX_LENGTH`); untested on the A6000 |
 | Accuracy numbers with Unlimited-OCR | Not measured | Needs the GPU machine; exact commands in INSURANCE_AND_TESTING.md |
 | Unlimited-OCR on Kaggle T4 | Partly working | fp16 on T4 garbles some pages (see Known issues) |
-| Local LLM features (ICD coding, summaries) | Not started | Optional; listed under Next steps |
+| Integrity: SHA-256 checked at upload (browser hash) and on every read | Working | `POST /api/system/verify-files` re-checks every stored file |
+| Contrast correction for faded scans | Working | Only pages with low ink/paper contrast are changed |
+| Diagnostic pattern alerts | Working | Diabetes, anaemia, kidney, lipids, thyroid, liver, sustained hypertension |
+| HTTPS for the demo | Working, optional | `MEDISCAN_HTTPS=1`; self-signed certificate from `scripts/make_cert.py` |
+| Per-stage timings, latency eval | Working | `eval/eval_latency.py`; Tesseract numbers in `eval/results/latency_tesseract.md` |
+| BioClinicalBERT term check | Built, optional, off by default | Runs on the laptop CPU, offline after `scripts/fetch_models.py`; tested with the real model |
+| No external APIs | Policy | Patient data must not leave the device: no cloud OCR or LLM services |
 
-All 69 engine tests and 16 API tests pass (`python -m pytest tests`, `cd backend && python -m pytest`).
+All 90 engine tests (plus the OCR benchmark's tests in `tests/test_ocrbench.py`) and 21 API tests pass (`python -m pytest tests`, `cd backend && python -m pytest`).
 
 ## Run it
 
@@ -141,11 +147,13 @@ The sign-in page has one-click buttons for the first four.
 
 ## Next steps, roughly in order
 
-1. On the GPU machine: start `ocr_server/server.py`, check `/health`, run the demo once with `-Reset`, then run
+1. On the GPU machine, follow `docs/GPU_MACHINE_TASKS.md`. In short: start `ocr_server/server.py`, check `/health`, run the demo once with `-Reset`, then run
    the three evals with `--engine unlimited` and fill the GPU column of the README table (exact commands in
    INSURANCE_AND_TESTING.md). Optionally save the readings into `ocr_cache/` for laptop demos.
-2. Optional, behind a config flag (not started): a local LLM that suggests ICD-10 codes for free-text
-   diagnoses and writes a one-paragraph patient summary. Keep the rules as the source of truth.
+   Then run the OCR benchmark (Unlimited-OCR vs PaddleOCR) and the app smoke test on the 4,000-image set, smoke
+   subset first: see OCR_BENCHMARK.md.
+2. Speed: deskew is about 1 s per page on a laptop (fine Hough search on the full page); running it on a
+   half-size copy would likely cut that, but check the deskew tests and the evals before changing it.
 3. Optional: more form templates (add a reference layout to `mediscan/extract/form_layouts.json`, built from a
    clean render, see ARCHITECTURE.md).
 4. If de-identified real scans ever become available, run the evals on them; until then all numbers are on

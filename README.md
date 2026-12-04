@@ -29,8 +29,9 @@ Needs Python 3.10+ and Tesseract (`brew install tesseract` or `sudo apt install 
 ```
 
 Open http://127.0.0.1:8000 (the app listens on this computer only; `MEDISCAN_HOST=0.0.0.0` opens it to the
-network, where anyone could then use the demo passwords). The demo data is loaded on the first run and kept
-after that. The front page has a **Try the demo** button. The sign-in page has one-click
+network, where anyone could then use the demo passwords). `MEDISCAN_HTTPS=1 ./run_demo.sh` serves
+https://127.0.0.1:8000 instead, with a self-signed certificate (the browser asks you to accept it once). The demo
+data is loaded on the first run and kept after that. The front page has a **Try the demo** button. The sign-in page has one-click
 demo accounts (all passwords are `mediscan123`):
 
 | Account | Who |
@@ -106,6 +107,8 @@ yet. The commands that fill it are in [docs/INSURANCE_AND_TESTING.md](docs/INSUR
 | Typed documents, key fields correct | 93.1% | not measured yet |
 | Claim problems caught (30 claims, 29 planted problems) | 26 of 29 (the 2 missed bill totals were still sent to a person as "rows couldn't be read") | not measured yet |
 | Claim problems caught when the reading is perfect | 29 of 29, no false alarms, all clean claims pass | (no OCR involved) |
+| Faded scan (lab report washed out to grey), result rows read | 10 of 10 with contrast correction, 0 without | not measured yet |
+| Processing time per paper, median / p90 (157 demo papers, laptop CPU) | 1.8 s / 6.6 s | not measured yet |
 
 Handwriting is where Tesseract struggles; that is why every value under 80% confidence goes to a
 person, and why Unlimited-OCR is the main engine.
@@ -117,19 +120,33 @@ python eval/eval_forms.py --data demo/data/forms                       # add --e
 python eval/eval_docs.py                                               # add --engine unlimited on the GPU machine
 python eval/eval_claims.py --data data/eval_claims/claims --engine tesseract     # or --engine unlimited
 python eval/eval_claims.py --data data/eval_claims/claims --engine truth   # rules alone, perfect reading
+python eval/eval_latency.py                                            # time per stage; --engine unlimited --url ...
+```
+
+**OCR benchmark and app test set:** 4,000 synthetic pages (22 document kinds, 9 capture conditions from
+flatbed scans to WhatsApp forwards and faxes, full transcriptions). It compares Unlimited-OCR with PaddleOCR
+and checks that the app copes with every kind of upload. See [docs/OCR_BENCHMARK.md](docs/OCR_BENCHMARK.md).
+
+```bash
+python -m mediscan.synth.ocrbench --out data/ocr_bench --n 4000 --workers 8
+python eval/ocr_bench.py run --engine paddle --subset smoke             # also: --engine unlimited / tesseract
+python eval/ocr_bench.py score --engines unlimited paddle --subset smoke
+python eval/app_smoke.py --subset smoke --engine tesseract              # every kind of page through the app
 ```
 
 ## How it works
 
 ```
-scan ─► deskew + clean up ─► OCR (Unlimited-OCR on GPU, else Tesseract)
+scan ─► SHA-256 checked ─► stored encrypted
+     ─► deskew, contrast correction for faded scans ─► OCR (Unlimited-OCR on GPU, else Tesseract)
      ─► what kind of paper is it? (printed headings)
      (PDFs: every page, up to 10, stacked into one image)
      ─► forms: match the printed labels to a reference layout, read each value zone and each tick box
         documents: label: value pairs, sections and tables (medicines, lab results, bill rows);
                    tick boxes found on the page and read from pixels (intake forms)
      ─► validate and repair (dates, BP, phone, ICD-10, drug and lab names) ─► confidence per value
-     ─► below 80%: a person checks it ─► signed off ─► patient record ─► clinical alerts
+     ─► optional: BioClinicalBERT (on this computer) checks drug, allergy and diagnosis terms
+     ─► below 80%: a person checks it ─► signed off ─► patient record ─► clinical alerts and pattern flags
 claim papers ─► the same reading ─► cross-checks between papers + IRDAI policy rules
              ─► score, payable amount, findings ─► incomplete / manual review / ready ─► reviewer decides
 ```
@@ -137,15 +154,15 @@ claim papers ─► the same reading ─► cross-checks between papers + IRDAI 
 | Folder | What's in it |
 |---|---|
 | `mediscan/ocr` | Unlimited-OCR client and output parser, Tesseract wrapper |
-| `mediscan/extract` | image clean-up, form registration, document parsers, validators, the engine |
-| `mediscan/clinical` | allergy, interaction, vitals and lab-trend alerts |
+| `mediscan/extract` | image clean-up, form registration, document parsers, validators, the engine, the optional BioClinicalBERT check |
+| `mediscan/clinical` | allergy, interaction, vitals, lab-trend and diagnostic-pattern alerts |
 | `mediscan/insurance` | IRDAI rules (`rules.py`) and the claim checker |
 | `mediscan/synth` | synthetic forms, clinical papers and insurance claims with full ground truth |
 | `backend` | FastAPI: login and roles, encrypted storage, OCR job queue, live updates, claims, audit log |
 | `frontend` | React app (built copy in `frontend/dist`, served by the backend) |
 | `ocr_server` | Unlimited-OCR as an HTTP service for the GPU machine (`reference/`: the team's known-good script) |
 | `scripts` | `.env` setup, batch OCR against the GPU server, importing saved GPU results, DDInter download |
-| `eval` | accuracy tests |
+| `eval` | accuracy and timing tests |
 | `kaggle` | running Unlimited-OCR on Kaggle GPUs |
 | `demo/data` | the papers loaded by the demo |
 
@@ -171,8 +188,9 @@ cd backend && uvicorn app.main:app --reload    # API on :8000, docs at /docs
 python -m mediscan.synth.generate --out data/synthetic --forms 200 --patients 20 --claims 30
 ```
 
-Tests: `python -m pytest tests` (engine, intake forms, alerts, claim checker; 69 tests) and
-`cd backend && python -m pytest` (API; 16 tests). PostgreSQL instead of SQLite: `docker compose up -d`, then set
+Tests: `python -m pytest tests` (engine, intake forms, preprocessing, alerts and patterns, claim checker,
+optional BioClinicalBERT check; 90 tests, plus the OCR benchmark's own in `tests/test_ocrbench.py`) and
+`cd backend && python -m pytest` (API; 21 tests). PostgreSQL instead of SQLite: `docker compose up -d`, then set
 `MEDISCAN_DATABASE_URL=postgresql+psycopg://mediscan:mediscan@localhost:5432/mediscan` in `.env`.
 
 ## Design notes
@@ -186,6 +204,15 @@ Tests: `python -m pytest tests` (engine, intake forms, alerts, claim checker; 69
 - **Nothing is trusted blindly:** a value enters the record only after a person signs off the paper, a paper
   can't be signed off while any value read with under 80% confidence is unchecked, and a flagged claim can't
   be decided without a written reason.
+- **Integrity:** the browser computes each file's SHA-256 before upload and the server rejects a file whose hash
+  doesn't match; every stored file is re-hashed whenever it is read, and admins can re-check the whole store
+  (`POST /api/system/verify-files`).
+- **Nothing leaves the device:** MediScan calls no external API. OCR runs on this computer (Tesseract) or on
+  your own GPU machine (Unlimited-OCR, `ocr_server/`); there is no cloud service.
+- **Optional BioClinicalBERT check (off by default):** `MEDISCAN_CLINICAL_BERT=true` checks drug, allergy and
+  diagnosis terms the dictionary doesn't know and flags OCR garble for a person to look at. It runs on the
+  laptop's CPU (about 65 ms per term). Set up once with `pip install -r requirements-ai.txt` and
+  `python scripts/fetch_models.py`; after that it works offline. See docs/ARCHITECTURE.md section 5b.
 - **OCR jobs** run one at a time (the model owns the GPU), survive restarts, and report progress live.
 - **Drug interactions:** a curated list of 13 important pairs (with explanations) is always checked. Run
   `python scripts/fetch_datasets.py` once to add DDInter's major and moderate interactions (over 120,000

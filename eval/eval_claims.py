@@ -39,11 +39,11 @@ def truth_doc(d: dict) -> dict:
     f = {}
     put = lambda key, v: f.__setitem__(key, {"value": v, "conf": 1.0})  # noqa: E731
     tables = {}
-    if k == "claim_form":
-        for key in ("policy_no", "patient_name", "diagnosis", "icd10", "hospital"):
-            put(key, t[key])
+    if k == "claim_form":  # one page of the IRDAI form (Part A or B), or the older one-page form: what it carries
+        for key in ("policy_no", "patient_name", "diagnosis", "icd10", "hospital", "claimed_amount", "billed_amount"):
+            if t.get(key) not in (None, ""):
+                put(key, t[key])
         put("admission_date", D(t["admission_date"])); put("discharge_date", D(t["discharge_date"]))
-        put("claimed_amount", t["claimed_amount"]); put("billed_amount", t["billed_amount"])
     elif k == "policy_schedule":
         for key in ("policy_no", "insured_name", "room_rent", "insurer", "ped"):
             put(key, t[key])

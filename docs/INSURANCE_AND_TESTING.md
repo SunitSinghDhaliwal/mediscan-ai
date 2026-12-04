@@ -114,12 +114,13 @@ have that (heart failure and coronary disease, policies 26 and 30 months old), s
 
 | Command | What it measures |
 |---|---|
-| `python -m pytest tests` | 69 tests of the engine: intake forms (tick boxes found and read on the 6 demo intake forms and a US-layout form in `tests/fixtures/`, US and Indian date order, text fields), multi-page PDFs, OCR engine choice, GPU timeout and fallback, saved GPU results, Unlimited-OCR output parsing, clinical alerts (allergy, curated and DDInter interactions, vitals, labs, trends), the claim checker on all 12 demo claims (every planted problem caught, clean claims pass), and real Tesseract reads of demo papers (skipped when Tesseract isn't installed) |
-| `cd backend && python -m pytest` | 16 API tests (login, roles, encryption, upload, de-duplication, live status, audit, sign-off rules, claim permissions, multi-page page image, intake tick boxes into the record) using the `files` OCR backend |
+| `python -m pytest tests` | 90 tests of the engine (plus the OCR benchmark's own tests): intake forms (tick boxes found and read on the 6 demo intake forms and a US-layout form in `tests/fixtures/`, US and Indian date order, text fields), multi-page PDFs, OCR engine choice, GPU timeout and fallback, saved GPU results, Unlimited-OCR output parsing, contrast correction of faded scans, clinical alerts (allergy, curated and DDInter interactions, vitals, labs, trends, diagnostic patterns), the optional BioClinicalBERT check (stand-in scorer; the real model on 36 clean/garbled terms and with the network blocked, skipped when not installed), the claim checker on all 12 demo claims (every planted problem caught, clean claims pass), and real Tesseract reads of demo papers (skipped when Tesseract isn't installed) |
+| `cd backend && python -m pytest` | 21 API tests (login, roles, encryption, upload, de-duplication, SHA-256 checked at upload and on read, store-wide integrity check, claim uploads can't link another patient's file, stage timings, live status, audit, sign-off rules, claim permissions, multi-page page image, intake tick boxes into the record) using the `files` OCR backend |
 | `python eval/eval_forms.py --data demo/data/forms [--engine unlimited]` | Encounter forms: exact-match per field, character error rate, tick-box accuracy, how many errors slipped past review |
 | `python eval/eval_docs.py` | Typed documents: type detection and key fields |
 | `python eval/eval_claims.py --data <claims> --engine tesseract` | Whole pipeline on claims: planted problems caught, false alarms |
 | `python eval/eval_claims.py --data <claims> --engine truth` | The rules alone, fed perfect readings |
+| `python eval/eval_latency.py [--engine unlimited --url ...]` | Time per paper and per stage (preprocess, OCR, parse, optional BERT), by document type |
 
 Results are written to `eval/results/`.
 
@@ -136,7 +137,8 @@ Results are written to `eval/results/`.
 | Claims, problems caught, rules alone | 29 of 29, no false alarms, all 10 clean claims pass |
 | Demo claims (12), rules alone | 10 of 10, no false alarms, all 5 clean claims pass (checked by `pytest tests`) |
 | Claims, problems caught, full pipeline with Tesseract | 26 of 29 (2 bill totals sent to a person as unread rows, 1 unprescribed drug missed) |
-| Speed | about 5 s per form on a laptop CPU |
+| Speed (`eval/eval_latency.py`, 157 demo papers) | median 1.8 s per paper, p90 6.6 s; adult encounter forms 7.2 s, child 3.2 s, prescriptions 1.1 s (laptop CPU) |
+| Faded scan, lab result rows read | 10 of 10 with contrast correction, 0 without (`tests/test_preprocess.py`) |
 
 ### Unlimited-OCR
 

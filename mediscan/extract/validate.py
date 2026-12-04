@@ -18,7 +18,14 @@ def digits(s: str, keep: str = "") -> str:
     return re.sub(rf"[^0-9{re.escape(keep)}]", "", s)
 
 
+MONTHS = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov",
+                                          "dec"])}
+
+
 def _date(s: str) -> str | None:
+    named = re.search(r"(\d{1,2})\s*[-/. ]\s*([A-Za-z]{3,9})\.?\s*[-/. ,]\s*(\d{2,4})", s)  # 20 Nov 2025, 20-Nov-25
+    if named and named.group(2)[:3].lower() in MONTHS:
+        s = f"{named.group(1)}/{MONTHS[named.group(2)[:3].lower()]}/{named.group(3)}"
     s = s.translate(DIGIT_FIX)
     m = re.search(r"(\d{1,2})\s*[/\-.,]\s*(\d{1,2})\s*[/\-.,]\s*(\d{2,4})", s)
     if not m:
